@@ -24,20 +24,20 @@ Proje dizin yapısını kurmak, backend iskeletini ayağa kaldırmak ve PostgreS
 - Frontend veya AI servisleri hakkında kod üretme.
 
 ### Yapılacaklar (Checklist)
-- [ ] İrem'in açtığı repoda `.gitignore` dosyasını Python projesine göre tamamla.
-- [ ] ER diyagramını çiz ve `docs/er-diyagrami` olarak ekle (ekip tablosundaki görev).
-- [ ] FastAPI proje iskeletini (`backend/app/`: `models`, `schemas`, `routers`, `services`) ve `.env.example` yapısını kur.
-- [ ] PostgreSQL bağlantısını SQLAlchemy ile yapılandır, tablo değişiklikleri için Alembic kur.
-- [ ] `KULLANICILAR (Users)` tablosunu oluştur (`kullanici_id`, `ad_soyad`, `eposta`, `sifre_hash`, `tercih_dili`, `rol`, `kvkk_onay_tarihi`, `kayit_tarihi`). `rol` değerleri: `turist`, `mod`, `admin`. Misafir, giriş yapmamış kullanıcıdır, tabloda tutulmaz.
-- [ ] `KATEGORILER (Categories)` tablosunu oluştur (`kategori_id`, `kategori_adi`, `modul_turu`, `ikon_kodu`).
-- [ ] `MEKANLAR (Places)` tablosunu oluştur (`mekan_id`, `kategori_id`, `sahip_id`, `mekan_adi`, `aciklama`, `adres`, `enlem`, `boylam`, `fiyat_segmenti`, `kapak_foto_url`, `ortalama_puan`, `yorum_sayisi`, `sesli_rehber_url`). `sahip_id` işletme sahibinin `kullanici_id` değeridir, boş olabilir.
-- [ ] `CALISMA_SAATLERI (OpeningHours)` tablosunu oluştur (`saat_id`, `mekan_id`, `gun`, `acilis`, `kapanis`, `kapali_mi`).
-- [ ] `SPESIYALLER (Specials)` tablosunu oluştur (`spesiyal_id`, `mekan_id`, `ad`, `aciklama`, `fiyat`).
-- [ ] `YORUM_PUANLAR (Reviews)` tablosunu oluştur (`yorum_id`, `mekan_id`, `kullanici_id`, `puan`, `yorum_metni`, `foto_url`, `tarih`, `durum`, `isletme_yaniti`, `yanit_tarihi`). `durum`: `yayinda` veya `gizli`. Bir kullanıcı bir mekâna tek yorum yazabilir.
-- [ ] `YORUM_RAPORLARI (ReviewReports)` tablosunu oluştur (`rapor_id`, `yorum_id`, `raporlayan_id`, `sebep`, `durum`, `tarih`).
-- [ ] `SEYAHAT_ROTALARI (Routes)` tablosunu oluştur (`rota_id`, `kullanici_id`, `rota_basligi`, `gun_sayisi`, `butce`, `ilgi_alanlari`, `ai_program_json`, `cevrimdisi_paket`, `olusturma_tarihi`).
-- [ ] `ULASIM_HATLARI (Transit)` tablosunu oluştur (`hat_id`, `mekan_id`, `arac_turu`, `hat_kodu`, `durak_adi`, `durak_enlem`, `durak_boylam`, `aktarma_bilgisi`).
-- [ ] Test amaçlı örnek (seed) kategori, mekân (çalışma saati ve spesiyallerle) ve ulaşım hattı verilerini ekle.
+- [x] İrem'in açtığı repoda `.gitignore` dosyasını Python projesine göre tamamla.
+- [x] ER diyagramını çiz ve `docs/er-diyagrami` olarak ekle (ekip tablosundaki görev).
+- [x] FastAPI proje iskeletini (`backend/app/`: `models`, `schemas`, `routers`, `services`) ve `.env.example` yapısını kur.
+- [x] PostgreSQL bağlantısını SQLAlchemy ile yapılandır, tablo değişiklikleri için Alembic kur.
+- [x] `KULLANICILAR (Users)` tablosunu oluştur (`kullanici_id`, `ad_soyad`, `eposta`, `sifre_hash`, `tercih_dili`, `rol`, `kvkk_onay_tarihi`, `kayit_tarihi`). `rol` değerleri: `turist`, `mod`, `admin`. Misafir, giriş yapmamış kullanıcıdır, tabloda tutulmaz.
+- [x] `KATEGORILER (Categories)` tablosunu oluştur (`kategori_id`, `kategori_adi`, `modul_turu`, `ikon_kodu`).
+- [x] `MEKANLAR (Places)` tablosunu oluştur (`mekan_id`, `kategori_id`, `sahip_id`, `mekan_adi`, `aciklama`, `adres`, `enlem`, `boylam`, `fiyat_segmenti`, `kapak_foto_url`, `ortalama_puan`, `yorum_sayisi`, `sesli_rehber_url`). `sahip_id` işletme sahibinin `kullanici_id` değeridir, boş olabilir.
+- [x] `CALISMA_SAATLERI (OpeningHours)` tablosunu oluştur (`saat_id`, `mekan_id`, `gun`, `acilis`, `kapanis`, `kapali_mi`).
+- [x] `SPESIYALLER (Specials)` tablosunu oluştur (`spesiyal_id`, `mekan_id`, `ad`, `aciklama`, `fiyat`).
+- [x] `YORUM_PUANLAR (Reviews)` tablosunu oluştur (`yorum_id`, `mekan_id`, `kullanici_id`, `puan`, `yorum_metni`, `foto_url`, `tarih`, `durum`, `isletme_yaniti`, `yanit_tarihi`). `durum`: `yayinda` veya `gizli`. Bir kullanıcı bir mekâna tek yorum yazabilir.
+- [x] `YORUM_RAPORLARI (ReviewReports)` tablosunu oluştur (`rapor_id`, `yorum_id`, `raporlayan_id`, `sebep`, `durum`, `tarih`).
+- [x] `SEYAHAT_ROTALARI (Routes)` tablosunu oluştur (`rota_id`, `kullanici_id`, `rota_basligi`, `gun_sayisi`, `butce`, `ilgi_alanlari`, `ai_program_json`, `cevrimdisi_paket`, `olusturma_tarihi`).
+- [x] `ULASIM_HATLARI (Transit)` tablosunu oluştur (`hat_id`, `mekan_id`, `arac_turu`, `hat_kodu`, `durak_adi`, `durak_enlem`, `durak_boylam`, `aktarma_bilgisi`).
+- [x] Test amaçlı örnek (seed) kategori, mekân (çalışma saati ve spesiyallerle) ve ulaşım hattı verilerini ekle.
 
 ---
 
@@ -50,14 +50,14 @@ Güvenli kullanıcı kayıt/giriş altyapısını, dil tercihini ve rol tabanlı
 - Yalnızca `Users` modeli ve `auth` router/controller dosyalarını bağlama ekle.
 
 ### Yapılacaklar (Checklist)
-- [ ] Parola hashleme servisini (`bcrypt` veya `Argon2`) yaz.
-- [ ] `POST /auth/register` uç noktasını oluştur (ad_soyad, eposta, parola, tercih_dili, kvkk_onay). Onay yoksa kaydı reddet, rol her zaman `turist` olsun.
-- [ ] `POST /auth/login` uç noktasını ve JWT token üretimini oluştur.
-- [ ] `GET /users/me` profil uç noktasını ekle.
-- [ ] Kullanıcı dil tercihi güncelleme uç noktasını (`PATCH /users/me/language`) ekle.
-- [ ] Rol tabanlı yetkilendirme middleware/dependency katmanını kur (`misafir`, `turist`, `mod`, `admin`). `mod` yalnızca `sahip_id` değeri kendisi olan mekânı yönetebilsin.
-- [ ] İlk admin hesabını `.env` bilgileriyle açan betiği ve `PATCH /admin/users/{kullanici_id}/role` uç noktasını (yalnızca admin) yaz.
-- [ ] KVKK kapsamında hesap ve veri silme uç noktasını (`DELETE /users/me`) ekle. Kullanıcının rota, yorum ve raporları da silinsin, puan ortalamaları yeniden hesaplansın, sahip olduğu mekânların `sahip_id` alanı boşalsın.
+- [x] Parola hashleme servisini (`bcrypt` veya `Argon2`) yaz.
+- [x] `POST /auth/register` uç noktasını oluştur (ad_soyad, eposta, parola, tercih_dili, kvkk_onay). Onay yoksa kaydı reddet, rol her zaman `turist` olsun.
+- [x] `POST /auth/login` uç noktasını ve JWT token üretimini oluştur.
+- [x] `GET /users/me` profil uç noktasını ekle.
+- [x] Kullanıcı dil tercihi güncelleme uç noktasını (`PATCH /users/me/language`) ekle.
+- [x] Rol tabanlı yetkilendirme middleware/dependency katmanını kur (`misafir`, `turist`, `mod`, `admin`). `mod` yalnızca `sahip_id` değeri kendisi olan mekânı yönetebilsin.
+- [x] İlk admin hesabını `.env` bilgileriyle açan betiği ve `PATCH /admin/users/{kullanici_id}/role` uç noktasını (yalnızca admin) yaz.
+- [x] KVKK kapsamında hesap ve veri silme uç noktasını (`DELETE /users/me`) ekle. Kullanıcının rota, yorum ve raporları da silinsin, puan ortalamaları yeniden hesaplansın, sahip olduğu mekânların `sahip_id` alanı boşalsın.
 
 ---
 
@@ -70,12 +70,12 @@ Konum tabanlı mekân arama, filtreleme ve toplu taşıma rehberi uç noktaları
 - Yalnızca `Places`, `OpeningHours`, `Specials`, `Categories` ve `Transit` tablolarını bağlama ekle.
 
 ### Yapılacaklar (Checklist)
-- [ ] `GET /categories` uç noktasını yaz (Gastronomi, Gezi & Kültür, Kişisel Bakım).
-- [ ] `GET /places` konum (enlem/boylam + yarıçap), kategori, bütçe segmenti (`1`, `2`, `3`) ve anahtar kelime filtreli arama uç noktasını yaz.
-- [ ] Sorgu performansını optimize et (<1.5 sn yanıt süresi): `enlem`, `boylam`, `kategori_id` ve `fiyat_segmenti` için indeks, sonuçlarda sayfalama.
-- [ ] `GET /places/{mekan_id}` detay uç noktasını yaz (mekân bilgileri + çalışma saatleri + spesiyaller + ortalama puan + bağlı `ULASIM_HATLARI` listesi).
-- [ ] `GET /transit/route` hedef mekâna göre otobüs, metro, tren hat ve aktarma bilgilerini dönen servisi yaz.
-- [ ] Faz sonunda OpenAPI/Swagger JSON şemasını `docs/api/openapi.json` olarak dışa aktar.
+- [x] `GET /categories` uç noktasını yaz (Gastronomi, Gezi & Kültür, Kişisel Bakım).
+- [x] `GET /places` konum (enlem/boylam + yarıçap), kategori, bütçe segmenti (`1`, `2`, `3`) ve anahtar kelime filtreli arama uç noktasını yaz.
+- [x] Sorgu performansını optimize et (<1.5 sn yanıt süresi): `enlem`, `boylam`, `kategori_id` ve `fiyat_segmenti` için indeks, sonuçlarda sayfalama.
+- [x] `GET /places/{mekan_id}` detay uç noktasını yaz (mekân bilgileri + çalışma saatleri + spesiyaller + ortalama puan + bağlı `ULASIM_HATLARI` listesi).
+- [x] `GET /transit/route` hedef mekâna göre otobüs, metro, tren hat ve aktarma bilgilerini dönen servisi yaz.
+- [x] Faz sonunda OpenAPI/Swagger JSON şemasını `docs/api/openapi.json` olarak dışa aktar.
 
 ---
 
