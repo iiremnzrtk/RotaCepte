@@ -3,6 +3,9 @@
 import os
 
 os.environ["JWT_SECRET"] = "yalnizca-testlerde-kullanilan-anahtar"
+os.environ["GEMINI_API_KEY"] = ""  # testler gerçek Gemini'ye istek atmasın
+os.environ["GEMINI_MODEL"] = "test-modeli"
+os.environ["AI_DAKIKA_SINIRI"] = "10"
 
 from app.config import BACKEND_DIR, Settings  # noqa: E402
 
