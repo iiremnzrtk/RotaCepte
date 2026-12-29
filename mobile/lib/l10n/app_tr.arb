@@ -1,0 +1,124 @@
+{
+  "@@locale": "tr",
+  "chooseLanguageTitle": "Dilini seç",
+  "chooseLanguageBody": "Bunu daha sonra profilinden değiştirebilirsin.",
+  "continueAction": "Devam et",
+  "loginTitle": "Giriş yap",
+  "loginBody": "Kayıtlı rotaların ve tercihlerin hesabında durur.",
+  "registerTitle": "Hesap oluştur",
+  "name": "Ad soyad",
+  "email": "E-posta",
+  "password": "Parola",
+  "passwordHelp": "En az 8 karakter",
+  "showPassword": "Parolayı göster",
+  "hidePassword": "Parolayı gizle",
+  "noAccount": "Hesabın yok mu? Kayıt ol",
+  "haveAccount": "Hesabın var mı? Giriş yap",
+  "continueAsGuest": "Misafir olarak gez",
+  "errorName": "Adını ve soyadını yaz.",
+  "errorEmail": "Geçerli bir e-posta yaz, örneğin ad@ornek.com.",
+  "errorPassword": "Parola en az 8 karakter olmalı.",
+  "errorKvkk": "Kayıt olmak için aydınlatma metnini onayla.",
+  "errorEmailTaken": "Bu e-postayla bir hesap var. Giriş yapmayı dene.",
+  "errorCredentials": "E-posta veya parola hatalı.",
+  "errorGeneric": "İşlem tamamlanamadı. Bağlantını kontrol edip yeniden dene.",
+  "kvkkConsent": "KVKK Aydınlatma Metni'ni okudum, onaylıyorum.",
+  "kvkkRead": "Metni oku",
+  "kvkkTitle": "KVKK Aydınlatma Metni",
+  "kvkkDraft": "Taslak. Kesin metin yayımlanmadan önce eklenecek.",
+  "kvkkBody": "Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.",
+  "tabDiscover": "Keşfet",
+  "tabMap": "Harita & Ulaşım",
+  "tabAssistant": "AI Asistan",
+  "tabProfile": "Profil",
+  "homeTitle": "Bugün nereye?",
+  "searchHint": "Mekân veya semt ara",
+  "clearSearch": "Aramayı temizle",
+  "categoryAll": "Tümü",
+  "categoryGastronomy": "Yeme içme",
+  "categorySights": "Gezi ve kültür",
+  "categoryCare": "Kişisel bakım",
+  "planWithAi": "AI Planla",
+  "emptyTitle": "Eşleşen mekân yok",
+  "emptyBody": "Başka bir kelime dene veya filtreleri kaldır.",
+  "clearFilters": "Filtreleri kaldır",
+  "loadError": "Mekânlar yüklenemedi.",
+  "retry": "Yeniden dene",
+  "openNow": "Şu an açık",
+  "closedNow": "Şu an kapalı",
+  "closed": "Kapalı",
+  "free": "Ücretsiz",
+  "openingHours": "Çalışma saatleri",
+  "specials": "Spesiyaller",
+  "gettingThere": "Ulaşım",
+  "noTransit": "Yakında kayıtlı durak yok.",
+  "bus": "Otobüs",
+  "metro": "Metro",
+  "train": "Tren",
+  "audioGuide": "Sesli rehber",
+  "audioSample": "Önizleme: anlatım kaydı henüz eklenmedi.",
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "placeNotFound": "Bu mekân bulunamadı.",
+  "mapSoon": "Harita ve duraklar hazırlanıyor",
+  "mapSoonBody": "Şimdilik durak bilgilerini mekân sayfalarında bulabilirsin.",
+  "assistantSoon": "Asistan hazırlanıyor",
+  "assistantSoonBody": "Şehirle ilgili sorularını buradan sorabileceksin.",
+  "plannerSoon": "Rota planlayıcı hazırlanıyor",
+  "plannerSoonBody": "Gün sayını, bütçeni ve ilgi alanlarını seçip günlük program alabileceksin.",
+  "language": "Dil",
+  "savedRoutes": "Kayıtlı rotalar",
+  "guestName": "Misafir",
+  "guestBody": "Rota kaydetmek için giriş yap veya hesap oluştur.",
+  "logout": "Çıkış yap",
+  "deleteAccount": "Hesabı sil",
+  "deleteTitle": "Hesabın silinsin mi?",
+  "deleteBody": "Bilgilerin ve kayıtlı rotaların kalıcı olarak silinir. Bu işlem geri alınamaz.",
+  "cancel": "Vazgeç",
+  "ratingLabel": "{rating} puan, {count} yorum",
+  "@ratingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceLevelLabel": "Fiyat seviyesi 3 üzerinden {level}",
+  "@priceLevelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "walkMinutes": "{minutes} dk yürüyüş",
+  "@walkMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "placeCount": "{count} mekân",
+  "@placeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeSummary": "{days} gün, {stops} durak",
+  "@routeSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "stops": {
+        "type": "int"
+      }
+    }
+  }
+}

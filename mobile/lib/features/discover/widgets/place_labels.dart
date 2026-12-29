@@ -1,0 +1,107 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/place.dart';
+
+typedef CategoryStyle = ({IconData icon, Color color, Color tint});
+
+extension PlaceCategoryUi on PlaceCategory {
+  CategoryStyle get style => switch (this) {
+    PlaceCategory.gastronomy => (
+      icon: Icons.restaurant,
+      color: AppColors.terracotta,
+      tint: AppColors.terracottaTint,
+    ),
+    PlaceCategory.sights => (
+      icon: Icons.account_balance,
+      color: AppColors.petrol,
+      tint: AppColors.petrolTint,
+    ),
+    PlaceCategory.care => (
+      icon: Icons.content_cut,
+      color: AppColors.plum,
+      tint: AppColors.plumTint,
+    ),
+  };
+
+  String label(AppLocalizations l10n) => switch (this) {
+    PlaceCategory.gastronomy => l10n.categoryGastronomy,
+    PlaceCategory.sights => l10n.categorySights,
+    PlaceCategory.care => l10n.categoryCare,
+  };
+}
+
+String formatDecimal(double value, String languageCode) {
+  final text = value.toStringAsFixed(1);
+  return languageCode == 'tr' ? text.replaceAll('.', ',') : text;
+}
+
+String formatDistance(int meters, String languageCode) =>
+    meters < 1000 ? '$meters m' : '${formatDecimal(meters / 1000, languageCode)} km';
+
+/// Puan, fiyat ve uzaklık satırı. Simgeler ekran okuyucuya sözle aktarılır.
+class PlaceFacts extends StatelessWidget {
+  const PlaceFacts(this.place, {super.key});
+
+  final Place place;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.muted);
+    final rating = formatDecimal(place.rating, language);
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Semantics(
+          label: l10n.ratingLabel(rating, place.reviewCount),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.star, size: 16, color: AppColors.star),
+              const SizedBox(width: 4),
+              Text(
+                rating,
+                style: style?.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600),
+              ),
+              Flexible(child: Text(' (${place.reviewCount})', style: style)),
+            ],
+          ),
+        ),
+        if (place.priceLevel == 0)
+          Text(l10n.free, style: style)
+        else
+          Text(
+            '₺' * place.priceLevel,
+            semanticsLabel: l10n.priceLevelLabel(place.priceLevel),
+            style: style,
+          ),
+        Text(formatDistance(place.distanceMeters, language), style: style),
+      ],
+    );
+  }
+}
+
+class OpenStatus extends StatelessWidget {
+  const OpenStatus(this.place, {super.key});
+
+  final Place place;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final open = place.isOpenAt(DateTime.now());
+    return Text(
+      open ? l10n.openNow : l10n.closedNow,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: open ? AppColors.success : AppColors.error,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
+}

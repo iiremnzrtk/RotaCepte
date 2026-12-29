@@ -1,0 +1,601 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('tr')];
+
+  /// No description provided for @chooseLanguageTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dilini seç'**
+  String get chooseLanguageTitle;
+
+  /// No description provided for @chooseLanguageBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu daha sonra profilinden değiştirebilirsin.'**
+  String get chooseLanguageBody;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get continueAction;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş yap'**
+  String get loginTitle;
+
+  /// No description provided for @loginBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı rotaların ve tercihlerin hesabında durur.'**
+  String get loginBody;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap oluştur'**
+  String get registerTitle;
+
+  /// No description provided for @name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad soyad'**
+  String get name;
+
+  /// No description provided for @email.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parola'**
+  String get password;
+
+  /// No description provided for @passwordHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 8 karakter'**
+  String get passwordHelp;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parolayı göster'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parolayı gizle'**
+  String get hidePassword;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın yok mu? Kayıt ol'**
+  String get noAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın var mı? Giriş yap'**
+  String get haveAccount;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafir olarak gez'**
+  String get continueAsGuest;
+
+  /// No description provided for @errorName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adını ve soyadını yaz.'**
+  String get errorName;
+
+  /// No description provided for @errorEmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta yaz, örneğin ad@ornek.com.'**
+  String get errorEmail;
+
+  /// No description provided for @errorPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parola en az 8 karakter olmalı.'**
+  String get errorPassword;
+
+  /// No description provided for @errorKvkk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt olmak için aydınlatma metnini onayla.'**
+  String get errorKvkk;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu e-postayla bir hesap var. Giriş yapmayı dene.'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorCredentials.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta veya parola hatalı.'**
+  String get errorCredentials;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Bağlantını kontrol edip yeniden dene.'**
+  String get errorGeneric;
+
+  /// No description provided for @kvkkConsent.
+  ///
+  /// In tr, this message translates to:
+  /// **'KVKK Aydınlatma Metni\'ni okudum, onaylıyorum.'**
+  String get kvkkConsent;
+
+  /// No description provided for @kvkkRead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metni oku'**
+  String get kvkkRead;
+
+  /// No description provided for @kvkkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'KVKK Aydınlatma Metni'**
+  String get kvkkTitle;
+
+  /// No description provided for @kvkkDraft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taslak. Kesin metin yayımlanmadan önce eklenecek.'**
+  String get kvkkDraft;
+
+  /// No description provided for @kvkkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
+  String get kvkkBody;
+
+  /// No description provided for @tabDiscover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet'**
+  String get tabDiscover;
+
+  /// No description provided for @tabMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita & Ulaşım'**
+  String get tabMap;
+
+  /// No description provided for @tabAssistant.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI Asistan'**
+  String get tabAssistant;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil'**
+  String get tabProfile;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün nereye?'**
+  String get homeTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân veya semt ara'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı temizle'**
+  String get clearSearch;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get categoryAll;
+
+  /// No description provided for @categoryGastronomy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeme içme'**
+  String get categoryGastronomy;
+
+  /// No description provided for @categorySights.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gezi ve kültür'**
+  String get categorySights;
+
+  /// No description provided for @categoryCare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişisel bakım'**
+  String get categoryCare;
+
+  /// No description provided for @planWithAi.
+  ///
+  /// In tr, this message translates to:
+  /// **'AI Planla'**
+  String get planWithAi;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen mekân yok'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir kelime dene veya filtreleri kaldır.'**
+  String get emptyBody;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreleri kaldır'**
+  String get clearFilters;
+
+  /// No description provided for @loadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekânlar yüklenemedi.'**
+  String get loadError;
+
+  /// No description provided for @retry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden dene'**
+  String get retry;
+
+  /// No description provided for @openNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an açık'**
+  String get openNow;
+
+  /// No description provided for @closedNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an kapalı'**
+  String get closedNow;
+
+  /// No description provided for @closed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get closed;
+
+  /// No description provided for @free.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get free;
+
+  /// No description provided for @openingHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma saatleri'**
+  String get openingHours;
+
+  /// No description provided for @specials.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spesiyaller'**
+  String get specials;
+
+  /// No description provided for @gettingThere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ulaşım'**
+  String get gettingThere;
+
+  /// No description provided for @noTransit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında kayıtlı durak yok.'**
+  String get noTransit;
+
+  /// No description provided for @bus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otobüs'**
+  String get bus;
+
+  /// No description provided for @metro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metro'**
+  String get metro;
+
+  /// No description provided for @train.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tren'**
+  String get train;
+
+  /// No description provided for @audioGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli rehber'**
+  String get audioGuide;
+
+  /// No description provided for @audioSample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme: anlatım kaydı henüz eklenmedi.'**
+  String get audioSample;
+
+  /// No description provided for @play.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynat'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get pause;
+
+  /// No description provided for @placeNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mekân bulunamadı.'**
+  String get placeNotFound;
+
+  /// No description provided for @mapSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita ve duraklar hazırlanıyor'**
+  String get mapSoon;
+
+  /// No description provided for @mapSoonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdilik durak bilgilerini mekân sayfalarında bulabilirsin.'**
+  String get mapSoonBody;
+
+  /// No description provided for @assistantSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asistan hazırlanıyor'**
+  String get assistantSoon;
+
+  /// No description provided for @assistantSoonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şehirle ilgili sorularını buradan sorabileceksin.'**
+  String get assistantSoonBody;
+
+  /// No description provided for @plannerSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rota planlayıcı hazırlanıyor'**
+  String get plannerSoon;
+
+  /// No description provided for @plannerSoonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün sayını, bütçeni ve ilgi alanlarını seçip günlük program alabileceksin.'**
+  String get plannerSoonBody;
+
+  /// No description provided for @language.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get language;
+
+  /// No description provided for @savedRoutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı rotalar'**
+  String get savedRoutes;
+
+  /// No description provided for @guestName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafir'**
+  String get guestName;
+
+  /// No description provided for @guestBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rota kaydetmek için giriş yap veya hesap oluştur.'**
+  String get guestBody;
+
+  /// No description provided for @logout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yap'**
+  String get logout;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabı sil'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın silinsin mi?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgilerin ve kayıtlı rotaların kalıcı olarak silinir. Bu işlem geri alınamaz.'**
+  String get deleteBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
+  /// No description provided for @ratingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rating} puan, {count} yorum'**
+  String ratingLabel(String rating, int count);
+
+  /// No description provided for @priceLevelLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat seviyesi 3 üzerinden {level}'**
+  String priceLevelLabel(int level);
+
+  /// No description provided for @walkMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk yürüyüş'**
+  String walkMinutes(int minutes);
+
+  /// No description provided for @placeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} mekân'**
+  String placeCount(int count);
+
+  /// No description provided for @routeSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün, {stops} durak'**
+  String routeSummary(int days, int stops);
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
