@@ -56,7 +56,7 @@ void main() {
     await tapText(tester, 'Harita & Ulaşım');
     expect(find.byType(FakeMap), findsOneWidget);
     await tapText(tester, 'AI Asistan');
-    expect(find.text('Asistan hazırlanıyor'), findsOneWidget);
+    expect(find.textContaining('Yapay zekâ özellikleri için'), findsOneWidget);
     await tapText(tester, 'Profil');
     expect(find.text('Hesabı sil'), findsNothing);
     await tester.tap(find.widgetWithText(FilledButton, 'Giriş yap'));
@@ -88,12 +88,6 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Bugün nereye?'), findsOneWidget);
-  });
-
-  testWidgets('AI Planla ekranı açılır', (tester) async {
-    await pumpApp(tester, token: sessionToken);
-    await tapText(tester, 'AI Planla');
-    expect(find.text('Rota planlayıcı hazırlanıyor'), findsOneWidget);
   });
 
   testWidgets('profil: dil değişir, hesap onayla silinir', (tester) async {
@@ -149,6 +143,26 @@ void main() {
     await tapText(tester, 'Keşfet');
     await tapText(tester, 'Kale Seyir Terası');
     await check();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'AI Asistan');
+    await check();
+    await tester.enterText(find.byType(TextField), 'müze');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Gönder'));
+    await tester.pumpAndSettle();
+    await check();
+    await tapText(tester, 'Çeviri');
+    await check();
+    await tapText(tester, 'Keşfet');
+    await tapText(tester, 'AI Planla');
+    await check();
+    await tapText(tester, 'Devam et');
+    await check();
+    await tapText(tester, 'Devam et');
+    await check();
+    await tapText(tester, 'Rotayı oluştur');
+    await check();
     handle.dispose();
   });
 
@@ -164,6 +178,23 @@ void main() {
     await tapText(tester, 'Kale Seyir Terası');
     await tapText(tester, 'Profil');
     await tapText(tester, 'Çevrimdışı paketler');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('%200 yazı boyutunda asistan ve planlayıcı taşmaz', (tester) async {
+    await pumpApp(tester, token: sessionToken, textScale: 2);
+    await tapText(tester, 'AI Asistan');
+    await tester.enterText(find.byType(TextField), 'müze');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Gönder'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Çeviri');
+    await tapText(tester, 'Keşfet');
+    await tapText(tester, 'AI Planla');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Rotayı oluştur');
+    expect(find.text('Günlük program'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -167,6 +167,17 @@ void main() {
     expect((await open().read(offlineProvider.future)).packs, isEmpty);
   });
 
+  test('yapay zekânın uydurduğu mekân atlanır, hiç mekân kalmazsa hata verir', () async {
+    SavedRoute withPlaces(String id, List<String> ids) =>
+        SavedRoute(id: id, name: route.name, days: 1, placeIds: ids);
+    final container = open();
+    final controller = container.read(offlineProvider.notifier);
+    await controller.download(withPlaces('a', ['kale-terasi', '999']));
+    final pack = container.read(offlineProvider).requireValue.packs['a']!;
+    expect(pack.places.map((place) => place.id), ['kale-terasi']);
+    await expectLater(controller.download(withPlaces('b', ['999'])), throwsStateError);
+  });
+
   test('açılışta yarım klasör silinir, bozuk paket ötekini engellemez', () async {
     await open().read(offlineProvider.notifier).download(route);
     final half = Directory('${root.path}/packs/yarim')..createSync();

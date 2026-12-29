@@ -23,6 +23,15 @@ class SignedIn extends Session {
 
 final authControllerProvider = AsyncNotifierProvider<AuthController, Session>(AuthController.new);
 
+/// Giriş yapan hesabın e-postası; çıkışta ve misafirde `null`. Hesaba bağlı
+/// durumlar bunu izler, hesap değişince sıfırlanır.
+final signedInEmailProvider = Provider<String?>(
+  (ref) => switch (ref.watch(authControllerProvider).value) {
+    SignedIn(:final user) => user.email,
+    _ => null,
+  },
+);
+
 /// Hatalar [AuthException] olarak ekrana iletilir, oturum durumu değişmez.
 class AuthController extends AsyncNotifier<Session> {
   TokenStorage get _storage => ref.read(tokenStorageProvider);
@@ -37,6 +46,9 @@ class AuthController extends AsyncNotifier<Session> {
     } on AuthException {
       await _storage.clear();
       return const SignedOut();
+    } catch (_) {
+      // Sunucuya ulaşılamadı: jeton durur, indirilmiş paketler misafir olarak açılır.
+      return const GuestSession();
     }
   }
 

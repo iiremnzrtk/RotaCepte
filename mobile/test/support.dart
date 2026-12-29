@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,8 @@ import 'package:rotacepte/app.dart';
 import 'package:rotacepte/core/geo/geo_point.dart';
 import 'package:rotacepte/core/settings/locale_controller.dart';
 import 'package:rotacepte/core/storage/token_storage.dart';
+import 'package:rotacepte/features/assistant/data/assistant_service.dart';
+import 'package:rotacepte/features/assistant/data/voice.dart';
 import 'package:rotacepte/features/auth/data/auth_repository.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/data/place_repository.dart';
@@ -18,6 +21,7 @@ import 'package:rotacepte/features/map/city_map.dart';
 import 'package:rotacepte/features/offline/data/map_region_downloader.dart';
 import 'package:rotacepte/features/offline/data/offline_pack.dart';
 import 'package:rotacepte/features/offline/data/pack_store.dart';
+import 'package:rotacepte/features/planner/data/route_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MemoryTokenStorage implements TokenStorage {
@@ -41,6 +45,10 @@ Future<MemoryTokenStorage> pumpApp(
   FakeLocationService? location,
   FakeGuideNotifier? notifier,
   PackStore? packStore,
+  AssistantService? assistant,
+  FakeRecorder? recorder,
+  FakeSpeech? speech,
+  RouteRepository? routes,
 }) async {
   tester.view.physicalSize = const Size(360, 780);
   tester.view.devicePixelRatio = 1;
@@ -57,6 +65,14 @@ Future<MemoryTokenStorage> pumpApp(
         tokenStorageProvider.overrideWithValue(storage),
         authRepositoryProvider.overrideWithValue(MockAuthRepository(delay: Duration.zero)),
         placeRepositoryProvider.overrideWithValue(const MockPlaceRepository(delay: Duration.zero)),
+        routeRepositoryProvider.overrideWithValue(
+          routes ?? MockRouteRepository(delay: Duration.zero),
+        ),
+        assistantServiceProvider.overrideWithValue(
+          assistant ?? const MockAssistantService(delay: Duration.zero),
+        ),
+        voiceRecorderProvider.overrideWithValue(recorder ?? FakeRecorder()),
+        speechOutputProvider.overrideWithValue(speech ?? FakeSpeech()),
         locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
         guideNotifierProvider.overrideWithValue(notifier ?? FakeGuideNotifier()),
         packStoreProvider.overrideWithValue(packStore),
@@ -149,6 +165,42 @@ class FakeMapRegions implements MapRegionDownloader {
 
   @override
   Future<void> deleteFor(String routeId) async => deleted.add(routeId);
+}
+
+class FakeRecorder implements VoiceRecorder {
+  bool granted = true;
+  int cancelled = 0;
+
+  @override
+  Future<bool> start() async => granted;
+
+  @override
+  Future<Uint8List> stop() async => wavFromPcm16(Uint8List(4), sampleRate: 16000);
+
+  @override
+  Future<void> cancel() async => cancelled++;
+
+  @override
+  Future<void> dispose() async {}
+}
+
+/// Okuma, [finish] çağrılana kadar sürer.
+class FakeSpeech implements SpeechOutput {
+  final spoken = <({String text, String language})>[];
+  bool available = true;
+  Completer<void>? _current;
+
+  void finish() => _current?.complete();
+
+  @override
+  Future<void> speak(String text, {required String language}) {
+    if (!available) throw UnsupportedError('ses yok');
+    spoken.add((text: text, language: language));
+    return (_current = Completer<void>()).future;
+  }
+
+  @override
+  Future<void> stop() async {}
 }
 
 /// Dosya sistemi olmadan çalışan depo.

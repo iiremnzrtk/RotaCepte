@@ -89,7 +89,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kvkkBody =>
-      'We process your name, email and language preference to create your account. Your password is never stored in readable form.\n\nYour location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\nYou can delete your account at any time from the Profile screen.';
+      'We process your name, email and language preference to create your account. Your password is never stored in readable form.\n\nYour location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\nWhat you write to the AI assistant and your voice recordings are sent to the Google Gemini service to produce an answer. The app does not keep voice recordings.\n\nYou can delete your account at any time from the Profile screen.';
 
   @override
   String get tabDiscover => 'Discover';
@@ -189,19 +189,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeNotFound => 'This place could not be found.';
-
-  @override
-  String get assistantSoon => 'The assistant is on the way';
-
-  @override
-  String get assistantSoonBody => 'You will be able to ask questions about the city here.';
-
-  @override
-  String get plannerSoon => 'The route planner is on the way';
-
-  @override
-  String get plannerSoonBody =>
-      'You will pick your days, budget and interests to get a daily plan.';
 
   @override
   String get language => 'Language';
@@ -379,4 +366,199 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioFailed =>
       'The narration could not be played. Check your connection and try again.';
+
+  @override
+  String get errorSession => 'Your session has expired. Log out and log in again.';
+
+  @override
+  String get errorTooMany => 'Too many requests in a short time. Try again in a minute.';
+
+  @override
+  String get errorAiUnavailable => 'The AI service is not responding right now. Try again shortly.';
+
+  @override
+  String get aiSignInBody => 'Log in or create an account to use the AI features.';
+
+  @override
+  String get assistantModeChat => 'Ask';
+
+  @override
+  String get assistantModeTranslate => 'Translate';
+
+  @override
+  String get assistantEmpty => 'Type a question about the city or say it aloud.';
+
+  @override
+  String get translateEmpty => 'Type the text to translate or say it aloud.';
+
+  @override
+  String get assistantHint => 'Type your question';
+
+  @override
+  String get translateHint => 'Type your text';
+
+  @override
+  String get translateFrom => 'Translate from';
+
+  @override
+  String get translateTo => 'Translate to';
+
+  @override
+  String get swapLanguages => 'Swap languages';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get recordVoice => 'Speak';
+
+  @override
+  String get cancelRecording => 'Discard recording';
+
+  @override
+  String get finishRecording => 'Finish and send';
+
+  @override
+  String recording(String time) {
+    return 'Listening, $time';
+  }
+
+  @override
+  String get transcribing => 'Turning your speech into text';
+
+  @override
+  String get assistantTyping => 'Preparing the answer';
+
+  @override
+  String get translating => 'Translating';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get stopListening => 'Stop';
+
+  @override
+  String get youSaid => 'You';
+
+  @override
+  String get assistantSaid => 'Assistant';
+
+  @override
+  String get microphoneDenied =>
+      'The microphone could not be opened. Check the microphone permission in the app settings.';
+
+  @override
+  String get nothingHeard => 'No speech was detected. Move closer to the microphone and try again.';
+
+  @override
+  String get noVoice =>
+      'This answer could not be read aloud. Your device may not have a voice for this language.';
+
+  @override
+  String get sampleData => 'Sample data: not connected to the server.';
+
+  @override
+  String planStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get planDaysTitle => 'How many days are you staying?';
+
+  @override
+  String planDaysValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fewerDays => 'One day less';
+
+  @override
+  String get moreDays => 'One day more';
+
+  @override
+  String get planBudgetTitle => 'What is your budget?';
+
+  @override
+  String get budgetLow => 'Budget';
+
+  @override
+  String get budgetMedium => 'Mid-range';
+
+  @override
+  String get budgetHigh => 'High';
+
+  @override
+  String get planInterestsTitle => 'What are you interested in?';
+
+  @override
+  String get planInterestsBody => 'Pick as many as you like. With none, you get a general tour.';
+
+  @override
+  String get interestFood => 'Local food';
+
+  @override
+  String get interestHistory => 'History';
+
+  @override
+  String get interestMuseums => 'Museums';
+
+  @override
+  String get interestNature => 'Nature';
+
+  @override
+  String get interestArt => 'Art';
+
+  @override
+  String get interestShopping => 'Shopping';
+
+  @override
+  String get interestCare => 'Personal care';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get createPlan => 'Create route';
+
+  @override
+  String get planLoading => 'Preparing your route. This can take half a minute.';
+
+  @override
+  String get routeTitle => 'Daily plan';
+
+  @override
+  String dayTitle(int number) {
+    return 'Day $number';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get routeNotFound => 'This route could not be found.';
+
+  @override
+  String get routeNoPlan => 'This route has no daily plan.';
+
+  @override
+  String get routesLoadError => 'Your routes could not be loaded.';
+
+  @override
+  String get routesEmpty => 'No routes yet. Create your first one with Plan with AI.';
+
+  @override
+  String get saveOffline => 'Save offline';
+
+  @override
+  String get viewPlan => 'View plan';
 }

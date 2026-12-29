@@ -67,7 +67,10 @@ class PackStore {
     if (response.statusCode != 200) {
       throw http.ClientException('HTTP ${response.statusCode}', url);
     }
-    final extension = RegExp(r'\.[A-Za-z0-9]{1,5}$').stringMatch(url.path) ?? '.mp3';
+    // Sesli rehber ucunun adresinde uzantı yok; iOS türü uzantıdan anlar.
+    final isWav = response.headers['content-type']?.contains('wav') ?? false;
+    final extension =
+        RegExp(r'\.[A-Za-z0-9]{1,5}$').stringMatch(url.path) ?? (isWav ? '.wav' : '.mp3');
     final name = '${_safe(placeId)}$extension';
     await File('${await directoryOf(routeId)}/$name').writeAsBytes(response.bodyBytes, flush: true);
     return (name: name, bytes: response.bodyBytes.length);

@@ -21,13 +21,13 @@ Durum yönetimi Riverpod, gezinme `go_router` ile. Ekran tasarımları `../docs/
 
 ## Veri kaynağı
 
-Varsayılan olarak sahte veri kullanılır: mekânlar kurgusaldır, giriş ekranı parolayı denetlemez. Mekân ve durakları backend'den okumak için:
+Varsayılan olarak sahte veri kullanılır: mekânlar kurgusaldır, giriş ekranı parolayı denetlemez. Backend'e bağlanmak için:
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
-`10.0.2.2`, Android emülatöründen bilgisayarın kendisidir. Giriş ve kayıt henüz API'ye bağlı değildir. Backend CORS izni vermediğinden bu seçenek tarayıcıda çalışmaz.
+`10.0.2.2`, Android emülatöründen bilgisayarın kendisidir. Giriş, mekânlar, rotalar ve asistan bu adresi kullanır. Rota ve ses uçları Faz 5 backend'ini, sohbet ve çeviri Faz 4 backend'ini ister. Açılışta sunucuya ulaşılamazsa oturum silinmez, uygulama misafir olarak açılır. Backend CORS izni vermediğinden bu seçenek tarayıcıda çalışmaz.
 
 ## Harita, konum ve çevrimdışı paket
 
@@ -38,9 +38,16 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
 
 Android derlemesi JDK 21, iOS derlemesi en az iOS 15.5 ister.
 
+## Yapay zekâ ve ses
+
+- Planlayıcı ve asistan giriş ister, uçlar JWT ile korunur. Sohbet yalnızca bellekte tutulur, çıkışta silinir.
+- Sesli soru 16 kHz WAV olarak `POST /ai/stt` ucuna gider, en çok 60 saniyedir ve cihaza yazılmaz. Sunucunun `yerel_yedek` yanıtı konuşma metni olmadığından hata sayılır.
+- Yanıtlar cihazın kendi sesiyle okunur (`flutter_tts`); API'de serbest metin seslendirme ucu yoktur. Sesle sorulan sorunun yanıtı kendiliğinden okunur.
+- Sohbete konum yalnızca haritada konum açıkken eklenir.
+
 ## Bekleyenler
 
-- GPS, bildirim, ses ve çevrimdışı paket gerçek cihazda veya emülatörde henüz denenmedi.
+- Mikrofon, seslendirme, GPS, bildirim, ses ve çevrimdışı paket gerçek cihazda veya emülatörde henüz denenmedi.
 - KVKK metni taslaktır. `docs/kvkk-aydinlatma-metni.md` gelince `kvkkBody` metni değişir.
-- Ses kayıtları Faz 5'ten gelecek. Kaydı olmayan rehberde yalnızca süre ilerler.
-- Kayıtlı rotalar örnektir. Gerçek rotalar, AI asistan ve planlayıcı Faz 8'de gelir.
+- Yapay zekâ ekranları sözleşmeye göre sahte yanıtlarla test edildi, çalışan backend ile henüz denenmedi.
+- Kaydı olmayan sesli rehberde yalnızca süre ilerler.
