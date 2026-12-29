@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RotaCepte API",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "paths": {
     "/health": {
@@ -570,6 +570,124 @@
           }
         }
       }
+    },
+    "/ai/chat": {
+      "post": {
+        "tags": [
+          "yapay zeka"
+        ],
+        "summary": "Sohbet",
+        "description": "Turist asistanı. Yalnızca veritabanındaki mekân ve ulaşım kayıtlarına dayanarak yanıtlar.",
+        "operationId": "sohbet_ai_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SohbetIstegi"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SohbetYaniti"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Dakikalık istek sınırı aşıldı (Retry-After başlığına bak)"
+          },
+          "502": {
+            "description": "Yapay zekâ servisi hata verdi"
+          },
+          "503": {
+            "description": "Yapay zekâ servisi yoğun veya yapılandırılmamış"
+          },
+          "504": {
+            "description": "Yapay zekâ servisi zamanında yanıt vermedi"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/ai/translate": {
+      "post": {
+        "tags": [
+          "yapay zeka"
+        ],
+        "summary": "Ceviri",
+        "description": "Yazılı metni veya konuşmanın yazıya dökülmüş hâlini çevirir.",
+        "operationId": "ceviri_ai_translate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CeviriIstegi"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CeviriYaniti"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Dakikalık istek sınırı aşıldı (Retry-After başlığına bak)"
+          },
+          "502": {
+            "description": "Yapay zekâ servisi hata verdi"
+          },
+          "503": {
+            "description": "Yapay zekâ servisi yoğun veya yapılandırılmamış"
+          },
+          "504": {
+            "description": "Yapay zekâ servisi zamanında yanıt vermedi"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -619,6 +737,72 @@
           "kapali_mi"
         ],
         "title": "CalismaSaatiYaniti"
+      },
+      "CeviriIstegi": {
+        "properties": {
+          "metin": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Metin",
+            "description": "Yazılı metin veya konuşmadan yazıya dökülmüş metin"
+          },
+          "hedef_dil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hedef Dil",
+            "description": "Boşsa kullanıcının tercih_dili değeri"
+          },
+          "kaynak_dil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kaynak Dil",
+            "description": "Boşsa otomatik algılanır"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metin"
+        ],
+        "title": "CeviriIstegi"
+      },
+      "CeviriYaniti": {
+        "properties": {
+          "ceviri": {
+            "type": "string",
+            "title": "Ceviri"
+          },
+          "kaynak_dil": {
+            "type": "string",
+            "title": "Kaynak Dil",
+            "description": "Verilen veya algılanan dil"
+          },
+          "hedef_dil": {
+            "type": "string",
+            "title": "Hedef Dil"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ceviri",
+          "kaynak_dil",
+          "hedef_dil"
+        ],
+        "title": "CeviriYaniti"
       },
       "DilGuncelleme": {
         "properties": {
@@ -1160,6 +1344,121 @@
           "rol"
         ],
         "title": "RolGuncelleme"
+      },
+      "SohbetIletisi": {
+        "properties": {
+          "rol": {
+            "type": "string",
+            "enum": [
+              "kullanici",
+              "asistan"
+            ],
+            "title": "Rol"
+          },
+          "metin": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Metin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rol",
+          "metin"
+        ],
+        "title": "SohbetIletisi"
+      },
+      "SohbetIstegi": {
+        "properties": {
+          "mesaj": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Mesaj"
+          },
+          "gecmis": {
+            "items": {
+              "$ref": "#/components/schemas/SohbetIletisi"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Gecmis",
+            "description": "Önceki iletiler, eskiden yeniye. Sunucu saklamaz, uygulama gönderir",
+            "default": []
+          },
+          "enlem": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enlem"
+          },
+          "boylam": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boylam"
+          },
+          "dil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dil",
+            "description": "Yanıt dili. Boşsa kullanıcının tercih_dili değeri"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mesaj"
+        ],
+        "title": "SohbetIstegi"
+      },
+      "SohbetYaniti": {
+        "properties": {
+          "yanit": {
+            "type": "string",
+            "title": "Yanit"
+          },
+          "dil": {
+            "type": "string",
+            "title": "Dil"
+          },
+          "kaynaklar": {
+            "items": {
+              "$ref": "#/components/schemas/MekanOzeti"
+            },
+            "type": "array",
+            "title": "Kaynaklar",
+            "description": "Yanıtta geçen mekânlar, geçiş sırasıyla"
+          }
+        },
+        "type": "object",
+        "required": [
+          "yanit",
+          "dil",
+          "kaynaklar"
+        ],
+        "title": "SohbetYaniti"
       },
       "SpesiyalYaniti": {
         "properties": {
