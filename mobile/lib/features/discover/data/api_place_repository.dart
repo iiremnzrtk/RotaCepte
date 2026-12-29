@@ -72,7 +72,11 @@ class ApiPlaceRepository implements PlaceRepository {
       },
       specials: [
         for (final item in _list(json['spesiyaller']))
-          Special(LocalizedText.same(item['ad'] as String), (item['fiyat'] as num?)?.round()),
+          Special(
+            LocalizedText.same(item['ad'] as String),
+            item['fiyat'] as num?,
+            description: item['aciklama'] as String? ?? '',
+          ),
       ],
       transit: [for (final line in _list(json['ulasim_hatlari'])) _stop(line)],
       audioGuideUrl: audio == null || audio.isEmpty ? null : _baseUrl.resolve(audio),

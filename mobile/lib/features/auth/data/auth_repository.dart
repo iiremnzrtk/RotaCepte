@@ -5,11 +5,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import 'api_auth_repository.dart';
 
-class AppUser {
-  const AppUser({required this.name, required this.email});
+enum UserRole {
+  tourist('turist'),
+  business('mod'),
+  admin('admin');
 
+  const UserRole(this.code);
+
+  factory UserRole.fromCode(Object? code) =>
+      values.firstWhere((role) => role.code == code, orElse: () => tourist);
+
+  /// API'deki `rol` değeri.
+  final String code;
+}
+
+class AppUser {
+  const AppUser({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.role = UserRole.tourist,
+  });
+
+  final String id;
   final String name;
   final String email;
+  final UserRole role;
 }
 
 typedef AuthResult = ({String token, AppUser user});
@@ -39,7 +60,8 @@ abstract interface class AuthRepository {
   Future<void> deleteAccount(String token);
 }
 
-/// Sahte veri: parola denetlenmez, imzasız örnek jeton üretilir.
+/// Sahte veri: parola denetlenmez, imzasız örnek jeton üretilir. `isletme@` ile
+/// başlayan e-posta işletme sahibi, `admin@` ile başlayan yönetici olur.
 class MockAuthRepository implements AuthRepository {
   MockAuthRepository({this.delay = const Duration(milliseconds: 400)});
 
@@ -50,7 +72,7 @@ class MockAuthRepository implements AuthRepository {
   Future<AuthResult> login({required String email, required String password}) async {
     await Future<void>.delayed(delay);
     final key = email.toLowerCase();
-    final user = _users[key] ?? AppUser(name: key.split('@').first, email: key);
+    final user = _users[key] ?? _user(key.split('@').first, key);
     return (token: _token(user), user: user);
   }
 
@@ -65,7 +87,7 @@ class MockAuthRepository implements AuthRepository {
     await Future<void>.delayed(delay);
     final key = email.toLowerCase();
     if (_users.containsKey(key)) throw const AuthException(AuthError.emailTaken);
-    final user = _users[key] = AppUser(name: name, email: key);
+    final user = _users[key] = _user(name, key);
     return (token: _token(user), user: user);
   }
 
@@ -74,7 +96,7 @@ class MockAuthRepository implements AuthRepository {
     try {
       final payload = token.split('.')[1];
       final data = jsonDecode(utf8.decode(base64Url.decode(payload))) as Map<String, dynamic>;
-      return AppUser(name: data['name'] as String, email: data['sub'] as String);
+      return _user(data['name'] as String, data['sub'] as String);
     } catch (_) {
       throw const AuthException(AuthError.invalidToken);
     }
@@ -86,6 +108,17 @@ class MockAuthRepository implements AuthRepository {
     await Future<void>.delayed(delay);
     _users.remove(user.email);
   }
+
+  static AppUser _user(String name, String email) => AppUser(
+    id: email,
+    name: name,
+    email: email,
+    role: switch (email.split('@').first) {
+      'isletme' => UserRole.business,
+      'admin' => UserRole.admin,
+      _ => UserRole.tourist,
+    },
+  );
 
   String _token(AppUser user) {
     final payload = base64Url.encode(

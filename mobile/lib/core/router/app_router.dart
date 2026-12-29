@@ -4,12 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/assistant/assistant_screen.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/auth/data/auth_repository.dart';
 import '../../features/auth/screens/kvkk_screen.dart';
 import '../../features/auth/screens/language_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/discover/screens/home_screen.dart';
 import '../../features/discover/screens/place_detail_screen.dart';
+import '../../features/manage/admin_place_screen.dart';
+import '../../features/manage/admin_screen.dart';
+import '../../features/manage/business_place_screen.dart';
+import '../../features/manage/business_screen.dart';
 import '../../features/map/map_screen.dart';
 import '../../features/offline/offline_screen.dart';
 import '../../features/planner/planner_screen.dart';
@@ -30,6 +35,13 @@ abstract final class Routes {
   static const profile = '/profile';
   static const planner = '/planner';
   static const offline = '/offline';
+  static const business = '/business';
+  static const admin = '/admin';
+  static const adminNewPlace = '/admin/new';
+
+  static String businessPlace(String id) => '$business/${Uri.encodeComponent(id)}';
+
+  static String adminPlace(String id) => '$admin/place/${Uri.encodeComponent(id)}';
 
   static String route(String id) => '/route/${Uri.encodeComponent(id)}';
 
@@ -50,12 +62,23 @@ String? resolveRedirect({
     SignedOut() =>
       const {Routes.login, Routes.register, Routes.kvkk}.contains(location) ? null : Routes.login,
     GuestSession() =>
-      const {Routes.splash, Routes.language}.contains(location) ? Routes.home : null,
-    SignedIn() =>
-      const {Routes.splash, Routes.language, Routes.login, Routes.register}.contains(location)
+      const {Routes.splash, Routes.language}.contains(location) || !_allowed(location, null)
+          ? Routes.home
+          : null,
+    SignedIn(:final user) =>
+      const {Routes.splash, Routes.language, Routes.login, Routes.register}.contains(location) ||
+              !_allowed(location, user.role)
           ? Routes.home
           : null,
   };
+}
+
+/// Yönetim ekranları yalnızca kendi rolüne açılır; asıl denetim sunucudadır.
+bool _allowed(String location, UserRole? role) {
+  bool under(String root) => location == root || location.startsWith('$root/');
+  if (under(Routes.business)) return role == UserRole.business;
+  if (under(Routes.admin)) return role == UserRole.admin;
+  return true;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -92,6 +115,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => RouteScreen(routeId: state.pathParameters['id']!),
       ),
       GoRoute(path: Routes.offline, builder: (_, _) => const OfflineScreen()),
+      GoRoute(path: Routes.business, builder: (_, _) => const BusinessScreen()),
+      GoRoute(
+        path: '${Routes.business}/:id',
+        builder: (_, state) => BusinessPlaceScreen(placeId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.admin, builder: (_, _) => const AdminScreen()),
+      GoRoute(path: Routes.adminNewPlace, builder: (_, _) => const AdminPlaceScreen()),
+      GoRoute(
+        path: '${Routes.admin}/place/:id',
+        builder: (_, state) => AdminPlaceScreen(placeId: state.pathParameters['id']),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [

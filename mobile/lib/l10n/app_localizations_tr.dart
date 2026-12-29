@@ -89,7 +89,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kvkkBody =>
-      'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.';
+      'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nYazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.';
 
   @override
   String get tabDiscover => 'Keşfet';
@@ -543,4 +543,332 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewPlan => 'Programı gör';
+
+  @override
+  String get errorForbidden => 'Bu işlem için yetkin yok.';
+
+  @override
+  String get errorNotFound => 'Kayıt bulunamadı, silinmiş olabilir.';
+
+  @override
+  String get errorRejected => 'Sunucu bilgileri kabul etmedi. Alanları kontrol edip yeniden dene.';
+
+  @override
+  String get errorRequired => 'Bu alanı doldur.';
+
+  @override
+  String get errorNumber => 'Geçerli bir numara yaz.';
+
+  @override
+  String get errorPrice => 'Fiyatı 120 veya 120,50 gibi yaz.';
+
+  @override
+  String errorCoordinate(int limit) {
+    return '-$limit ile $limit arasında bir sayı yaz.';
+  }
+
+  @override
+  String get edit => 'Düzenle';
+
+  @override
+  String get delete => 'Sil';
+
+  @override
+  String get saved => 'Kaydedildi.';
+
+  @override
+  String get reviews => 'Yorumlar';
+
+  @override
+  String get reviewsEmpty => 'Henüz yorum yok.';
+
+  @override
+  String get reviewsLoadError => 'Yorumlar yüklenemedi.';
+
+  @override
+  String get moreReviews => 'Daha fazla yorum';
+
+  @override
+  String get loadingMore => 'Yükleniyor';
+
+  @override
+  String get signInToReview => 'Yorum yazmak için giriş yap';
+
+  @override
+  String get writeReview => 'Yorum yaz';
+
+  @override
+  String get editReview => 'Yorumunu düzenle';
+
+  @override
+  String get yourReview => 'Senin yorumun';
+
+  @override
+  String get visitor => 'Ziyaretçi';
+
+  @override
+  String starsLabel(int count) {
+    return '5 üzerinden $count yıldız';
+  }
+
+  @override
+  String get reviewText => 'Yorumun (isteğe bağlı)';
+
+  @override
+  String get chooseRating => 'Önce puan ver';
+
+  @override
+  String get publishReview => 'Yorumu yayınla';
+
+  @override
+  String get reviewExists =>
+      'Bu mekâna daha önce yorum yazmışsın. Listede bulup düzenleyebilirsin; görünmüyorsa yönetici gizlemiş olabilir.';
+
+  @override
+  String get deleteReviewTitle => 'Yorumun silinsin mi?';
+
+  @override
+  String get deleteReviewBody => 'Puanın ve fotoğrafın da silinir. Bu işlem geri alınamaz.';
+
+  @override
+  String get addPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get changePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get removePhoto => 'Seçimi kaldır';
+
+  @override
+  String get reviewPhoto => 'Yorum fotoğrafı';
+
+  @override
+  String get photoLoadError => 'Fotoğraf yüklenemedi.';
+
+  @override
+  String get photoUnsupported => 'Yalnızca JPG veya PNG fotoğraf ekleyebilirsin.';
+
+  @override
+  String get photoTooLarge => 'Fotoğraf 5 MB\'tan büyük olamaz.';
+
+  @override
+  String get photoPickFailed => 'Fotoğraf açılamadı. Başka bir fotoğraf dene.';
+
+  @override
+  String get photoUploadFailed =>
+      'Yorumun kaydedildi ama fotoğraf yüklenemedi. Yeniden deneyebilirsin.';
+
+  @override
+  String get report => 'Bildir';
+
+  @override
+  String get reportTitle => 'Yorumu bildir';
+
+  @override
+  String get reportInsult => 'Hakaret veya nefret söylemi';
+
+  @override
+  String get reportSpam => 'Reklam veya spam';
+
+  @override
+  String get reportPhoto => 'Uygunsuz fotoğraf';
+
+  @override
+  String get reportFalse => 'Yanıltıcı bilgi';
+
+  @override
+  String get reportOther => 'Başka bir neden';
+
+  @override
+  String get reportDetails => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get reportSend => 'Bildirimi gönder';
+
+  @override
+  String get reportSent => 'Bildirimin yöneticiye iletildi.';
+
+  @override
+  String get reportExists => 'Bu yorumu daha önce bildirmişsin.';
+
+  @override
+  String get businessReply => 'İşletmenin yanıtı';
+
+  @override
+  String get reply => 'Yanıtla';
+
+  @override
+  String get editReply => 'Yanıtı düzenle';
+
+  @override
+  String get replyTitle => 'Yoruma yanıt';
+
+  @override
+  String get replyText => 'Yanıtın';
+
+  @override
+  String get publishReply => 'Yanıtı yayınla';
+
+  @override
+  String get businessTitle => 'İşletmem';
+
+  @override
+  String businessBody(String id) {
+    return 'Düzenlemek için kendi mekânını seç. Mekânın hesabına bağlı değilse yöneticiye hesap numaranı ilet: $id';
+  }
+
+  @override
+  String get notYourPlace => 'Bu mekân senin hesabına bağlı değil.';
+
+  @override
+  String get opensAt => 'Açılış saati';
+
+  @override
+  String get closesAt => 'Kapanış saati';
+
+  @override
+  String get saveHours => 'Saatleri kaydet';
+
+  @override
+  String get specialsEmpty => 'Henüz spesiyal yok.';
+
+  @override
+  String get specialName => 'Spesiyalin adı';
+
+  @override
+  String get specialPrice => 'Fiyat, ₺ (isteğe bağlı)';
+
+  @override
+  String get descriptionOptional => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get addSpecial => 'Spesiyal ekle';
+
+  @override
+  String get removeSpecial => 'Spesiyali çıkar';
+
+  @override
+  String get saveSpecials => 'Spesiyalleri kaydet';
+
+  @override
+  String get adminTitle => 'Yönetici paneli';
+
+  @override
+  String get adminReports => 'Raporlar';
+
+  @override
+  String get adminPlaces => 'Mekânlar';
+
+  @override
+  String get reportsEmpty => 'Bildirilen yorum yok.';
+
+  @override
+  String get reportsLoadError => 'Raporlar yüklenemedi.';
+
+  @override
+  String reviewNumber(String id) {
+    return 'Yorum $id';
+  }
+
+  @override
+  String get reportPending => 'Bekliyor';
+
+  @override
+  String get reportReviewed => 'İncelendi';
+
+  @override
+  String get reviewVisible => 'yayında';
+
+  @override
+  String get reviewHidden => 'gizli';
+
+  @override
+  String get showReview => 'Yorumu göster';
+
+  @override
+  String get hideReview => 'Gizle';
+
+  @override
+  String get keepReview => 'Yayında tut';
+
+  @override
+  String get publishAgain => 'Yayınla';
+
+  @override
+  String get reviewNotFound =>
+      'Yorum yayındakiler arasında bulunamadı, daha önce gizlenmiş olabilir.';
+
+  @override
+  String get addPlace => 'Mekân ekle';
+
+  @override
+  String get editPlace => 'Mekânı düzenle';
+
+  @override
+  String get placeName => 'Mekân adı';
+
+  @override
+  String get placeCategory => 'Kategori';
+
+  @override
+  String get placeAddress => 'Adres (isteğe bağlı)';
+
+  @override
+  String get placeCover => 'Kapak fotoğrafı adresi (isteğe bağlı)';
+
+  @override
+  String get placeOwner => 'İşletme sahibinin hesap numarası';
+
+  @override
+  String get placeOwnerHelp =>
+      'İşletme sahibi numarasını İşletmem ekranında görür. Boş bırakırsan mevcut sahip değişmez.';
+
+  @override
+  String get planPriceLevel => 'Fiyat seviyesi';
+
+  @override
+  String get latitude => 'Enlem';
+
+  @override
+  String get longitude => 'Boylam';
+
+  @override
+  String get savePlace => 'Mekânı kaydet';
+
+  @override
+  String get deletePlace => 'Mekânı sil';
+
+  @override
+  String deletePlaceBody(String name) {
+    return '$name; saatleri, spesiyalleri, ulaşım hatları ve bütün yorumlarıyla birlikte kalıcı olarak silinir.';
+  }
+
+  @override
+  String get transitLines => 'Ulaşım hatları';
+
+  @override
+  String get addLine => 'Hat ekle';
+
+  @override
+  String get editLine => 'Hattı düzenle';
+
+  @override
+  String deleteLine(String code) {
+    return '$code hattını sil';
+  }
+
+  @override
+  String get deleteLineBody => 'Hat bu mekândan kalıcı olarak silinir.';
+
+  @override
+  String get lineCode => 'Hat kodu';
+
+  @override
+  String get lineStop => 'Durak adı';
+
+  @override
+  String get lineTransfer => 'Aktarma bilgisi (isteğe bağlı)';
+
+  @override
+  String get saveLine => 'Hattı kaydet';
 }

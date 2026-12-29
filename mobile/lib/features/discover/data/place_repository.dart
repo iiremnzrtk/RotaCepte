@@ -15,21 +15,26 @@ abstract interface class PlaceRepository {
   Future<Place?> fetchPlace(String id);
 }
 
+/// Sahte veri: işletme ve yönetim ekranlarındaki değişiklikler [places]
+/// listesinde, uygulama kapanana kadar durur.
 class MockPlaceRepository implements PlaceRepository {
-  const MockPlaceRepository({this.delay = const Duration(milliseconds: 300)});
+  MockPlaceRepository({this.delay = const Duration(milliseconds: 300)});
 
   final Duration delay;
+  final List<Place> places = [...mockPlaces];
+
+  void replace(Place place) => places[places.indexWhere((item) => item.id == place.id)] = place;
 
   @override
   Future<List<Place>> fetchPlaces() async {
     await Future<void>.delayed(delay);
-    return mockPlaces;
+    return [...places];
   }
 
   @override
   Future<Place?> fetchPlace(String id) async {
     await Future<void>.delayed(delay);
-    return mockPlaces.where((place) => place.id == id).firstOrNull;
+    return places.where((place) => place.id == id).firstOrNull;
   }
 }
 
@@ -41,6 +46,6 @@ final httpClientProvider = Provider<http.Client>((ref) {
 
 final placeRepositoryProvider = Provider<PlaceRepository>(
   (ref) => apiBaseUrl.isEmpty
-      ? const MockPlaceRepository()
+      ? MockPlaceRepository()
       : ApiPlaceRepository(Uri.parse(apiBaseUrl), ref.watch(httpClientProvider)),
 );

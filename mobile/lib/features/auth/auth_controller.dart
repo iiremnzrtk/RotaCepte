@@ -23,14 +23,17 @@ class SignedIn extends Session {
 
 final authControllerProvider = AsyncNotifierProvider<AuthController, Session>(AuthController.new);
 
-/// Giriş yapan hesabın e-postası; çıkışta ve misafirde `null`. Hesaba bağlı
-/// durumlar bunu izler, hesap değişince sıfırlanır.
-final signedInEmailProvider = Provider<String?>(
+/// Giriş yapan hesap; çıkışta ve misafirde `null`.
+final signedInUserProvider = Provider<AppUser?>(
   (ref) => switch (ref.watch(authControllerProvider).value) {
-    SignedIn(:final user) => user.email,
+    SignedIn(:final user) => user,
     _ => null,
   },
 );
+
+/// Giriş yapan hesabın e-postası; çıkışta ve misafirde `null`. Hesaba bağlı
+/// durumlar bunu izler, hesap değişince sıfırlanır.
+final signedInEmailProvider = Provider<String?>((ref) => ref.watch(signedInUserProvider)?.email);
 
 /// Hatalar [AuthException] olarak ekrana iletilir, oturum durumu değişmez.
 class AuthController extends AsyncNotifier<Session> {

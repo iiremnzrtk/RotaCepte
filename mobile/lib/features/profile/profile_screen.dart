@@ -35,6 +35,26 @@ class ProfileScreen extends ConsumerWidget {
             selected: {Localizations.localeOf(context).languageCode},
             onSelectionChanged: (value) => ref.read(localeProvider.notifier).select(value.single),
           ),
+          if (user?.role case UserRole.business) ...[
+            const SizedBox(height: 16),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.storefront_outlined, color: AppColors.petrol),
+              title: Text(l10n.businessTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.business),
+            ),
+          ],
+          if (user?.role case UserRole.admin) ...[
+            const SizedBox(height: 16),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.admin_panel_settings_outlined, color: AppColors.petrol),
+              title: Text(l10n.adminTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.admin),
+            ),
+          ],
           if (user != null) ...[
             const SizedBox(height: 28),
             _Heading(l10n.savedRoutes),

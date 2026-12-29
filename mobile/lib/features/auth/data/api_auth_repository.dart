@@ -49,7 +49,12 @@ class ApiAuthRepository implements AuthRepository {
       401: AuthError.invalidToken,
     });
     final user = json! as Map<String, dynamic>;
-    return AppUser(name: user['ad_soyad'] as String, email: user['eposta'] as String);
+    return AppUser(
+      id: '${user['kullanici_id']}',
+      name: user['ad_soyad'] as String,
+      email: user['eposta'] as String,
+      role: UserRole.fromCode(user['rol']),
+    );
   }
 
   @override

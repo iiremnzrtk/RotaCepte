@@ -31,11 +31,14 @@ class ApiClient {
   Uri _uri(String path) =>
       Uri.parse('${_baseUrl.toString().replaceFirst(RegExp(r'/+$'), '')}/$path');
 
-  /// Gövdesiz yanıtta `null` döner.
+  /// Sunucunun göreli verdiği dosya adresini tamamlar.
+  Uri resolve(String reference) => _baseUrl.resolve(reference);
+
+  /// [body] JSON'a çevrilir. Gövdesiz yanıtta `null` döner.
   Future<Object?> send(
     String method,
     String path, {
-    Map<String, Object?>? body,
+    Object? body,
     String? token,
     Duration timeout = _timeout,
   }) {

@@ -12,16 +12,21 @@ import 'package:rotacepte/core/settings/locale_controller.dart';
 import 'package:rotacepte/core/storage/token_storage.dart';
 import 'package:rotacepte/features/assistant/data/assistant_service.dart';
 import 'package:rotacepte/features/assistant/data/voice.dart';
+import 'package:rotacepte/features/auth/auth_controller.dart';
 import 'package:rotacepte/features/auth/data/auth_repository.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/data/place_repository.dart';
 import 'package:rotacepte/features/guide/guide_notifier.dart';
 import 'package:rotacepte/features/location/location_service.dart';
+import 'package:rotacepte/features/manage/data/admin_repository.dart';
+import 'package:rotacepte/features/manage/data/business_repository.dart';
 import 'package:rotacepte/features/map/city_map.dart';
 import 'package:rotacepte/features/offline/data/map_region_downloader.dart';
 import 'package:rotacepte/features/offline/data/offline_pack.dart';
 import 'package:rotacepte/features/offline/data/pack_store.dart';
 import 'package:rotacepte/features/planner/data/route_repository.dart';
+import 'package:rotacepte/features/reviews/data/review_photo.dart';
+import 'package:rotacepte/features/reviews/data/review_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MemoryTokenStorage implements TokenStorage {
@@ -49,6 +54,9 @@ Future<MemoryTokenStorage> pumpApp(
   FakeRecorder? recorder,
   FakeSpeech? speech,
   RouteRepository? routes,
+  MockPlaceRepository? places,
+  MockReviewRepository? reviews,
+  FakePhotoPicker? photos,
 }) async {
   tester.view.physicalSize = const Size(360, 780);
   tester.view.devicePixelRatio = 1;
@@ -64,7 +72,29 @@ Future<MemoryTokenStorage> pumpApp(
         sharedPreferencesProvider.overrideWithValue(preferences),
         tokenStorageProvider.overrideWithValue(storage),
         authRepositoryProvider.overrideWithValue(MockAuthRepository(delay: Duration.zero)),
-        placeRepositoryProvider.overrideWithValue(const MockPlaceRepository(delay: Duration.zero)),
+        placeRepositoryProvider.overrideWithValue(
+          places ?? MockPlaceRepository(delay: Duration.zero),
+        ),
+        reviewRepositoryProvider.overrideWith(
+          (ref) =>
+              reviews ??
+              MockReviewRepository(() => ref.read(signedInUserProvider)?.id, delay: Duration.zero),
+        ),
+        businessRepositoryProvider.overrideWith(
+          (ref) => MockBusinessRepository(
+            ref.watch(placeRepositoryProvider) as MockPlaceRepository,
+            ref.watch(reviewRepositoryProvider) as MockReviewRepository,
+            delay: Duration.zero,
+          ),
+        ),
+        adminRepositoryProvider.overrideWith(
+          (ref) => MockAdminRepository(
+            ref.watch(placeRepositoryProvider) as MockPlaceRepository,
+            ref.watch(reviewRepositoryProvider) as MockReviewRepository,
+            delay: Duration.zero,
+          ),
+        ),
+        photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
         routeRepositoryProvider.overrideWithValue(
           routes ?? MockRouteRepository(delay: Duration.zero),
         ),
@@ -103,8 +133,22 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
-final sessionToken =
-    'mock.${base64Url.encode(utf8.encode(jsonEncode({'sub': 'deniz@ornek.com', 'name': 'Deniz Kaya'})))}.unsigned';
+String tokenFor(String email) =>
+    'mock.${base64Url.encode(utf8.encode(jsonEncode({'sub': email, 'name': 'Deniz Kaya'})))}.unsigned';
+
+final sessionToken = tokenFor('deniz@ornek.com');
+
+/// 1x1 saydam PNG.
+final tinyPng = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+);
+
+class FakePhotoPicker implements PhotoPicker {
+  Uint8List? photo = tinyPng;
+
+  @override
+  Future<Uint8List?> pick() async => photo;
+}
 
 class FakeLocationService implements LocationService {
   LocationAccess access = LocationAccess.granted;

@@ -89,7 +89,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kvkkBody =>
-      'We process your name, email and language preference to create your account. Your password is never stored in readable form.\n\nYour location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\nWhat you write to the AI assistant and your voice recordings are sent to the Google Gemini service to produce an answer. The app does not keep voice recordings.\n\nYou can delete your account at any time from the Profile screen.';
+      'We process your name, email and language preference to create your account. Your password is never stored in readable form.\n\nYour location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\nWhat you write to the AI assistant and your voice recordings are sent to the Google Gemini service to produce an answer. The app does not keep voice recordings.\n\nThe reviews, ratings and photos you add are visible to everyone who uses the app. You can delete your review at any time.\n\nYou can delete your account at any time from the Profile screen.';
 
   @override
   String get tabDiscover => 'Discover';
@@ -561,4 +561,333 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewPlan => 'View plan';
+
+  @override
+  String get errorForbidden => 'You do not have permission to do this.';
+
+  @override
+  String get errorNotFound => 'The record was not found. It may have been deleted.';
+
+  @override
+  String get errorRejected =>
+      'The server did not accept the details. Check the fields and try again.';
+
+  @override
+  String get errorRequired => 'Fill in this field.';
+
+  @override
+  String get errorNumber => 'Enter a valid number.';
+
+  @override
+  String get errorPrice => 'Enter the price like 120 or 120.50.';
+
+  @override
+  String errorCoordinate(int limit) {
+    return 'Enter a number between -$limit and $limit.';
+  }
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get saved => 'Saved.';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get reviewsEmpty => 'No reviews yet.';
+
+  @override
+  String get reviewsLoadError => 'The reviews could not be loaded.';
+
+  @override
+  String get moreReviews => 'More reviews';
+
+  @override
+  String get loadingMore => 'Loading';
+
+  @override
+  String get signInToReview => 'Log in to write a review';
+
+  @override
+  String get writeReview => 'Write a review';
+
+  @override
+  String get editReview => 'Edit your review';
+
+  @override
+  String get yourReview => 'Your review';
+
+  @override
+  String get visitor => 'Visitor';
+
+  @override
+  String starsLabel(int count) {
+    return '$count out of 5 stars';
+  }
+
+  @override
+  String get reviewText => 'Your review (optional)';
+
+  @override
+  String get chooseRating => 'Choose a rating first';
+
+  @override
+  String get publishReview => 'Publish review';
+
+  @override
+  String get reviewExists =>
+      'You have already reviewed this place. Find your review in the list to edit it; if it is missing, an administrator may have hidden it.';
+
+  @override
+  String get deleteReviewTitle => 'Delete your review?';
+
+  @override
+  String get deleteReviewBody => 'Your rating and photo are deleted too. This cannot be undone.';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove selection';
+
+  @override
+  String get reviewPhoto => 'Review photo';
+
+  @override
+  String get photoLoadError => 'The photo could not be loaded.';
+
+  @override
+  String get photoUnsupported => 'You can only add JPG or PNG photos.';
+
+  @override
+  String get photoTooLarge => 'The photo cannot be larger than 5 MB.';
+
+  @override
+  String get photoPickFailed => 'The photo could not be opened. Try another one.';
+
+  @override
+  String get photoUploadFailed =>
+      'Your review was saved but the photo could not be uploaded. You can try again.';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get reportTitle => 'Report review';
+
+  @override
+  String get reportInsult => 'Insult or hate speech';
+
+  @override
+  String get reportSpam => 'Advertising or spam';
+
+  @override
+  String get reportPhoto => 'Inappropriate photo';
+
+  @override
+  String get reportFalse => 'Misleading information';
+
+  @override
+  String get reportOther => 'Another reason';
+
+  @override
+  String get reportDetails => 'Details (optional)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportSent => 'Your report was sent to the administrators.';
+
+  @override
+  String get reportExists => 'You have already reported this review.';
+
+  @override
+  String get businessReply => 'Reply from the business';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get editReply => 'Edit reply';
+
+  @override
+  String get replyTitle => 'Reply to review';
+
+  @override
+  String get replyText => 'Your reply';
+
+  @override
+  String get publishReply => 'Publish reply';
+
+  @override
+  String get businessTitle => 'My business';
+
+  @override
+  String businessBody(String id) {
+    return 'Choose your own place to edit it. If it is not linked to your account, give the administrator your account number: $id';
+  }
+
+  @override
+  String get notYourPlace => 'This place is not linked to your account.';
+
+  @override
+  String get opensAt => 'Opening time';
+
+  @override
+  String get closesAt => 'Closing time';
+
+  @override
+  String get saveHours => 'Save hours';
+
+  @override
+  String get specialsEmpty => 'No specials yet.';
+
+  @override
+  String get specialName => 'Name of the special';
+
+  @override
+  String get specialPrice => 'Price, ₺ (optional)';
+
+  @override
+  String get descriptionOptional => 'Description (optional)';
+
+  @override
+  String get addSpecial => 'Add special';
+
+  @override
+  String get removeSpecial => 'Remove special';
+
+  @override
+  String get saveSpecials => 'Save specials';
+
+  @override
+  String get adminTitle => 'Admin panel';
+
+  @override
+  String get adminReports => 'Reports';
+
+  @override
+  String get adminPlaces => 'Places';
+
+  @override
+  String get reportsEmpty => 'No reported reviews.';
+
+  @override
+  String get reportsLoadError => 'The reports could not be loaded.';
+
+  @override
+  String reviewNumber(String id) {
+    return 'Review $id';
+  }
+
+  @override
+  String get reportPending => 'Pending';
+
+  @override
+  String get reportReviewed => 'Reviewed';
+
+  @override
+  String get reviewVisible => 'published';
+
+  @override
+  String get reviewHidden => 'hidden';
+
+  @override
+  String get showReview => 'Show review';
+
+  @override
+  String get hideReview => 'Hide';
+
+  @override
+  String get keepReview => 'Keep published';
+
+  @override
+  String get publishAgain => 'Publish';
+
+  @override
+  String get reviewNotFound =>
+      'The review is not among the published ones. It may have been hidden earlier.';
+
+  @override
+  String get addPlace => 'Add place';
+
+  @override
+  String get editPlace => 'Edit place';
+
+  @override
+  String get placeName => 'Place name';
+
+  @override
+  String get placeCategory => 'Category';
+
+  @override
+  String get placeAddress => 'Address (optional)';
+
+  @override
+  String get placeCover => 'Cover photo URL (optional)';
+
+  @override
+  String get placeOwner => 'Business owner account number';
+
+  @override
+  String get placeOwnerHelp =>
+      'Owners see their number on the My business screen. Leave empty to keep the current owner.';
+
+  @override
+  String get planPriceLevel => 'Price level';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get savePlace => 'Save place';
+
+  @override
+  String get deletePlace => 'Delete place';
+
+  @override
+  String deletePlaceBody(String name) {
+    return '$name is permanently deleted with its hours, specials, transit lines and all reviews.';
+  }
+
+  @override
+  String get transitLines => 'Transit lines';
+
+  @override
+  String get addLine => 'Add line';
+
+  @override
+  String get editLine => 'Edit line';
+
+  @override
+  String deleteLine(String code) {
+    return 'Delete line $code';
+  }
+
+  @override
+  String get deleteLineBody => 'The line is permanently deleted from this place.';
+
+  @override
+  String get lineCode => 'Line code';
+
+  @override
+  String get lineStop => 'Stop name';
+
+  @override
+  String get lineTransfer => 'Transfer note (optional)';
+
+  @override
+  String get saveLine => 'Save line';
 }
