@@ -10,7 +10,6 @@ from sqlalchemy import func, select
 from app.admin_olustur import admin_olustur
 from app.config import settings
 from app.database import get_db
-from app.main import app
 from app.models import Kategori, Kullanici, Mekan, SeyahatRotasi, YorumPuan, YorumRaporu
 from app.services.guvenlik import parola_dogru, parola_hashle, token_uret
 from app.yetki import OpsiyonelKullanici, YonetilenMekan
@@ -23,13 +22,6 @@ KAYIT = {
     "kvkk_onay": True,
 }
 GIRIS = {"eposta": KAYIT["eposta"], "parola": KAYIT["parola"]}
-
-
-@pytest.fixture
-def istemci(db):
-    app.dependency_overrides[get_db] = lambda: db
-    yield TestClient(app)
-    app.dependency_overrides.clear()
 
 
 @pytest.fixture
