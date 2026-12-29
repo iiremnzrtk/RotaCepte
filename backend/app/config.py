@@ -26,6 +26,11 @@ class Settings(BaseSettings):
     admin_eposta: str = ""
     admin_parola: SecretStr = SecretStr("")
 
+    # Faz 5: Gemini AI ve sesli rehber önbellek dizini
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = "gemini-2.5-flash"
+    ses_rehber_dizini: Path = BACKEND_DIR / "storage" / "audio_guides"
+
     @property
     def database_url(self) -> URL:
         # URL.create, paroladaki özel karakterleri doğru biçimde kaçırır.

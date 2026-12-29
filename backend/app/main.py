@@ -2,9 +2,9 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.routers import admin, auth, health, places, transit, users
+from app.routers import admin, ai_routes, auth, health, places_audio, users
 
-app = FastAPI(title="RotaCepte API", version="0.3.0")
+app = FastAPI(title="RotaCepte API", version="0.2.0")
 
 
 @app.exception_handler(RequestValidationError)
@@ -18,5 +18,5 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(admin.router)
-app.include_router(places.router)
-app.include_router(transit.router)
+app.include_router(ai_routes.router)
+app.include_router(places_audio.router)
