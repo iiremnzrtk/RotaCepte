@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/network/api_client.dart';
+import 'api_auth_repository.dart';
+
 class AppUser {
   const AppUser({required this.name, required this.email});
 
@@ -19,8 +22,7 @@ class AuthException implements Exception {
   final AuthError error;
 }
 
-/// Faz 2 API'sinin mobil karşılığı. `docs/api/openapi.json` gelince HTTP
-/// sürümü yazılıp [authRepositoryProvider] içinde değiştirilir.
+/// Faz 2 API'sinin mobil karşılığı.
 abstract interface class AuthRepository {
   Future<AuthResult> login({required String email, required String password});
 
@@ -93,4 +95,7 @@ class MockAuthRepository implements AuthRepository {
   }
 }
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) => MockAuthRepository());
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  return api == null ? MockAuthRepository() : ApiAuthRepository(api);
+});

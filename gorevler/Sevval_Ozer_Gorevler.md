@@ -59,10 +59,10 @@ Flutter arayüzünü AI Rota Planlayıcı, 7/24 Chatbot ve TTS/STT sesli asistan
 - Yalnızca AI servis istemcisi ve sohbet/planlayıcı widget'larını bağlama ekle.
 
 ### Yapılacaklar (Checklist)
-- [ ] `+ AI Planla` sihirbaz ekranını (gün sayısı, bütçe, ilgi alanı seçimi) ve günlük program görünümünü bağla.
-- [ ] `7/24 AI Asistan` sohbet arayüzünü ve anlık dil çevirisi (`TR/EN` vb.) toggle bileşenini bağla.
-- [ ] Mikrofon butonu ile sesli soru sorma (`STT`) ve yanıtları sesli dinleme (`TTS`) akışını entegre et.
-- [ ] Oluşturulan rotayı tek dokunuşla çevrimdışı paket olarak kaydetme butonunu ekle.
+- [x] `+ AI Planla` sihirbaz ekranını (gün sayısı, bütçe, ilgi alanı seçimi) ve günlük program görünümünü bağla.
+- [x] `7/24 AI Asistan` sohbet arayüzünü ve anlık dil çevirisi (`TR/EN` vb.) toggle bileşenini bağla.
+- [x] Mikrofon butonu ile sesli soru sorma (`STT`) ve yanıtları sesli dinleme (`TTS`) akışını entegre et. (Cihazda denenecek)
+- [x] Oluşturulan rotayı tek dokunuşla çevrimdışı paket olarak kaydetme butonunu ekle.
 
 ---
 

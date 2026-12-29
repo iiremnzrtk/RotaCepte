@@ -72,9 +72,10 @@ class OfflineController extends AsyncNotifier<OfflineState> {
       final places = <Place>[];
       for (final id in route.placeIds) {
         final place = await repository.fetchPlace(id);
-        if (place == null) throw StateError('Rotadaki mekân bulunamadı: $id');
-        places.add(place);
+        // Yapay zekâ olmayan bir mekân numarası yazabilir; o durak haritaya girmez.
+        if (place != null) places.add(place);
       }
+      if (places.isEmpty) throw StateError('Rotada kayıtlı mekân yok: ${route.id}');
 
       var bytes = 0;
       final audioFiles = <String, String>{};

@@ -26,7 +26,7 @@
   "kvkkRead": "Metni oku",
   "kvkkTitle": "KVKK Aydınlatma Metni",
   "kvkkDraft": "Taslak. Kesin metin yayımlanmadan önce eklenecek.",
-  "kvkkBody": "Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.",
+  "kvkkBody": "Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.",
   "tabDiscover": "Keşfet",
   "tabMap": "Harita & Ulaşım",
   "tabAssistant": "AI Asistan",
@@ -60,10 +60,6 @@
   "play": "Oynat",
   "pause": "Duraklat",
   "placeNotFound": "Bu mekân bulunamadı.",
-  "assistantSoon": "Asistan hazırlanıyor",
-  "assistantSoonBody": "Şehirle ilgili sorularını buradan sorabileceksin.",
-  "plannerSoon": "Rota planlayıcı hazırlanıyor",
-  "plannerSoonBody": "Gün sayını, bütçeni ve ilgi alanlarını seçip günlük program alabileceksin.",
   "language": "Dil",
   "savedRoutes": "Kayıtlı rotalar",
   "guestName": "Misafir",
@@ -191,5 +187,102 @@
     }
   },
   "closeRoute": "Rotayı kapat",
-  "audioFailed": "Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene."
+  "audioFailed": "Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene.",
+  "errorSession": "Oturumunun süresi doldu. Çıkış yapıp yeniden giriş yap.",
+  "errorTooMany": "Kısa sürede çok fazla istek gönderdin. Bir dakika sonra yeniden dene.",
+  "errorAiUnavailable": "Yapay zekâ servisi şu an yanıt vermiyor. Biraz sonra yeniden dene.",
+  "aiSignInBody": "Yapay zekâ özellikleri için giriş yap veya hesap oluştur.",
+  "assistantModeChat": "Soru sor",
+  "assistantModeTranslate": "Çeviri",
+  "assistantEmpty": "Şehirle ilgili sorunu yaz veya mikrofona söyle.",
+  "translateEmpty": "Çevrilecek metni yaz veya mikrofona söyle.",
+  "assistantHint": "Sorunu yaz",
+  "translateHint": "Metni yaz",
+  "translateFrom": "Çevrilen dil",
+  "translateTo": "Hedef dil",
+  "swapLanguages": "Dillerin yerini değiştir",
+  "send": "Gönder",
+  "recordVoice": "Sesle sor",
+  "cancelRecording": "Kaydı sil",
+  "finishRecording": "Kaydı bitir ve gönder",
+  "recording": "Dinleniyor, {time}",
+  "@recording": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "transcribing": "Sesin yazıya çevriliyor",
+  "assistantTyping": "Yanıt hazırlanıyor",
+  "translating": "Çevriliyor",
+  "listen": "Dinle",
+  "stopListening": "Durdur",
+  "youSaid": "Sen",
+  "assistantSaid": "Asistan",
+  "microphoneDenied": "Mikrofon açılamadı. Uygulama ayarlarından mikrofon iznini denetle.",
+  "nothingHeard": "Konuşma algılanmadı. Mikrofona yaklaşıp yeniden dene.",
+  "noVoice": "Bu yanıt seslendirilemedi. Cihazında bu dilin sesi yüklü olmayabilir.",
+  "sampleData": "Örnek veri: sunucuya bağlı değil.",
+  "planStep": "Adım {step} / {total}",
+  "@planStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planDaysTitle": "Kaç gün kalacaksın?",
+  "planDaysValue": "{count} gün",
+  "@planDaysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fewerDays": "Bir gün azalt",
+  "moreDays": "Bir gün artır",
+  "planBudgetTitle": "Bütçen nasıl?",
+  "budgetLow": "Ekonomik",
+  "budgetMedium": "Orta",
+  "budgetHigh": "Yüksek",
+  "planInterestsTitle": "Nelerle ilgileniyorsun?",
+  "planInterestsBody": "Birden çok seçebilirsin. Seçmezsen genel bir gezi planlanır.",
+  "interestFood": "Yerel lezzetler",
+  "interestHistory": "Tarih",
+  "interestMuseums": "Müzeler",
+  "interestNature": "Doğa",
+  "interestArt": "Sanat",
+  "interestShopping": "Alışveriş",
+  "interestCare": "Kişisel bakım",
+  "back": "Geri",
+  "createPlan": "Rotayı oluştur",
+  "planLoading": "Rotan hazırlanıyor. Bu yarım dakika sürebilir.",
+  "routeTitle": "Günlük program",
+  "dayTitle": "{number}. gün",
+  "@dayTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} dk",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "routeNotFound": "Bu rota bulunamadı.",
+  "routeNoPlan": "Bu rotanın günlük programı yok.",
+  "routesLoadError": "Rotaların yüklenemedi.",
+  "routesEmpty": "Henüz rotan yok. AI Planla ile ilk rotanı oluştur.",
+  "saveOffline": "Çevrimdışı kaydet",
+  "viewPlan": "Programı gör"
 }

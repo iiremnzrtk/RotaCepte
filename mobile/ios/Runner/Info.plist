@@ -30,6 +30,8 @@
 	<string>Konumun haritada gösterilir ve yakınındaki tarihi yerlerin rehberini önermek için kullanılır. Kaydedilmez.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Konumun haritada gösterilir ve yakınındaki tarihi yerlerin rehberini önermek için kullanılır. Kaydedilmez.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Asistana sesli soru sorabilmen için kullanılır. Kaydın yazıya çevrilmek üzere gönderilir, uygulamada saklanmaz.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -38,13 +38,30 @@ class ProfileScreen extends ConsumerWidget {
           if (user != null) ...[
             const SizedBox(height: 28),
             _Heading(l10n.savedRoutes),
-            for (final route in ref.watch(savedRoutesProvider))
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.route, color: AppColors.petrol),
-                title: Text(route.name.of(Localizations.localeOf(context).languageCode)),
-                subtitle: Text(l10n.routeSummary(route.days, route.stops)),
-              ),
+            ...switch (ref.watch(savedRoutesProvider)) {
+              AsyncValue(isLoading: true, hasValue: false) => const [
+                Center(child: CircularProgressIndicator()),
+              ],
+              AsyncValue(hasError: true) => [
+                Text(l10n.routesLoadError),
+                TextButton(
+                  onPressed: () => ref.invalidate(savedRoutesProvider),
+                  child: Text(l10n.retry),
+                ),
+              ],
+              AsyncValue(value: []) => [Text(l10n.routesEmpty)],
+              AsyncValue(:final value) => [
+                for (final route in value ?? const <SavedRoute>[])
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.route, color: AppColors.petrol),
+                    title: Text(route.name.of(Localizations.localeOf(context).languageCode)),
+                    subtitle: Text(l10n.routeSummary(route.days, route.stops)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(Routes.route(route.id)),
+                  ),
+              ],
+            },
           ],
           ListTile(
             contentPadding: EdgeInsets.zero,

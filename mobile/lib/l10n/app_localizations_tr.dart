@@ -89,7 +89,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kvkkBody =>
-      'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.';
+      'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.';
 
   @override
   String get tabDiscover => 'Keşfet';
@@ -189,19 +189,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get placeNotFound => 'Bu mekân bulunamadı.';
-
-  @override
-  String get assistantSoon => 'Asistan hazırlanıyor';
-
-  @override
-  String get assistantSoonBody => 'Şehirle ilgili sorularını buradan sorabileceksin.';
-
-  @override
-  String get plannerSoon => 'Rota planlayıcı hazırlanıyor';
-
-  @override
-  String get plannerSoonBody =>
-      'Gün sayını, bütçeni ve ilgi alanlarını seçip günlük program alabileceksin.';
 
   @override
   String get language => 'Dil';
@@ -366,4 +353,194 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get audioFailed => 'Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene.';
+
+  @override
+  String get errorSession => 'Oturumunun süresi doldu. Çıkış yapıp yeniden giriş yap.';
+
+  @override
+  String get errorTooMany =>
+      'Kısa sürede çok fazla istek gönderdin. Bir dakika sonra yeniden dene.';
+
+  @override
+  String get errorAiUnavailable =>
+      'Yapay zekâ servisi şu an yanıt vermiyor. Biraz sonra yeniden dene.';
+
+  @override
+  String get aiSignInBody => 'Yapay zekâ özellikleri için giriş yap veya hesap oluştur.';
+
+  @override
+  String get assistantModeChat => 'Soru sor';
+
+  @override
+  String get assistantModeTranslate => 'Çeviri';
+
+  @override
+  String get assistantEmpty => 'Şehirle ilgili sorunu yaz veya mikrofona söyle.';
+
+  @override
+  String get translateEmpty => 'Çevrilecek metni yaz veya mikrofona söyle.';
+
+  @override
+  String get assistantHint => 'Sorunu yaz';
+
+  @override
+  String get translateHint => 'Metni yaz';
+
+  @override
+  String get translateFrom => 'Çevrilen dil';
+
+  @override
+  String get translateTo => 'Hedef dil';
+
+  @override
+  String get swapLanguages => 'Dillerin yerini değiştir';
+
+  @override
+  String get send => 'Gönder';
+
+  @override
+  String get recordVoice => 'Sesle sor';
+
+  @override
+  String get cancelRecording => 'Kaydı sil';
+
+  @override
+  String get finishRecording => 'Kaydı bitir ve gönder';
+
+  @override
+  String recording(String time) {
+    return 'Dinleniyor, $time';
+  }
+
+  @override
+  String get transcribing => 'Sesin yazıya çevriliyor';
+
+  @override
+  String get assistantTyping => 'Yanıt hazırlanıyor';
+
+  @override
+  String get translating => 'Çevriliyor';
+
+  @override
+  String get listen => 'Dinle';
+
+  @override
+  String get stopListening => 'Durdur';
+
+  @override
+  String get youSaid => 'Sen';
+
+  @override
+  String get assistantSaid => 'Asistan';
+
+  @override
+  String get microphoneDenied =>
+      'Mikrofon açılamadı. Uygulama ayarlarından mikrofon iznini denetle.';
+
+  @override
+  String get nothingHeard => 'Konuşma algılanmadı. Mikrofona yaklaşıp yeniden dene.';
+
+  @override
+  String get noVoice => 'Bu yanıt seslendirilemedi. Cihazında bu dilin sesi yüklü olmayabilir.';
+
+  @override
+  String get sampleData => 'Örnek veri: sunucuya bağlı değil.';
+
+  @override
+  String planStep(int step, int total) {
+    return 'Adım $step / $total';
+  }
+
+  @override
+  String get planDaysTitle => 'Kaç gün kalacaksın?';
+
+  @override
+  String planDaysValue(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get fewerDays => 'Bir gün azalt';
+
+  @override
+  String get moreDays => 'Bir gün artır';
+
+  @override
+  String get planBudgetTitle => 'Bütçen nasıl?';
+
+  @override
+  String get budgetLow => 'Ekonomik';
+
+  @override
+  String get budgetMedium => 'Orta';
+
+  @override
+  String get budgetHigh => 'Yüksek';
+
+  @override
+  String get planInterestsTitle => 'Nelerle ilgileniyorsun?';
+
+  @override
+  String get planInterestsBody => 'Birden çok seçebilirsin. Seçmezsen genel bir gezi planlanır.';
+
+  @override
+  String get interestFood => 'Yerel lezzetler';
+
+  @override
+  String get interestHistory => 'Tarih';
+
+  @override
+  String get interestMuseums => 'Müzeler';
+
+  @override
+  String get interestNature => 'Doğa';
+
+  @override
+  String get interestArt => 'Sanat';
+
+  @override
+  String get interestShopping => 'Alışveriş';
+
+  @override
+  String get interestCare => 'Kişisel bakım';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get createPlan => 'Rotayı oluştur';
+
+  @override
+  String get planLoading => 'Rotan hazırlanıyor. Bu yarım dakika sürebilir.';
+
+  @override
+  String get routeTitle => 'Günlük program';
+
+  @override
+  String dayTitle(int number) {
+    return '$number. gün';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get routeNotFound => 'Bu rota bulunamadı.';
+
+  @override
+  String get routeNoPlan => 'Bu rotanın günlük programı yok.';
+
+  @override
+  String get routesLoadError => 'Rotaların yüklenemedi.';
+
+  @override
+  String get routesEmpty => 'Henüz rotan yok. AI Planla ile ilk rotanı oluştur.';
+
+  @override
+  String get saveOffline => 'Çevrimdışı kaydet';
+
+  @override
+  String get viewPlan => 'Programı gör';
 }

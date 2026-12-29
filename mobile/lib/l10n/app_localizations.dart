@@ -246,7 +246,7 @@ abstract class AppLocalizations {
   /// No description provided for @kvkkBody.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
+  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
   String get kvkkBody;
 
   /// No description provided for @tabDiscover.
@@ -446,30 +446,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu mekân bulunamadı.'**
   String get placeNotFound;
-
-  /// No description provided for @assistantSoon.
-  ///
-  /// In tr, this message translates to:
-  /// **'Asistan hazırlanıyor'**
-  String get assistantSoon;
-
-  /// No description provided for @assistantSoonBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şehirle ilgili sorularını buradan sorabileceksin.'**
-  String get assistantSoonBody;
-
-  /// No description provided for @plannerSoon.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rota planlayıcı hazırlanıyor'**
-  String get plannerSoon;
-
-  /// No description provided for @plannerSoonBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gün sayını, bütçeni ve ilgi alanlarını seçip günlük program alabileceksin.'**
-  String get plannerSoonBody;
 
   /// No description provided for @language.
   ///
@@ -740,6 +716,360 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene.'**
   String get audioFailed;
+
+  /// No description provided for @errorSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumunun süresi doldu. Çıkış yapıp yeniden giriş yap.'**
+  String get errorSession;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa sürede çok fazla istek gönderdin. Bir dakika sonra yeniden dene.'**
+  String get errorTooMany;
+
+  /// No description provided for @errorAiUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ servisi şu an yanıt vermiyor. Biraz sonra yeniden dene.'**
+  String get errorAiUnavailable;
+
+  /// No description provided for @aiSignInBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ özellikleri için giriş yap veya hesap oluştur.'**
+  String get aiSignInBody;
+
+  /// No description provided for @assistantModeChat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru sor'**
+  String get assistantModeChat;
+
+  /// No description provided for @assistantModeTranslate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeviri'**
+  String get assistantModeTranslate;
+
+  /// No description provided for @assistantEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şehirle ilgili sorunu yaz veya mikrofona söyle.'**
+  String get assistantEmpty;
+
+  /// No description provided for @translateEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrilecek metni yaz veya mikrofona söyle.'**
+  String get translateEmpty;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorunu yaz'**
+  String get assistantHint;
+
+  /// No description provided for @translateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metni yaz'**
+  String get translateHint;
+
+  /// No description provided for @translateFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrilen dil'**
+  String get translateFrom;
+
+  /// No description provided for @translateTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef dil'**
+  String get translateTo;
+
+  /// No description provided for @swapLanguages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dillerin yerini değiştir'**
+  String get swapLanguages;
+
+  /// No description provided for @send.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get send;
+
+  /// No description provided for @recordVoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesle sor'**
+  String get recordVoice;
+
+  /// No description provided for @cancelRecording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı sil'**
+  String get cancelRecording;
+
+  /// No description provided for @finishRecording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı bitir ve gönder'**
+  String get finishRecording;
+
+  /// No description provided for @recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinleniyor, {time}'**
+  String recording(String time);
+
+  /// No description provided for @transcribing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesin yazıya çevriliyor'**
+  String get transcribing;
+
+  /// No description provided for @assistantTyping.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıt hazırlanıyor'**
+  String get assistantTyping;
+
+  /// No description provided for @translating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevriliyor'**
+  String get translating;
+
+  /// No description provided for @listen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinle'**
+  String get listen;
+
+  /// No description provided for @stopListening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur'**
+  String get stopListening;
+
+  /// No description provided for @youSaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get youSaid;
+
+  /// No description provided for @assistantSaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asistan'**
+  String get assistantSaid;
+
+  /// No description provided for @microphoneDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon açılamadı. Uygulama ayarlarından mikrofon iznini denetle.'**
+  String get microphoneDenied;
+
+  /// No description provided for @nothingHeard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma algılanmadı. Mikrofona yaklaşıp yeniden dene.'**
+  String get nothingHeard;
+
+  /// No description provided for @noVoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yanıt seslendirilemedi. Cihazında bu dilin sesi yüklü olmayabilir.'**
+  String get noVoice;
+
+  /// No description provided for @sampleData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek veri: sunucuya bağlı değil.'**
+  String get sampleData;
+
+  /// No description provided for @planStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {step} / {total}'**
+  String planStep(int step, int total);
+
+  /// No description provided for @planDaysTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç gün kalacaksın?'**
+  String get planDaysTitle;
+
+  /// No description provided for @planDaysValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün'**
+  String planDaysValue(int count);
+
+  /// No description provided for @fewerDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün azalt'**
+  String get fewerDays;
+
+  /// No description provided for @moreDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün artır'**
+  String get moreDays;
+
+  /// No description provided for @planBudgetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçen nasıl?'**
+  String get planBudgetTitle;
+
+  /// No description provided for @budgetLow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekonomik'**
+  String get budgetLow;
+
+  /// No description provided for @budgetMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get budgetMedium;
+
+  /// No description provided for @budgetHigh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get budgetHigh;
+
+  /// No description provided for @planInterestsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nelerle ilgileniyorsun?'**
+  String get planInterestsTitle;
+
+  /// No description provided for @planInterestsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birden çok seçebilirsin. Seçmezsen genel bir gezi planlanır.'**
+  String get planInterestsBody;
+
+  /// No description provided for @interestFood.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel lezzetler'**
+  String get interestFood;
+
+  /// No description provided for @interestHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih'**
+  String get interestHistory;
+
+  /// No description provided for @interestMuseums.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müzeler'**
+  String get interestMuseums;
+
+  /// No description provided for @interestNature.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğa'**
+  String get interestNature;
+
+  /// No description provided for @interestArt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sanat'**
+  String get interestArt;
+
+  /// No description provided for @interestShopping.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş'**
+  String get interestShopping;
+
+  /// No description provided for @interestCare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişisel bakım'**
+  String get interestCare;
+
+  /// No description provided for @back.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get back;
+
+  /// No description provided for @createPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotayı oluştur'**
+  String get createPlan;
+
+  /// No description provided for @planLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotan hazırlanıyor. Bu yarım dakika sürebilir.'**
+  String get planLoading;
+
+  /// No description provided for @routeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük program'**
+  String get routeTitle;
+
+  /// No description provided for @dayTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. gün'**
+  String dayTitle(int number);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @routeNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rota bulunamadı.'**
+  String get routeNotFound;
+
+  /// No description provided for @routeNoPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rotanın günlük programı yok.'**
+  String get routeNoPlan;
+
+  /// No description provided for @routesLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotaların yüklenemedi.'**
+  String get routesLoadError;
+
+  /// No description provided for @routesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz rotan yok. AI Planla ile ilk rotanı oluştur.'**
+  String get routesEmpty;
+
+  /// No description provided for @saveOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı kaydet'**
+  String get saveOffline;
+
+  /// No description provided for @viewPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programı gör'**
+  String get viewPlan;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
