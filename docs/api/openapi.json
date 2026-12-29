@@ -1213,7 +1213,7 @@
           "ai-rota"
         ],
         "summary": "Konusmadan Metne",
-        "description": "Sesli soru-cevap için yüklenen ses kaydını metne çevirir.",
+        "description": "Sesli soru-cevap için yüklenen ses kaydını event loop'u bloklamadan metne çevirir.",
         "operationId": "konusmadan_metne_ai_stt_post",
         "requestBody": {
           "content": {
@@ -1286,7 +1286,7 @@
             "schema": {
               "type": "string",
               "minLength": 2,
-              "maxLength": 10,
+              "maxLength": 2,
               "default": "tr",
               "title": "Lang"
             }
@@ -1343,7 +1343,7 @@
             "schema": {
               "type": "string",
               "minLength": 2,
-              "maxLength": 10,
+              "maxLength": 2,
               "default": "tr",
               "title": "Lang"
             }

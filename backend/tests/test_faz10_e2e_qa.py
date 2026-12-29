@@ -9,7 +9,9 @@ from fastapi.testclient import TestClient
 from app.config import settings
 from app.database import get_db
 from app.main import app
-from app.models import Kullanici, Mekan, SeyahatRotasi
+from app.models import Mekan, SeyahatRotasi
+from app.schemas.rota import AiProgramSemasi, GunlukProgram, SaatlikDurak
+from app.services import hiz_siniri
 from app.services.depolama import kullanici_fotograflarini_sil, yorum_fotografi_yukle
 from app.yetki import giris_yapan
 
@@ -67,9 +69,30 @@ class _SahteDb:
         return None
 
 
-def test_faz10_performans_butceleri():
+def test_faz10_performans_butceleri(monkeypatch):
     """Rota üretimi (<5 sn) ve çevrimdışı paket açılışı (<1 sn) hedeflerini doğrular."""
+    hiz_siniri.sifirla()
     sahte_db = _SahteDb()
+    ornek_program = AiProgramSemasi(
+        rota_basligi="3 Günlük Tarih Rotası",
+        ozet="Tarihi yarımada",
+        gunler=[
+            GunlukProgram(
+                gun=1,
+                tema="Tarih",
+                duraklar=[
+                    SaatlikDurak(
+                        saat="09:00",
+                        mekan_id=1,
+                        mekan_adi="Ayasofya",
+                        aktivite="Gezi",
+                        sure_dakika=90,
+                    )
+                ],
+            )
+        ],
+    )
+    monkeypatch.setattr("app.services.ai_rota.gemini.json_uret", lambda *_a, **_k: ornek_program)
     kullanici = SimpleNamespace(
         kullanici_id=50,
         ad_soyad="QA Turist",

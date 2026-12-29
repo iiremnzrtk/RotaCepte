@@ -13,7 +13,7 @@ def sesli_rehber(
     mekan_id: KayitId,
     db: Db,
     kullanici: OpsiyonelKullanici,
-    lang: str = Query(default="tr", min_length=2, max_length=10),
+    lang: str = Query(default="tr", min_length=2, max_length=2),
 ):
     """Mekân ve dil bazında sesli rehber metni ile ses URL'sini döndürür (önbellekli)."""
     _ = kullanici
@@ -24,7 +24,7 @@ def sesli_rehber(
 def sesli_rehber_dosyasi(
     mekan_id: KayitId,
     db: Db,
-    lang: str = Query(default="tr", min_length=2, max_length=10),
+    lang: str = Query(default="tr", min_length=2, max_length=2),
 ):
     """Önbelleğe alınmış sesli rehber WAV dosyasını sunar."""
     sesli_rehber_getir_veya_uret(db, mekan_id, lang)

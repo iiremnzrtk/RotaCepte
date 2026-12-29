@@ -1,4 +1,5 @@
-from fastapi import APIRouter, File, Form, Response, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Response, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 
 from app.schemas.rota import (
     CevrimdisiRotaPaketi,
@@ -12,13 +13,19 @@ from app.services.ai_rota import (
     rota_getir_yetkili,
     rota_olustur,
 )
+from app.services.hiz_siniri import hiz_siniri
 from app.services.sesli_rehber import ses_metne_cevir
 from app.yetki import Db, GirisYapan, KayitId
 
 router = APIRouter(tags=["ai-rota"])
 
 
-@router.post("/ai/routes/generate", response_model=RotaYaniti, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/ai/routes/generate",
+    response_model=RotaYaniti,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(hiz_siniri("routes_generate"))],
+)
 def ai_rota_uret(istek: RotaUretimIstegi, kullanici: GirisYapan, db: Db):
     """Gün sayısı, bütçe ve ilgi alanlarına göre saatlik AI seyahat rotası üretir."""
     return rota_olustur(db, kullanici, istek)
@@ -47,13 +54,19 @@ def rota_detay(
     return cevrimdisi_paket_hazirla(db, rota)
 
 
-@router.post("/ai/stt", response_model=SttYaniti)
+@router.post(
+    "/ai/stt",
+    response_model=SttYaniti,
+    dependencies=[Depends(hiz_siniri("stt"))],
+)
 async def konusmadan_metne(
     kullanici: GirisYapan,
     audio: UploadFile = File(...),
     lang: str = Form(default="tr"),
 ):
-    """Sesli soru-cevap için yüklenen ses kaydını metne çevirir."""
+    """Sesli soru-cevap için yüklenen ses kaydını event loop'u bloklamadan metne çevirir."""
     _ = kullanici
     ses_baytlari = await audio.read()
-    return ses_metne_cevir(ses_baytlari, audio.content_type or "audio/wav", lang)
+    return await run_in_threadpool(
+        ses_metne_cevir, ses_baytlari, audio.content_type or "audio/wav", lang
+    )
