@@ -88,12 +88,12 @@ Google Gemini API ile veritabanı kayıtlarına dayalı (RAG) 7/24 turist asista
 - Yalnızca Gemini API istemcisi ve mekân/ulaşım okuma servisini bağlama ekle.
 
 ### Yapılacaklar (Checklist)
-- [ ] Google Gemini API istemci modülünü yapılandır.
-- [ ] Halüsinasyonu önlemek için kullanıcının konumuna ve sorusuna uygun yerel veritabanı mekân/ulaşım kayıtlarını çeken bağlam (RAG) fonksiyonunu yaz.
+- [x] Google Gemini API istemci modülünü yapılandır.
+- [x] Halüsinasyonu önlemek için kullanıcının konumuna ve sorusuna uygun yerel veritabanı mekân/ulaşım kayıtlarını çeken bağlam (RAG) fonksiyonunu yaz.
 - [ ] `POST /ai/chat` uç noktasını geliştir (ortalama <2.5 sn yanıt hedefi, kaynak mekân referanslı öneri).
-- [ ] `POST /ai/translate` anlık yazılı/sesli metin çeviri uç noktasını (`tercih_dili` destekli) ekle.
-- [ ] İstek hız sınırlaması (rate limiting) ve hata yakalama katmanını ekle.
-- [ ] `docs/api/openapi.json` dosyasını güncelle.
+- [x] `POST /ai/translate` anlık yazılı/sesli metin çeviri uç noktasını (`tercih_dili` destekli) ekle.
+- [x] İstek hız sınırlaması (rate limiting) ve hata yakalama katmanını ekle.
+- [x] `docs/api/openapi.json` dosyasını güncelle.
 
 ---
 
