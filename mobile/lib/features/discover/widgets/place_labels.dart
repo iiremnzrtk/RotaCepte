@@ -32,6 +32,11 @@ extension PlaceCategoryUi on PlaceCategory {
   };
 }
 
+extension PlaceUi on Place {
+  String subtitle(AppLocalizations l10n) =>
+      district.isEmpty ? category.label(l10n) : '${category.label(l10n)}, $district';
+}
+
 String formatDecimal(double value, String languageCode) {
   final text = value.toStringAsFixed(1);
   return languageCode == 'tr' ? text.replaceAll('.', ',') : text;
@@ -81,7 +86,8 @@ class PlaceFacts extends StatelessWidget {
             semanticsLabel: l10n.priceLevelLabel(place.priceLevel),
             style: style,
           ),
-        Text(formatDistance(place.distanceMeters, language), style: style),
+        if (place.distanceMeters case final meters?)
+          Text(formatDistance(meters, language), style: style),
       ],
     );
   }

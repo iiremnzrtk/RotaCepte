@@ -1,3 +1,4 @@
+import '../../../core/geo/geo_point.dart';
 import 'place.dart';
 
 Map<int, OpeningHours> _daily(OpeningHours hours, {Set<int> closed = const {}}) => {
@@ -5,7 +6,8 @@ Map<int, OpeningHours> _daily(OpeningHours hours, {Set<int> closed = const {}}) 
     if (!closed.contains(day)) day: hours,
 };
 
-/// Kurgusal örnek kayıtlar. Gerçek işletme, fiyat veya hat bilgisi değildir.
+/// Kurgusal örnek kayıtlar. Gerçek işletme, fiyat, hat veya konum bilgisi değildir.
+/// Koordinatlar haritayı denemek için Bartın merkezine dağıtılmıştır.
 final mockPlaces = <Place>[
   Place(
     id: 'liman-sofrasi',
@@ -20,12 +22,21 @@ final mockPlaces = <Place>[
     reviewCount: 212,
     priceLevel: 2,
     distanceMeters: 350,
+    location: const GeoPoint(41.6322, 32.334),
     hours: _daily(const OpeningHours(11 * 60, 23 * 60)),
     specials: const [
       Special(LocalizedText(tr: 'Izgara levrek', en: 'Grilled sea bass'), 420),
       Special(LocalizedText(tr: 'Liman salatası', en: 'Harbour salad'), 160),
     ],
-    transit: const [TransitStop(type: TransitType.bus, line: 'L1', stop: 'Liman', walkMinutes: 3)],
+    transit: const [
+      TransitStop(
+        type: TransitType.bus,
+        line: 'L1',
+        stop: 'Liman',
+        walkMinutes: 3,
+        location: GeoPoint(41.6334, 32.3352),
+      ),
+    ],
   ),
   Place(
     id: 'kale-terasi',
@@ -40,10 +51,27 @@ final mockPlaces = <Place>[
     reviewCount: 540,
     priceLevel: 0,
     distanceMeters: 900,
+    location: const GeoPoint(41.6405, 32.3392),
     hours: _daily(const OpeningHours(8 * 60, 20 * 60)),
     transit: const [
-      TransitStop(type: TransitType.bus, line: 'K2', stop: 'Kale Kapısı', walkMinutes: 6),
-      TransitStop(type: TransitType.metro, line: 'M1', stop: 'Meydan', walkMinutes: 14),
+      TransitStop(
+        type: TransitType.bus,
+        line: 'K2',
+        stop: 'Kale Kapısı',
+        walkMinutes: 6,
+        location: GeoPoint(41.637, 32.3412),
+      ),
+      TransitStop(
+        type: TransitType.metro,
+        line: 'M1',
+        stop: 'Meydan',
+        walkMinutes: 14,
+        location: GeoPoint(41.6315, 32.3435),
+        transferNote: LocalizedText(
+          tr: "Meydan'dan K2 otobüsüne aktarma yapılır.",
+          en: 'Change to bus K2 at Meydan.',
+        ),
+      ),
     ],
     audioGuide: const Duration(minutes: 3, seconds: 20),
   ),
@@ -60,10 +88,27 @@ final mockPlaces = <Place>[
     reviewCount: 98,
     priceLevel: 1,
     distanceMeters: 1200,
+    location: const GeoPoint(41.635, 32.33),
     hours: _daily(const OpeningHours(9 * 60, 17 * 60), closed: {1}),
     transit: const [
-      TransitStop(type: TransitType.metro, line: 'M1', stop: 'Çarşı', walkMinutes: 4),
-      TransitStop(type: TransitType.train, line: 'B1', stop: 'Merkez Gar', walkMinutes: 11),
+      TransitStop(
+        type: TransitType.metro,
+        line: 'M1',
+        stop: 'Çarşı',
+        walkMinutes: 4,
+        location: GeoPoint(41.636, 32.3331),
+      ),
+      TransitStop(
+        type: TransitType.train,
+        line: 'B1',
+        stop: 'Merkez Gar',
+        walkMinutes: 11,
+        location: GeoPoint(41.629, 32.3245),
+        transferNote: LocalizedText(
+          tr: 'Gardan M1 metrosuna aktarma yapılır.',
+          en: 'Change to metro M1 at the station.',
+        ),
+      ),
     ],
     audioGuide: const Duration(minutes: 5, seconds: 45),
   ),
@@ -80,13 +125,20 @@ final mockPlaces = <Place>[
     reviewCount: 176,
     priceLevel: 1,
     distanceMeters: 1100,
+    location: const GeoPoint(41.6368, 32.3345),
     hours: _daily(const OpeningHours(8 * 60, 24 * 60)),
     specials: const [
       Special(LocalizedText(tr: 'Közde Türk kahvesi', en: 'Ember-brewed Turkish coffee'), 90),
       Special(LocalizedText(tr: 'Fırın sütlaç', en: 'Baked rice pudding'), 120),
     ],
     transit: const [
-      TransitStop(type: TransitType.metro, line: 'M1', stop: 'Çarşı', walkMinutes: 2),
+      TransitStop(
+        type: TransitType.metro,
+        line: 'M1',
+        stop: 'Çarşı',
+        walkMinutes: 2,
+        location: GeoPoint(41.636, 32.3331),
+      ),
     ],
   ),
   Place(
@@ -102,8 +154,17 @@ final mockPlaces = <Place>[
     reviewCount: 64,
     priceLevel: 1,
     distanceMeters: 600,
+    location: const GeoPoint(41.6312, 32.344),
     hours: _daily(const OpeningHours(9 * 60, 20 * 60), closed: {7}),
-    transit: const [TransitStop(type: TransitType.bus, line: 'L1', stop: 'Meydan', walkMinutes: 1)],
+    transit: const [
+      TransitStop(
+        type: TransitType.bus,
+        line: 'L1',
+        stop: 'Meydan',
+        walkMinutes: 1,
+        location: GeoPoint(41.6315, 32.3435),
+      ),
+    ],
   ),
   Place(
     id: 'nane-bakim',
@@ -118,6 +179,7 @@ final mockPlaces = <Place>[
     reviewCount: 41,
     priceLevel: 2,
     distanceMeters: 450,
+    location: const GeoPoint(41.631, 32.3325),
     hours: _daily(const OpeningHours(10 * 60, 19 * 60), closed: {7}),
   ),
 ];

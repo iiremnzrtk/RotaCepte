@@ -11,6 +11,7 @@ import '../../features/auth/screens/register_screen.dart';
 import '../../features/discover/screens/home_screen.dart';
 import '../../features/discover/screens/place_detail_screen.dart';
 import '../../features/map/map_screen.dart';
+import '../../features/offline/offline_screen.dart';
 import '../../features/planner/planner_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/shell/app_shell.dart';
@@ -27,6 +28,7 @@ abstract final class Routes {
   static const assistant = '/assistant';
   static const profile = '/profile';
   static const planner = '/planner';
+  static const offline = '/offline';
 
   static String place(String id) => '$home/place/$id';
 }
@@ -82,6 +84,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
       GoRoute(path: Routes.kvkk, builder: (_, _) => const KvkkScreen()),
       GoRoute(path: Routes.planner, builder: (_, _) => const PlannerScreen()),
+      GoRoute(path: Routes.offline, builder: (_, _) => const OfflineScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [

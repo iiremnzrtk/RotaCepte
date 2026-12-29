@@ -43,10 +43,10 @@ Canlı konum takibi, toplu taşıma rota çizimi, yakınlık tetiklemeli (geofen
 - Yalnızca harita servisi, yerel depolama (SQLite/Hive) ve ilgili ekran dosyalarını bağlama ekle.
 
 ### Yapılacaklar (Checklist)
-- [ ] Google Maps / OpenStreetMap harita bileşenini `Harita & Ulaşım` sekmesine entegre et.
-- [ ] Seçilen mekâna ait otobüs/metro/tren duraklarını ve aktarma rotalarını harita üzerinde göster.
-- [ ] GPS konum izni ve tarihi/kültürel noktalara yaklaşıldığında bildirim/sesli anlatım tetikleyen geofencing mantığını kur.
-- [ ] Seçili şehir rotası, harita katmanı ve sesli rehber dosyalarını cihaza indiren Çevrimdışı (Offline) Paket yöneticisini yaz (<1 sn açılış).
+- [x] Google Maps / OpenStreetMap harita bileşenini `Harita & Ulaşım` sekmesine entegre et.
+- [x] Seçilen mekâna ait otobüs/metro/tren duraklarını ve aktarma rotalarını harita üzerinde göster.
+- [x] GPS konum izni ve tarihi/kültürel noktalara yaklaşıldığında bildirim/sesli anlatım tetikleyen geofencing mantığını kur. (Cihazda denenecek)
+- [x] Seçili şehir rotası, harita katmanı ve sesli rehber dosyalarını cihaza indiren Çevrimdışı (Offline) Paket yöneticisini yaz (<1 sn açılış). (Cihazda denenecek)
 
 ---
 

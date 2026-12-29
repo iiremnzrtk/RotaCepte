@@ -1,73 +1,7 @@
-import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rotacepte/app.dart';
-import 'package:rotacepte/core/settings/locale_controller.dart';
-import 'package:rotacepte/core/storage/token_storage.dart';
-import 'package:rotacepte/features/auth/data/auth_repository.dart';
-import 'package:rotacepte/features/discover/data/place_repository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 
-class MemoryTokenStorage implements TokenStorage {
-  String? token;
-
-  @override
-  Future<String?> read() async => token;
-
-  @override
-  Future<void> write(String value) async => token = value;
-
-  @override
-  Future<void> clear() async => token = null;
-}
-
-Future<MemoryTokenStorage> pumpApp(
-  WidgetTester tester, {
-  String? locale = 'tr',
-  String? token,
-  double textScale = 1,
-}) async {
-  tester.view.physicalSize = const Size(360, 780);
-  tester.view.devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = textScale;
-  addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  SharedPreferences.setMockInitialValues({'locale': ?locale});
-  final preferences = await SharedPreferences.getInstance();
-  final storage = MemoryTokenStorage()..token = token;
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(preferences),
-        tokenStorageProvider.overrideWithValue(storage),
-        authRepositoryProvider.overrideWithValue(MockAuthRepository(delay: Duration.zero)),
-        placeRepositoryProvider.overrideWithValue(const MockPlaceRepository(delay: Duration.zero)),
-      ],
-      child: const RotaCepteApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-  return storage;
-}
-
-Future<void> tapText(WidgetTester tester, String text) async {
-  if (find.text(text).evaluate().isEmpty) {
-    final list = find.byWidgetPredicate(
-      (widget) => widget is Scrollable && widget.axisDirection == AxisDirection.down,
-    );
-    await tester.scrollUntilVisible(find.text(text), 200, scrollable: list.first);
-  }
-  final finder = find.text(text).last;
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
-
-final sessionToken =
-    'mock.${base64Url.encode(utf8.encode(jsonEncode({'sub': 'deniz@ornek.com', 'name': 'Deniz Kaya'})))}.unsigned';
+import 'support.dart';
 
 void main() {
   testWidgets('dil seçimi, KVKK onaylı kayıt ve ana sayfa', (tester) async {
@@ -120,7 +54,7 @@ void main() {
     await tapText(tester, 'Misafir olarak gez');
     expect(find.text('Bugün nereye?'), findsOneWidget);
     await tapText(tester, 'Harita & Ulaşım');
-    expect(find.text('Harita ve duraklar hazırlanıyor'), findsOneWidget);
+    expect(find.byType(FakeMap), findsOneWidget);
     await tapText(tester, 'AI Asistan');
     expect(find.text('Asistan hazırlanıyor'), findsOneWidget);
     await tapText(tester, 'Profil');
@@ -204,6 +138,14 @@ void main() {
     await check();
     await tapText(tester, 'Profil');
     await check();
+    await tapText(tester, 'Çevrimdışı paketler');
+    await check();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Harita & Ulaşım');
+    await check();
+    await tapText(tester, 'Kale Seyir Terası');
+    await check();
     await tapText(tester, 'Keşfet');
     await tapText(tester, 'Kale Seyir Terası');
     await check();
@@ -218,7 +160,10 @@ void main() {
     await tapText(tester, 'Kale Seyir Terası');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await tapText(tester, 'Harita & Ulaşım');
+    await tapText(tester, 'Kale Seyir Terası');
     await tapText(tester, 'Profil');
+    await tapText(tester, 'Çevrimdışı paketler');
     expect(tester.takeException(), isNull);
   });
 }

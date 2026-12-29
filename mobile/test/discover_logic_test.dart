@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rotacepte/core/geo/geo_point.dart';
 import 'package:rotacepte/features/discover/data/mock_places.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/discover_providers.dart';
@@ -12,7 +13,7 @@ Place _place(Map<int, OpeningHours> hours) => Place(
   rating: 4,
   reviewCount: 1,
   priceLevel: 1,
-  distanceMeters: 1,
+  location: const GeoPoint(0, 0),
   hours: hours,
 );
 

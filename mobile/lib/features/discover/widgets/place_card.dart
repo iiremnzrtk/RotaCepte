@@ -51,7 +51,7 @@ class PlaceCard extends StatelessWidget {
                         Text(place.name.of(language), style: text.titleMedium),
                         const SizedBox(height: 2),
                         Text(
-                          '${place.category.label(l10n)}, ${place.district}',
+                          place.subtitle(l10n),
                           style: text.bodySmall?.copyWith(color: AppColors.muted),
                         ),
                         const SizedBox(height: 8),
