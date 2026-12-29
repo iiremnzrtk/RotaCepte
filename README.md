@@ -8,8 +8,8 @@
 
 | Ekip Üyesi | Rol | Sorumluluk Alanları |
 | :--- | :--- | :--- |
-| **İrem Nisa Öztürk** | Proje Yöneticisi & Sistem Analisti | Gereksinim analizi, kapsam yönetimi, iş akışı kurgusu, test senaryoları ve akademik rapor dokümantasyonu |
-| **Büşra Kayapınar** | Veritabanı, Backend & AI Geliştirici | ER diyagramı, ilişkisel veritabanı tabloları, API uç noktaları, Gemini AI chatbot ve sesli rehber entegrasyonu |
+| **İrem Nisa Öztürk** | Proje Yöneticisi, Sistem Analisti & Backend (Faz 5 ve 9) | Gereksinim analizi, kapsam yönetimi, iş akışı kurgusu, test senaryoları, akademik rapor dokümantasyonu, AI rota planlayıcı ve sesli rehber servisleri, yorum, işletme ve admin API'si |
+| **Büşra Kayapınar** | Veritabanı, Backend & AI Geliştirici | ER diyagramı, ilişkisel veritabanı tabloları, kimlik, mekân ve ulaşım API uç noktaları, Gemini AI chatbot ve çeviri entegrasyonu |
 | **Şevval Özer** | UI/UX Tasarımcı & Mobil Geliştirici | Kullanıcı arayüzü (mockup) tasarımları, erişilebilirlik uyumu ve Flutter cross-platform mobil uygulama geliştirme |
 
 ---
