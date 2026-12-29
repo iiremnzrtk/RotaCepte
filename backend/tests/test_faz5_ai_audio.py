@@ -9,6 +9,10 @@ from app.config import settings
 from app.database import get_db
 from app.main import app
 from app.models import Kullanici, Mekan, SeyahatRotasi
+from app.schemas.rota import AiProgramSemasi, GunlukProgram, SaatlikDurak
+from app.services import hiz_siniri
+from app.services.gemini import _semayi_duzlestir
+from app.services.sesli_rehber import _pcm_wav_paketle
 from app.yetki import giris_yapan, opsiyonel_kullanici
 
 
@@ -39,7 +43,6 @@ class _SahteDb:
         self._sonraki_rota_id = 1
 
     def scalars(self, _sorgu):
-        # Basit testlerde mekân veya rota listesi döndürür.
         metin = str(_sorgu)
         if "seyahat_rotalari" in metin:
             return _SahteSonuc(self.rotalar.values())
@@ -76,9 +79,53 @@ def _sahte_kullanici(kullanici_id: int = 10) -> Kullanici:
     )
 
 
-def test_faz5_rota_uret_listele_paket_ve_yetki():
+def _ornek_program() -> AiProgramSemasi:
+    return AiProgramSemasi(
+        rota_basligi="2 Günlük Kültür Rotası",
+        ozet="Tarihi duraklar",
+        gunler=[
+            GunlukProgram(
+                gun=1,
+                tema="Tarihi Yarımada",
+                duraklar=[
+                    SaatlikDurak(
+                        saat="09:00",
+                        mekan_id=1,
+                        mekan_adi="Topkapı Sarayı",
+                        aktivite="Saray gezisi",
+                        sure_dakika=120,
+                    )
+                ],
+            ),
+            GunlukProgram(
+                gun=2,
+                tema="Boğaz Hattı",
+                duraklar=[
+                    SaatlikDurak(
+                        saat="10:00",
+                        mekan_id=1,
+                        mekan_adi="Topkapı Sarayı",
+                        aktivite="Bahçe turu",
+                        sure_dakika=90,
+                    )
+                ],
+            ),
+        ],
+    )
+
+
+def test_sema_defs_ve_ref_temizlenir():
+    duz = _semayi_duzlestir(AiProgramSemasi.model_json_schema())
+    metin = str(duz)
+    assert "$defs" not in metin
+    assert "$ref" not in metin
+
+
+def test_faz5_rota_uret_listele_paket_ve_yetki(monkeypatch):
+    hiz_siniri.sifirla()
     sahte_db = _SahteDb()
     aktif_kullanici = _sahte_kullanici(10)
+    monkeypatch.setattr("app.services.ai_rota.gemini.json_uret", lambda *_a, **_k: _ornek_program())
 
     app.dependency_overrides[get_db] = lambda: sahte_db
     app.dependency_overrides[giris_yapan] = lambda: aktif_kullanici
@@ -117,16 +164,40 @@ def test_faz5_rota_uret_listele_paket_ve_yetki():
         app.dependency_overrides.clear()
 
 
-def test_faz5_sesli_rehber_onbellek_ve_stt(tmp_path, monkeypatch):
+def test_faz5_sesli_rehber_onbellek_dil_dogrulama_ve_stt(tmp_path, monkeypatch):
+    hiz_siniri.sifirla()
     sahte_db = _SahteDb()
     aktif_kullanici = _sahte_kullanici(10)
     monkeypatch.setattr(settings, "ses_rehber_dizini", tmp_path)
+    monkeypatch.setattr(
+        "app.services.sesli_rehber._rehber_metni_uret",
+        lambda m, d: f"{m.mekan_adi} sesli rehber metni ({d}).",
+    )
+    monkeypatch.setattr(
+        "app.services.sesli_rehber._tts_wav_uret",
+        lambda _metin: _pcm_wav_paketle(b"\x10\x00" * 1600),
+    )
+
+    class _SahteModels:
+        @staticmethod
+        def generate_content(**_kwargs):
+            return SimpleNamespace(text="Topkapı Sarayı kaçta açılıyor?")
+
+    monkeypatch.setattr(
+        "app.services.sesli_rehber.gemini._istemci",
+        lambda: SimpleNamespace(models=_SahteModels()),
+    )
 
     app.dependency_overrides[get_db] = lambda: sahte_db
     app.dependency_overrides[opsiyonel_kullanici] = lambda: None
     app.dependency_overrides[giris_yapan] = lambda: aktif_kullanici
     try:
         istemci = TestClient(app)
+
+        # Uydurma dil kodu reddedilmeli.
+        gecersiz_dil = istemci.get("/places/1/audio-guide?lang=xx")
+        assert gecersiz_dil.status_code == 422
+
         ilk = istemci.get("/places/1/audio-guide?lang=tr")
         assert ilk.status_code == 200
         assert ilk.json()["onbellekten"] is False
@@ -147,6 +218,6 @@ def test_faz5_sesli_rehber_onbellek_ve_stt(tmp_path, monkeypatch):
         )
         assert stt.status_code == 200
         assert stt.json()["dil"] == "tr"
-        assert stt.json()["metin"]
+        assert stt.json()["metin"] == "Topkapı Sarayı kaçta açılıyor?"
     finally:
         app.dependency_overrides.clear()

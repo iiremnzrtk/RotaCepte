@@ -91,6 +91,24 @@ def _yarisla(istek: Callable[[], Sonuc], sure_sn: float, yedek_sn: float | None)
             return biten.pop().result()  # hepsi başarısız: hatayı yükseltir
 
 
+def _semayi_duzlestir(sema: dict) -> dict:
+    """Pydantic $defs/$ref referanslarını açarak Gemini responseSchema ile uyumlu hâle getirir."""
+    tanimlar = sema.get("$defs", {})
+
+    def _coz(dugum):
+        if isinstance(dugum, list):
+            return [_coz(x) for x in dugum]
+        if not isinstance(dugum, dict):
+            return dugum
+        if "$ref" in dugum:
+            ref_adi = dugum["$ref"].rsplit("/", 1)[-1]
+            if ref_adi in tanimlar:
+                return _coz(dict(tanimlar[ref_adi]))
+        return {k: _coz(v) for k, v in dugum.items() if k != "$defs"}
+
+    return _coz(sema)
+
+
 def json_uret(
     sema: type[Cikti],
     *,
@@ -121,7 +139,7 @@ def json_uret(
             response_format={
                 "type": "text",
                 "mime_type": "application/json",
-                "schema": sema.model_json_schema(),
+                "schema": _semayi_duzlestir(sema.model_json_schema()),
             },
             generation_config={"thinking_level": "minimal", "max_output_tokens": max_token},
             store=False,  # KVKK: konuşma Google tarafında saklanmasın (varsayılanı True).

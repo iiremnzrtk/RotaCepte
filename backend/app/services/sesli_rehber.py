@@ -1,87 +1,121 @@
 """Konum duyarlı çok dilli sesli rehber (TTS) önbellekleme ve konuşmadan metne (STT) servisleri."""
 
-import base64
 import io
 import json
-import re
+import logging
 import wave
 from pathlib import Path
 
-import httpx
 from fastapi import HTTPException, status
+from google.genai import types
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.models import Mekan
 from app.schemas.rota import SesliRehberYaniti, SttYaniti
+from app.services import gemini
+from app.services.gemini import AIHatasi, Ileti
 
-_GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+log = logging.getLogger(__name__)
+
 _MAKS_SES_BOYUTU = 10 * 1024 * 1024  # 10 MB
+DESTEKLENEN_DILLER = frozenset(
+    {"tr", "en", "de", "fr", "es", "it", "ar", "ru", "ja", "ko", "zh", "pt", "nl"}
+)
 
 
-def _dil_temizle(dil: str) -> str:
-    temiz = re.sub(r"[^a-zA-Z_-]", "", dil.strip().lower())
-    return temiz or "tr"
+class _RehberMetni(BaseModel):
+    metin: str
+
+
+def dil_dogrula(dil: str) -> str:
+    """Desteklenen ISO 639-1 dil kodunu doğrular; uydurma kodları 422 ile reddeder."""
+    temiz = dil.strip().lower()
+    if temiz not in DESTEKLENEN_DILLER:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"Desteklenmeyen dil kodu: '{dil}'. Desteklenenler: {', '.join(sorted(DESTEKLENEN_DILLER))}",
+        )
+    return temiz
 
 
 def ses_dosyasi_yolu(mekan_id: int, dil: str) -> Path:
-    guvenli_dil = _dil_temizle(dil)
+    guvenli_dil = dil_dogrula(dil)
     return settings.ses_rehber_dizini / f"mekan_{mekan_id}_{guvenli_dil}.wav"
 
 
 def _meta_dosyasi_yolu(mekan_id: int, dil: str) -> Path:
-    guvenli_dil = _dil_temizle(dil)
+    guvenli_dil = dil_dogrula(dil)
     return settings.ses_rehber_dizini / f"mekan_{mekan_id}_{guvenli_dil}.json"
 
 
-def _bos_wav_baytlari(sure_sn: float = 0.5, ornekleme: int = 16000) -> bytes:
+def _pcm_wav_paketle(pcm_veri: bytes, ornekleme: int = 24000) -> bytes:
     tampon = io.BytesIO()
     with wave.open(tampon, "wb") as wav:
         wav.setnchannels(1)
         wav.setsampwidth(2)
         wav.setframerate(ornekleme)
-        wav.writeframes(b"\x00\x00" * int(ornekleme * sure_sn))
+        wav.writeframes(pcm_veri)
     return tampon.getvalue()
 
 
 def _rehber_metni_uret(mekan: Mekan, dil: str) -> str:
-    api_key = settings.gemini_api_key.get_secret_value().strip()
-    if api_key:
-        istem = (
-            f"{mekan.mekan_adi} hakkında turistler için {dil} dilinde 2-3 cümlelik kısa, akıcı bir "
-            f"sesli rehber anlatımı yaz. Adres: {mekan.adres or 'Belirtilmemiş'}. "
-            f"Bilgi: {mekan.aciklama or 'Tarihi ve kültürel durak.'}"
-        )
-        try:
-            yanit = httpx.post(
-                _GEMINI_URL.format(model=settings.gemini_model),
-                params={"key": api_key},
-                json={"contents": [{"parts": [{"text": istem}]}]},
-                timeout=20.0,
-            )
-            yanit.raise_for_status()
-            return yanit.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except (httpx.HTTPError, KeyError, IndexError, ValueError):
-            pass
-
-    if dil.startswith("en"):
-        return (
-            f"Welcome to {mekan.mekan_adi}. "
-            f"{mekan.aciklama or 'This is one of the notable cultural stops on your route.'}"
-        )
-    return (
-        f"{mekan.mekan_adi} durağına hoş geldiniz. "
-        f"{mekan.aciklama or 'Rotanızdaki öne çıkan tarihi ve kültürel noktalardan biridir.'}"
+    istem = (
+        f"{mekan.mekan_adi} hakkında turistler için {dil} dilinde 2-3 cümlelik kısa, akıcı bir "
+        f"sesli rehber anlatımı yaz. Adres: {mekan.adres or 'Belirtilmemiş'}. "
+        f"Bilgi: {mekan.aciklama or 'Tarihi ve kültürel durak.'}"
     )
+    sonuc = gemini.json_uret(
+        _RehberMetni,
+        talimat="Turistler için kısa sesli rehber metni üret.",
+        iletiler=[Ileti("kullanici", istem)],
+        max_token=512,
+        zaman_asimi_sn=12,
+        yedek_sn=None,
+    )
+    return sonuc.metin.strip()
+
+
+def _tts_wav_uret(metin: str) -> bytes:
+    """Gemini TTS ile gerçek konuşma sesi (WAV) üretir; hata hâlinde AIHatasi yükseltir."""
+    istemci = gemini._istemci()
+    try:
+        yanit = istemci.models.generate_content(
+            model=settings.gemini_tts_model,
+            contents=metin,
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"],
+                speech_config=types.SpeechConfig(
+                    voice_config=types.VoiceConfig(
+                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Kore")
+                    )
+                ),
+            ),
+        )
+        for aday in yanit.candidates or []:
+            for parca in (aday.content.parts if aday.content else []) or []:
+                inline = getattr(parca, "inline_data", None)
+                if inline and inline.data:
+                    if inline.mime_type == "audio/wav":
+                        return inline.data
+                    return _pcm_wav_paketle(inline.data)
+    except AIHatasi:
+        raise
+    except Exception as hata:
+        log.error("Gemini TTS hatası: %s", type(hata).__name__)
+        raise AIHatasi(502, "Sesli rehber sesi üretilemedi. Tekrar dene.") from hata
+
+    raise AIHatasi(502, "Sesli rehber için ses verisi alınamadı.")
 
 
 def sesli_rehber_getir_veya_uret(db: Session, mekan_id: int, dil: str) -> SesliRehberYaniti:
     """Mekân ve dil bazında sesli rehberi döndürür; daha önce üretildiyse önbellekten okur."""
+    guvenli_dil = dil_dogrula(dil)
     mekan = db.get(Mekan, mekan_id)
     if mekan is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Mekân bulunamadı.")
 
-    guvenli_dil = _dil_temizle(dil)
     ses_yolu = ses_dosyasi_yolu(mekan_id, guvenli_dil)
     meta_yolu = _meta_dosyasi_yolu(mekan_id, guvenli_dil)
     ses_url = f"/places/{mekan_id}/audio-guide/file?lang={guvenli_dil}"
@@ -97,9 +131,12 @@ def sesli_rehber_getir_veya_uret(db: Session, mekan_id: int, dil: str) -> SesliR
             onbellekten=True,
         )
 
-    settings.ses_rehber_dizini.mkdir(parents=True, exist_ok=True)
+    db.commit()  # Gemini beklenirken veritabanı bağlantısı havuza dönsün.
     metin = _rehber_metni_uret(mekan, guvenli_dil)
-    ses_yolu.write_bytes(_bos_wav_baytlari())
+    wav_baytlari = _tts_wav_uret(metin)
+
+    settings.ses_rehber_dizini.mkdir(parents=True, exist_ok=True)
+    ses_yolu.write_bytes(wav_baytlari)
     meta_yolu.write_text(
         json.dumps({"mekan_id": mekan_id, "dil": guvenli_dil, "metin": metin}, ensure_ascii=False),
         encoding="utf-8",
@@ -120,7 +157,8 @@ def sesli_rehber_getir_veya_uret(db: Session, mekan_id: int, dil: str) -> SesliR
 
 
 def ses_metne_cevir(ses_baytlari: bytes, mime_tipi: str, dil: str) -> SttYaniti:
-    """Ses dosyasını Gemini veya yerel yedek üzerinden metne dönüştürür."""
+    """Ses dosyasını Gemini üzerinden metne dönüştürür; hata hâlinde AIHatasi yükseltir."""
+    guvenli_dil = dil_dogrula(dil)
     if not ses_baytlari:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Boş ses dosyası gönderilemez.")
     if len(ses_baytlari) > _MAKS_SES_BOYUTU:
@@ -128,39 +166,21 @@ def ses_metne_cevir(ses_baytlari: bytes, mime_tipi: str, dil: str) -> SttYaniti:
             status.HTTP_413_CONTENT_TOO_LARGE, "Ses dosyası 10 MB sınırını aşamaz."
         )
 
-    guvenli_dil = _dil_temizle(dil)
-    api_key = settings.gemini_api_key.get_secret_value().strip()
-    if api_key:
-        govde = {
-            "contents": [
-                {
-                    "parts": [
-                        {"text": f"Bu ses kaydını {guvenli_dil} dilinde yalnızca metne dök."},
-                        {
-                            "inlineData": {
-                                "mimeType": mime_tipi or "audio/wav",
-                                "data": base64.b64encode(ses_baytlari).decode("ascii"),
-                            }
-                        },
-                    ]
-                }
-            ]
-        }
-        try:
-            yanit = httpx.post(
-                _GEMINI_URL.format(model=settings.gemini_model),
-                params={"key": api_key},
-                json=govde,
-                timeout=25.0,
-            )
-            yanit.raise_for_status()
-            metin = yanit.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-            return SttYaniti(metin=metin, dil=guvenli_dil, kaynak="gemini")
-        except (httpx.HTTPError, KeyError, IndexError, ValueError):
-            pass
-
-    return SttYaniti(
-        metin="[Yerel yedek STT] Ses kaydı alındı; canlı çözümleme için GEMINI_API_KEY tanımlayın.",
-        dil=guvenli_dil,
-        kaynak="yerel_yedek",
-    )
+    istemci = gemini._istemci()
+    try:
+        yanit = istemci.models.generate_content(
+            model=settings.gemini_model,
+            contents=[
+                f"Bu ses kaydını {guvenli_dil} dilinde yalnızca metne dök.",
+                types.Part.from_bytes(data=ses_baytlari, mime_type=mime_tipi or "audio/wav"),
+            ],
+        )
+        metin = (yanit.text or "").strip()
+        if not metin:
+            raise ValueError("Boş STT yanıtı")
+        return SttYaniti(metin=metin, dil=guvenli_dil, kaynak="gemini")
+    except AIHatasi:
+        raise
+    except Exception as hata:
+        log.error("Gemini STT hatası: %s", type(hata).__name__)
+        raise AIHatasi(502, "Ses kaydı metne çevrilemedi. Tekrar dene.") from hata
