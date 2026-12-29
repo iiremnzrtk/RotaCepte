@@ -14,7 +14,7 @@ flutter test
 | Yer | İçerik |
 | :--- | :--- |
 | `lib/core/` | Tema, yönlendirme, güvenli depo, dil ayarı |
-| `lib/features/` | Ekranlar ve durumları (`auth`, `discover`, `map`, `location`, `guide`, `offline`, `assistant`, `planner`, `profile`) |
+| `lib/features/` | Ekranlar ve durumları (`auth`, `discover`, `map`, `location`, `guide`, `offline`, `assistant`, `planner`, `reviews`, `manage`, `profile`) |
 | `lib/l10n/` | `app_tr.arb` ve `app_en.arb`. Metinler burada değişir, `.dart` dosyaları üretilir |
 
 Durum yönetimi Riverpod, gezinme `go_router` ile. Ekran tasarımları `../docs/mockup/` içinde.
@@ -45,9 +45,18 @@ Android derlemesi JDK 21, iOS derlemesi en az iOS 15.5 ister.
 - Yanıtlar cihazın kendi sesiyle okunur (`flutter_tts`); API'de serbest metin seslendirme ucu yoktur. Sesle sorulan sorunun yanıtı kendiliğinden okunur.
 - Sohbete konum yalnızca haritada konum açıkken eklenir.
 
+## Yorumlar ve yönetim
+
+- Mekân sayfası açıkken yorumlar 30 saniyede bir yenilenir. Uygulama arka plandayken veya üstte başka bir ekran varken istek gitmez.
+- Fotoğraf yüklenmeden önce küçültülür, türü ve 5 MB sınırı uygulamada da denetlenir. Dosyayı backend saklar, uygulamada Firebase anahtarı yoktur.
+- Profildeki `İşletmem` yalnızca `mod`, `Yönetici paneli` yalnızca `admin` rolünde görünür. Sahte veride `isletme@` ve `admin@` ile başlayan e-postalar bu rolleri açar.
+- API mekânın sahibini bildirmez. `İşletmem` bu yüzden bütün mekânları listeler; başkasının mekânını kaydetmek sunucudan 403 alır. Yönetici, mekânı işletme sahibine hesap numarasıyla bağlar.
+- Rapor yanıtında yorumun metni ve mekânı yoktur. `Yorumu göster`, yorumu olan mekânları sırayla tarar; mekân sayısı artınca yavaşlar. Gizlenmiş yorumun içeriği okunamaz.
+- Yorum yanıtında kullanıcı adı yoktur, başkalarının yorumları `Ziyaretçi` olarak görünür.
+
 ## Bekleyenler
 
-- Mikrofon, seslendirme, GPS, bildirim, ses ve çevrimdışı paket gerçek cihazda veya emülatörde henüz denenmedi.
+- Galeriden fotoğraf seçme, mikrofon, seslendirme, GPS, bildirim, ses ve çevrimdışı paket gerçek cihazda veya emülatörde henüz denenmedi.
 - KVKK metni taslaktır. `docs/kvkk-aydinlatma-metni.md` gelince `kvkkBody` metni değişir.
-- Yapay zekâ ekranları sözleşmeye göre sahte yanıtlarla test edildi, çalışan backend ile henüz denenmedi.
+- Yapay zekâ, yorum, işletme ve yönetici ekranları sözleşmeye göre sahte yanıtlarla test edildi, çalışan backend ile henüz denenmedi.
 - Kaydı olmayan sesli rehberde yalnızca süre ilerler.

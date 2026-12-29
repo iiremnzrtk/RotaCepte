@@ -39,19 +39,25 @@ class OpeningHours {
 }
 
 class Special {
-  const Special(this.name, this.priceTry);
+  const Special(this.name, this.priceTry, {this.description = ''});
 
   factory Special.fromJson(Map<String, dynamic> json) => Special(
     LocalizedText.fromJson(json['name'] as Map<String, dynamic>),
-    json['priceTry'] as int?,
+    json['priceTry'] as num?,
+    description: json['description'] as String? ?? '',
   );
 
   final LocalizedText name;
 
   /// Fiyat girilmemişse `null`.
-  final int? priceTry;
+  final num? priceTry;
+  final String description;
 
-  Map<String, dynamic> toJson() => {'name': name.toJson(), 'priceTry': priceTry};
+  Map<String, dynamic> toJson() => {
+    'name': name.toJson(),
+    'priceTry': priceTry,
+    'description': description,
+  };
 }
 
 class TransitStop {
@@ -170,6 +176,34 @@ class Place {
 
   /// Ses kaydının adresi; kayıt henüz yoksa `null`.
   final Uri? audioGuideUrl;
+
+  Place copyWith({
+    LocalizedText? name,
+    PlaceCategory? category,
+    String? district,
+    LocalizedText? description,
+    int? priceLevel,
+    GeoPoint? location,
+    Map<int, OpeningHours>? hours,
+    List<Special>? specials,
+    List<TransitStop>? transit,
+  }) => Place(
+    id: id,
+    name: name ?? this.name,
+    category: category ?? this.category,
+    district: district ?? this.district,
+    description: description ?? this.description,
+    rating: rating,
+    reviewCount: reviewCount,
+    priceLevel: priceLevel ?? this.priceLevel,
+    distanceMeters: distanceMeters,
+    location: location ?? this.location,
+    hours: hours ?? this.hours,
+    specials: specials ?? this.specials,
+    transit: transit ?? this.transit,
+    audioGuide: audioGuide,
+    audioGuideUrl: audioGuideUrl,
+  );
 
   bool get hasAudioGuide => audioGuide != null || audioGuideUrl != null;
 

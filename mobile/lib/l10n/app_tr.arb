@@ -26,7 +26,7 @@
   "kvkkRead": "Metni oku",
   "kvkkTitle": "KVKK Aydınlatma Metni",
   "kvkkDraft": "Taslak. Kesin metin yayımlanmadan önce eklenecek.",
-  "kvkkBody": "Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.",
+  "kvkkBody": "Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nYazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.",
   "tabDiscover": "Keşfet",
   "tabMap": "Harita & Ulaşım",
   "tabAssistant": "AI Asistan",
@@ -284,5 +284,151 @@
   "routesLoadError": "Rotaların yüklenemedi.",
   "routesEmpty": "Henüz rotan yok. AI Planla ile ilk rotanı oluştur.",
   "saveOffline": "Çevrimdışı kaydet",
-  "viewPlan": "Programı gör"
+  "viewPlan": "Programı gör",
+  "errorForbidden": "Bu işlem için yetkin yok.",
+  "errorNotFound": "Kayıt bulunamadı, silinmiş olabilir.",
+  "errorRejected": "Sunucu bilgileri kabul etmedi. Alanları kontrol edip yeniden dene.",
+  "errorRequired": "Bu alanı doldur.",
+  "errorNumber": "Geçerli bir numara yaz.",
+  "errorPrice": "Fiyatı 120 veya 120,50 gibi yaz.",
+  "errorCoordinate": "-{limit} ile {limit} arasında bir sayı yaz.",
+  "@errorCoordinate": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Düzenle",
+  "delete": "Sil",
+  "saved": "Kaydedildi.",
+  "reviews": "Yorumlar",
+  "reviewsEmpty": "Henüz yorum yok.",
+  "reviewsLoadError": "Yorumlar yüklenemedi.",
+  "moreReviews": "Daha fazla yorum",
+  "loadingMore": "Yükleniyor",
+  "signInToReview": "Yorum yazmak için giriş yap",
+  "writeReview": "Yorum yaz",
+  "editReview": "Yorumunu düzenle",
+  "yourReview": "Senin yorumun",
+  "visitor": "Ziyaretçi",
+  "starsLabel": "5 üzerinden {count} yıldız",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewText": "Yorumun (isteğe bağlı)",
+  "chooseRating": "Önce puan ver",
+  "publishReview": "Yorumu yayınla",
+  "reviewExists": "Bu mekâna daha önce yorum yazmışsın. Listede bulup düzenleyebilirsin; görünmüyorsa yönetici gizlemiş olabilir.",
+  "deleteReviewTitle": "Yorumun silinsin mi?",
+  "deleteReviewBody": "Puanın ve fotoğrafın da silinir. Bu işlem geri alınamaz.",
+  "addPhoto": "Fotoğraf ekle",
+  "changePhoto": "Fotoğrafı değiştir",
+  "removePhoto": "Seçimi kaldır",
+  "reviewPhoto": "Yorum fotoğrafı",
+  "photoLoadError": "Fotoğraf yüklenemedi.",
+  "photoUnsupported": "Yalnızca JPG veya PNG fotoğraf ekleyebilirsin.",
+  "photoTooLarge": "Fotoğraf 5 MB'tan büyük olamaz.",
+  "photoPickFailed": "Fotoğraf açılamadı. Başka bir fotoğraf dene.",
+  "photoUploadFailed": "Yorumun kaydedildi ama fotoğraf yüklenemedi. Yeniden deneyebilirsin.",
+  "report": "Bildir",
+  "reportTitle": "Yorumu bildir",
+  "reportInsult": "Hakaret veya nefret söylemi",
+  "reportSpam": "Reklam veya spam",
+  "reportPhoto": "Uygunsuz fotoğraf",
+  "reportFalse": "Yanıltıcı bilgi",
+  "reportOther": "Başka bir neden",
+  "reportDetails": "Açıklama (isteğe bağlı)",
+  "reportSend": "Bildirimi gönder",
+  "reportSent": "Bildirimin yöneticiye iletildi.",
+  "reportExists": "Bu yorumu daha önce bildirmişsin.",
+  "businessReply": "İşletmenin yanıtı",
+  "reply": "Yanıtla",
+  "editReply": "Yanıtı düzenle",
+  "replyTitle": "Yoruma yanıt",
+  "replyText": "Yanıtın",
+  "publishReply": "Yanıtı yayınla",
+  "businessTitle": "İşletmem",
+  "businessBody": "Düzenlemek için kendi mekânını seç. Mekânın hesabına bağlı değilse yöneticiye hesap numaranı ilet: {id}",
+  "@businessBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "notYourPlace": "Bu mekân senin hesabına bağlı değil.",
+  "opensAt": "Açılış saati",
+  "closesAt": "Kapanış saati",
+  "saveHours": "Saatleri kaydet",
+  "specialsEmpty": "Henüz spesiyal yok.",
+  "specialName": "Spesiyalin adı",
+  "specialPrice": "Fiyat, ₺ (isteğe bağlı)",
+  "descriptionOptional": "Açıklama (isteğe bağlı)",
+  "addSpecial": "Spesiyal ekle",
+  "removeSpecial": "Spesiyali çıkar",
+  "saveSpecials": "Spesiyalleri kaydet",
+  "adminTitle": "Yönetici paneli",
+  "adminReports": "Raporlar",
+  "adminPlaces": "Mekânlar",
+  "reportsEmpty": "Bildirilen yorum yok.",
+  "reportsLoadError": "Raporlar yüklenemedi.",
+  "reviewNumber": "Yorum {id}",
+  "@reviewNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPending": "Bekliyor",
+  "reportReviewed": "İncelendi",
+  "reviewVisible": "yayında",
+  "reviewHidden": "gizli",
+  "showReview": "Yorumu göster",
+  "hideReview": "Gizle",
+  "keepReview": "Yayında tut",
+  "publishAgain": "Yayınla",
+  "reviewNotFound": "Yorum yayındakiler arasında bulunamadı, daha önce gizlenmiş olabilir.",
+  "addPlace": "Mekân ekle",
+  "editPlace": "Mekânı düzenle",
+  "placeName": "Mekân adı",
+  "placeCategory": "Kategori",
+  "placeAddress": "Adres (isteğe bağlı)",
+  "placeCover": "Kapak fotoğrafı adresi (isteğe bağlı)",
+  "placeOwner": "İşletme sahibinin hesap numarası",
+  "placeOwnerHelp": "İşletme sahibi numarasını İşletmem ekranında görür. Boş bırakırsan mevcut sahip değişmez.",
+  "planPriceLevel": "Fiyat seviyesi",
+  "latitude": "Enlem",
+  "longitude": "Boylam",
+  "savePlace": "Mekânı kaydet",
+  "deletePlace": "Mekânı sil",
+  "deletePlaceBody": "{name}; saatleri, spesiyalleri, ulaşım hatları ve bütün yorumlarıyla birlikte kalıcı olarak silinir.",
+  "@deletePlaceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transitLines": "Ulaşım hatları",
+  "addLine": "Hat ekle",
+  "editLine": "Hattı düzenle",
+  "deleteLine": "{code} hattını sil",
+  "@deleteLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteLineBody": "Hat bu mekândan kalıcı olarak silinir.",
+  "lineCode": "Hat kodu",
+  "lineStop": "Durak adı",
+  "lineTransfer": "Aktarma bilgisi (isteğe bağlı)",
+  "saveLine": "Hattı kaydet"
 }

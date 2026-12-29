@@ -81,10 +81,10 @@ Kullanıcı puanlama/yorum/fotoğraf paylaşımı ile İşletme Sahibi ve Admin 
 
 ### Yapılacaklar (Checklist)
 
-- [ ] Mekân detay altına 1-5 yıldız puanlama, yorum yazma ve fotoğraf yükleme akışını ekle.
-- [ ] Yorum listesini gönderimden sonra ve aşağı çekince yenile, ekran açıkken 30 saniyede bir güncelle.
-- [ ] İşletme Sahibi / Moderatör ekranını (çalışma saatleri/spesiyal güncelleme, yorum yanıtlama, uygunsuz içerik bildirme) oluştur.
-- [ ] Sistem Yöneticisi (Admin) panelini (mekân/ulaşım hattı ekleme-düzenleme, raporlanan yorum/fotoğraf moderasyonu) oluştur.
+- [x] Mekân detay altına 1-5 yıldız puanlama, yorum yazma ve fotoğraf yükleme akışını ekle. (Fotoğraf seçme cihazda denenecek)
+- [x] Yorum listesini gönderimden sonra ve aşağı çekince yenile, ekran açıkken 30 saniyede bir güncelle.
+- [x] İşletme Sahibi / Moderatör ekranını (çalışma saatleri/spesiyal güncelleme, yorum yanıtlama, uygunsuz içerik bildirme) oluştur.
+- [x] Sistem Yöneticisi (Admin) panelini (mekân/ulaşım hattı ekleme-düzenleme, raporlanan yorum/fotoğraf moderasyonu) oluştur.
 
 ---
 

@@ -42,6 +42,20 @@ String formatDecimal(double value, String languageCode) {
   return languageCode == 'tr' ? text.replaceAll('.', ',') : text;
 }
 
+/// Tam sayıysa kuruşsuz: 120, 120,50.
+String formatPrice(num value, String languageCode) {
+  final text = value.toStringAsFixed(value == value.roundToDouble() ? 0 : 2);
+  return languageCode == 'tr' ? text.replaceAll('.', ',') : text;
+}
+
+/// Pazartesiden pazara.
+List<String> weekdayNames(String languageCode) => _weekdays[languageCode] ?? _weekdays['en']!;
+
+const _weekdays = {
+  'tr': ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
+  'en': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+};
+
 String formatDistance(int meters, String languageCode) =>
     meters < 1000 ? '$meters m' : '${formatDecimal(meters / 1000, languageCode)} km';
 

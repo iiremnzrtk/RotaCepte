@@ -4,6 +4,20 @@ import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/place.dart';
 
+extension TransitTypeUi on TransitType {
+  IconData get icon => switch (this) {
+    TransitType.bus => Icons.directions_bus,
+    TransitType.metro => Icons.subway,
+    TransitType.train => Icons.train,
+  };
+
+  String label(AppLocalizations l10n) => switch (this) {
+    TransitType.bus => l10n.bus,
+    TransitType.metro => l10n.metro,
+    TransitType.train => l10n.train,
+  };
+}
+
 class TransitStopTile extends StatelessWidget {
   const TransitStopTile(this.stop, {this.transferTo, super.key});
 
@@ -15,11 +29,6 @@ class TransitStopTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (icon, type) = switch (stop.type) {
-      TransitType.bus => (Icons.directions_bus, l10n.bus),
-      TransitType.metro => (Icons.subway, l10n.metro),
-      TransitType.train => (Icons.train, l10n.train),
-    };
     final note = stop.transferNote?.of(Localizations.localeOf(context).languageCode);
     final access = switch (transferTo) {
       final target? => l10n.transferTo(target.line),
@@ -27,8 +36,8 @@ class TransitStopTile extends StatelessWidget {
     };
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(icon, color: AppColors.petrol),
-      title: Text('$type ${stop.line}'),
+      leading: Icon(stop.type.icon, color: AppColors.petrol),
+      title: Text('${stop.type.label(l10n)} ${stop.line}'),
       subtitle: Text(['${stop.stop}, $access', ?note].join('\n')),
     );
   }

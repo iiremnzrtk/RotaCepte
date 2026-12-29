@@ -73,6 +73,7 @@ void main() {
     expect(place.hours.keys, [2]);
     expect(place.hours[2]!.label, '09:00 – 18:30');
     expect(place.audioGuideUrl.toString(), 'https://api.example/media/muze.mp3');
+    expect(place.specials.first.priceTry, 120.5);
     expect(place.specials.last.priceTry, isNull);
     expect(place.transit.single.type, TransitType.train);
     expect(place.transit.single.transferNote!.tr, contains('B1'));

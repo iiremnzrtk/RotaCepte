@@ -246,7 +246,7 @@ abstract class AppLocalizations {
   /// No description provided for @kvkkBody.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
+  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nYazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
   String get kvkkBody;
 
   /// No description provided for @tabDiscover.
@@ -1070,6 +1070,630 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Programı gör'**
   String get viewPlan;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu işlem için yetkin yok.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt bulunamadı, silinmiş olabilir.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucu bilgileri kabul etmedi. Alanları kontrol edip yeniden dene.'**
+  String get errorRejected;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alanı doldur.'**
+  String get errorRequired;
+
+  /// No description provided for @errorNumber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir numara yaz.'**
+  String get errorNumber;
+
+  /// No description provided for @errorPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyatı 120 veya 120,50 gibi yaz.'**
+  String get errorPrice;
+
+  /// No description provided for @errorCoordinate.
+  ///
+  /// In tr, this message translates to:
+  /// **'-{limit} ile {limit} arasında bir sayı yaz.'**
+  String errorCoordinate(int limit);
+
+  /// No description provided for @edit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get delete;
+
+  /// No description provided for @saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi.'**
+  String get saved;
+
+  /// No description provided for @reviews.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumlar'**
+  String get reviews;
+
+  /// No description provided for @reviewsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yorum yok.'**
+  String get reviewsEmpty;
+
+  /// No description provided for @reviewsLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumlar yüklenemedi.'**
+  String get reviewsLoadError;
+
+  /// No description provided for @moreReviews.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla yorum'**
+  String get moreReviews;
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükleniyor'**
+  String get loadingMore;
+
+  /// No description provided for @signInToReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum yazmak için giriş yap'**
+  String get signInToReview;
+
+  /// No description provided for @writeReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum yaz'**
+  String get writeReview;
+
+  /// No description provided for @editReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumunu düzenle'**
+  String get editReview;
+
+  /// No description provided for @yourReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin yorumun'**
+  String get yourReview;
+
+  /// No description provided for @visitor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ziyaretçi'**
+  String get visitor;
+
+  /// No description provided for @starsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'5 üzerinden {count} yıldız'**
+  String starsLabel(int count);
+
+  /// No description provided for @reviewText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumun (isteğe bağlı)'**
+  String get reviewText;
+
+  /// No description provided for @chooseRating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce puan ver'**
+  String get chooseRating;
+
+  /// No description provided for @publishReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumu yayınla'**
+  String get publishReview;
+
+  /// No description provided for @reviewExists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mekâna daha önce yorum yazmışsın. Listede bulup düzenleyebilirsin; görünmüyorsa yönetici gizlemiş olabilir.'**
+  String get reviewExists;
+
+  /// No description provided for @deleteReviewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumun silinsin mi?'**
+  String get deleteReviewTitle;
+
+  /// No description provided for @deleteReviewBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanın ve fotoğrafın da silinir. Bu işlem geri alınamaz.'**
+  String get deleteReviewBody;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı değiştir'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimi kaldır'**
+  String get removePhoto;
+
+  /// No description provided for @reviewPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum fotoğrafı'**
+  String get reviewPhoto;
+
+  /// No description provided for @photoLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf yüklenemedi.'**
+  String get photoLoadError;
+
+  /// No description provided for @photoUnsupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca JPG veya PNG fotoğraf ekleyebilirsin.'**
+  String get photoUnsupported;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf 5 MB\'tan büyük olamaz.'**
+  String get photoTooLarge;
+
+  /// No description provided for @photoPickFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf açılamadı. Başka bir fotoğraf dene.'**
+  String get photoPickFailed;
+
+  /// No description provided for @photoUploadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumun kaydedildi ama fotoğraf yüklenemedi. Yeniden deneyebilirsin.'**
+  String get photoUploadFailed;
+
+  /// No description provided for @report.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildir'**
+  String get report;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumu bildir'**
+  String get reportTitle;
+
+  /// No description provided for @reportInsult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakaret veya nefret söylemi'**
+  String get reportInsult;
+
+  /// No description provided for @reportSpam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam veya spam'**
+  String get reportSpam;
+
+  /// No description provided for @reportPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygunsuz fotoğraf'**
+  String get reportPhoto;
+
+  /// No description provided for @reportFalse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıltıcı bilgi'**
+  String get reportFalse;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir neden'**
+  String get reportOther;
+
+  /// No description provided for @reportDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama (isteğe bağlı)'**
+  String get reportDetails;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimi gönder'**
+  String get reportSend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin yöneticiye iletildi.'**
+  String get reportSent;
+
+  /// No description provided for @reportExists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yorumu daha önce bildirmişsin.'**
+  String get reportExists;
+
+  /// No description provided for @businessReply.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşletmenin yanıtı'**
+  String get businessReply;
+
+  /// No description provided for @reply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtla'**
+  String get reply;
+
+  /// No description provided for @editReply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtı düzenle'**
+  String get editReply;
+
+  /// No description provided for @replyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoruma yanıt'**
+  String get replyTitle;
+
+  /// No description provided for @replyText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtın'**
+  String get replyText;
+
+  /// No description provided for @publishReply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtı yayınla'**
+  String get publishReply;
+
+  /// No description provided for @businessTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşletmem'**
+  String get businessTitle;
+
+  /// No description provided for @businessBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlemek için kendi mekânını seç. Mekânın hesabına bağlı değilse yöneticiye hesap numaranı ilet: {id}'**
+  String businessBody(String id);
+
+  /// No description provided for @notYourPlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mekân senin hesabına bağlı değil.'**
+  String get notYourPlace;
+
+  /// No description provided for @opensAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılış saati'**
+  String get opensAt;
+
+  /// No description provided for @closesAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapanış saati'**
+  String get closesAt;
+
+  /// No description provided for @saveHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatleri kaydet'**
+  String get saveHours;
+
+  /// No description provided for @specialsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz spesiyal yok.'**
+  String get specialsEmpty;
+
+  /// No description provided for @specialName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spesiyalin adı'**
+  String get specialName;
+
+  /// No description provided for @specialPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat, ₺ (isteğe bağlı)'**
+  String get specialPrice;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama (isteğe bağlı)'**
+  String get descriptionOptional;
+
+  /// No description provided for @addSpecial.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spesiyal ekle'**
+  String get addSpecial;
+
+  /// No description provided for @removeSpecial.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spesiyali çıkar'**
+  String get removeSpecial;
+
+  /// No description provided for @saveSpecials.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spesiyalleri kaydet'**
+  String get saveSpecials;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici paneli'**
+  String get adminTitle;
+
+  /// No description provided for @adminReports.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporlar'**
+  String get adminReports;
+
+  /// No description provided for @adminPlaces.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekânlar'**
+  String get adminPlaces;
+
+  /// No description provided for @reportsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirilen yorum yok.'**
+  String get reportsEmpty;
+
+  /// No description provided for @reportsLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporlar yüklenemedi.'**
+  String get reportsLoadError;
+
+  /// No description provided for @reviewNumber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum {id}'**
+  String reviewNumber(String id);
+
+  /// No description provided for @reportPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekliyor'**
+  String get reportPending;
+
+  /// No description provided for @reportReviewed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İncelendi'**
+  String get reportReviewed;
+
+  /// No description provided for @reviewVisible.
+  ///
+  /// In tr, this message translates to:
+  /// **'yayında'**
+  String get reviewVisible;
+
+  /// No description provided for @reviewHidden.
+  ///
+  /// In tr, this message translates to:
+  /// **'gizli'**
+  String get reviewHidden;
+
+  /// No description provided for @showReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumu göster'**
+  String get showReview;
+
+  /// No description provided for @hideReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizle'**
+  String get hideReview;
+
+  /// No description provided for @keepReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayında tut'**
+  String get keepReview;
+
+  /// No description provided for @publishAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayınla'**
+  String get publishAgain;
+
+  /// No description provided for @reviewNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum yayındakiler arasında bulunamadı, daha önce gizlenmiş olabilir.'**
+  String get reviewNotFound;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân ekle'**
+  String get addPlace;
+
+  /// No description provided for @editPlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekânı düzenle'**
+  String get editPlace;
+
+  /// No description provided for @placeName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân adı'**
+  String get placeName;
+
+  /// No description provided for @placeCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori'**
+  String get placeCategory;
+
+  /// No description provided for @placeAddress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adres (isteğe bağlı)'**
+  String get placeAddress;
+
+  /// No description provided for @placeCover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapak fotoğrafı adresi (isteğe bağlı)'**
+  String get placeCover;
+
+  /// No description provided for @placeOwner.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşletme sahibinin hesap numarası'**
+  String get placeOwner;
+
+  /// No description provided for @placeOwnerHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşletme sahibi numarasını İşletmem ekranında görür. Boş bırakırsan mevcut sahip değişmez.'**
+  String get placeOwnerHelp;
+
+  /// No description provided for @planPriceLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat seviyesi'**
+  String get planPriceLevel;
+
+  /// No description provided for @latitude.
+  ///
+  /// In tr, this message translates to:
+  /// **'Enlem'**
+  String get latitude;
+
+  /// No description provided for @longitude.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boylam'**
+  String get longitude;
+
+  /// No description provided for @savePlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekânı kaydet'**
+  String get savePlace;
+
+  /// No description provided for @deletePlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekânı sil'**
+  String get deletePlace;
+
+  /// No description provided for @deletePlaceBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}; saatleri, spesiyalleri, ulaşım hatları ve bütün yorumlarıyla birlikte kalıcı olarak silinir.'**
+  String deletePlaceBody(String name);
+
+  /// No description provided for @transitLines.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ulaşım hatları'**
+  String get transitLines;
+
+  /// No description provided for @addLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hat ekle'**
+  String get addLine;
+
+  /// No description provided for @editLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hattı düzenle'**
+  String get editLine;
+
+  /// No description provided for @deleteLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{code} hattını sil'**
+  String deleteLine(String code);
+
+  /// No description provided for @deleteLineBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hat bu mekândan kalıcı olarak silinir.'**
+  String get deleteLineBody;
+
+  /// No description provided for @lineCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hat kodu'**
+  String get lineCode;
+
+  /// No description provided for @lineStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durak adı'**
+  String get lineStop;
+
+  /// No description provided for @lineTransfer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktarma bilgisi (isteğe bağlı)'**
+  String get lineTransfer;
+
+  /// No description provided for @saveLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hattı kaydet'**
+  String get saveLine;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

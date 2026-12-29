@@ -6,6 +6,8 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../map/map_providers.dart';
+import '../../reviews/reviews_controller.dart';
+import '../../reviews/widgets/reviews_section.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
@@ -25,7 +27,16 @@ class PlaceDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(),
       body: place != null
-          ? _Details(place)
+          ? ReviewAutoRefresh(
+              placeId: placeId,
+              child: RefreshIndicator(
+                onRefresh: () {
+                  ref.invalidate(placeDetailProvider(placeId));
+                  return pullToRefreshReviews(context, ref, placeId);
+                },
+                child: _Details(place),
+              ),
+            )
           : Center(
               child: detail.hasError
                   ? Text(l10n.loadError)
@@ -49,6 +60,7 @@ class _Details extends StatelessWidget {
     final language = Localizations.localeOf(context).languageCode;
     final style = place.category.style;
     return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
         Container(
@@ -74,7 +86,11 @@ class _Details extends StatelessWidget {
           for (final special in place.specials)
             _LabelledRow(
               label: special.name.of(language),
-              value: special.priceTry == null ? '' : '${special.priceTry} ₺',
+              detail: special.description,
+              value: switch (special.priceTry) {
+                final price? => '${formatPrice(price, language)} ₺',
+                null => '',
+              },
             ),
         ],
         _SectionTitle(l10n.gettingThere),
@@ -82,6 +98,8 @@ class _Details extends StatelessWidget {
         for (final stop in place.transit) TransitStopTile(stop),
         const SizedBox(height: 8),
         _ShowOnMapButton(place.id),
+        _SectionTitle(l10n.reviews),
+        ReviewsSection(placeId: place.id),
       ],
     );
   }
@@ -112,7 +130,7 @@ class _HoursTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final names = _weekdays[Localizations.localeOf(context).languageCode] ?? _weekdays['en']!;
+    final names = weekdayNames(Localizations.localeOf(context).languageCode);
     final today = DateTime.now().weekday;
     return Column(
       children: [
@@ -125,17 +143,20 @@ class _HoursTable extends StatelessWidget {
       ],
     );
   }
-
-  static const _weekdays = {
-    'tr': ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
-    'en': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  };
 }
 
 class _LabelledRow extends StatelessWidget {
-  const _LabelledRow({required this.label, required this.value, this.emphasized = false});
+  const _LabelledRow({
+    required this.label,
+    required this.value,
+    this.detail = '',
+    this.emphasized = false,
+  });
 
   final String label;
+
+  /// Etiketin altındaki açıklama.
+  final String detail;
   final String value;
   final bool emphasized;
 
@@ -146,12 +167,28 @@ class _LabelledRow extends StatelessWidget {
     return MergeSemantics(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: style)),
-            const SizedBox(width: 12),
-            Text(value, style: style),
-          ],
+        // Büyük yazıda değer alt satıra geçer.
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 12,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: style),
+                  if (detail.isNotEmpty)
+                    Text(
+                      detail,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: AppColors.muted),
+                    ),
+                ],
+              ),
+              Text(value, style: style),
+            ],
+          ),
         ),
       ),
     );
