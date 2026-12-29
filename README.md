@@ -66,6 +66,3 @@ Platformda veri minimizasyonu ilkesi uygulanır; GPS konum verileri yalnızca ya
 
 * **Kurum:** T.C. Bartın Üniversitesi — Elektrik ve Otomasyon Bölümü / Yapay Zekâ Operatörlüğü Programı
 * **Ders:** Proje Çalışmaları
-```[cite: 1]
-
-Bunu kaydettikten sonra 4. ve 5. adımlarla dosyalarınızı yükleyip düzenli commit'lerinizi yapmaya başlayabilirsiniz[cite: 2]. İsterseniz Büşra veya Şevval'in ilk yükleyeceği başlangıç dosyaları (örneğin temel `schema.sql` veya Flutter iskelet yapısı) için de hazır taslak çıkarabilirim.
