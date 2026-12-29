@@ -191,12 +191,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeNotFound => 'This place could not be found.';
 
   @override
-  String get mapSoon => 'Map and stops are on the way';
-
-  @override
-  String get mapSoonBody => 'For now, you can find stop details on each place page.';
-
-  @override
   String get assistantSoon => 'The assistant is on the way';
 
   @override
@@ -273,4 +267,116 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0, $stops stops';
   }
+
+  @override
+  String mapLabel(int count) {
+    return 'Map with $count places. The same places are listed below.';
+  }
+
+  @override
+  String get showLocation => 'Show my location';
+
+  @override
+  String get hideLocation => 'Turn off location';
+
+  @override
+  String get locationDenied =>
+      'Location permission was not granted. You can use the map without it.';
+
+  @override
+  String get locationDeniedForever =>
+      'Location permission is off. You can turn it on in the app settings.';
+
+  @override
+  String get locationServiceOff => 'Location services are off on this device.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get nearbyGuide => 'Nearby audio guide';
+
+  @override
+  String get nearbyGuideBody =>
+      'Alerts you near historic and cultural places, and starts the narration if there is one.';
+
+  @override
+  String nearbyTitle(String place) {
+    return 'You are near $place';
+  }
+
+  @override
+  String get nearbyBody => 'Tap to open the guide.';
+
+  @override
+  String get nearbyRunning => 'Your location is only used to find nearby places and is not saved.';
+
+  @override
+  String get nearbyRunningChannel => 'Location use';
+
+  @override
+  String get showOnMap => 'Show on map';
+
+  @override
+  String get placeDetails => 'Place details';
+
+  @override
+  String get closeSelection => 'Clear selection';
+
+  @override
+  String get connectionNote =>
+      'Lines show connections, not the actual route. Dashed lines are walks, solid lines are transfers.';
+
+  @override
+  String transferTo(String line) {
+    return 'Transfer to $line';
+  }
+
+  @override
+  String get offlinePacks => 'Offline packs';
+
+  @override
+  String get offlineBody =>
+      'Download a route\'s places, map and any audio guides to use without internet.';
+
+  @override
+  String get offlineEmpty => 'There are no saved routes to download.';
+
+  @override
+  String get offlineUnsupported => 'Offline packs are only available in the phone app.';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String downloading(int percent) {
+    return 'Downloading, $percent%';
+  }
+
+  @override
+  String downloaded(String size) {
+    return 'Downloaded, $size';
+  }
+
+  @override
+  String get downloadFailed =>
+      'The pack could not be downloaded. Check your connection and free space, then try again.';
+
+  @override
+  String get openPack => 'Open on map';
+
+  @override
+  String get deletePack => 'Delete pack';
+
+  @override
+  String deletePackBody(String route) {
+    return '$route will be removed from this device. You can download it again when you are online.';
+  }
+
+  @override
+  String get closeRoute => 'Close route';
+
+  @override
+  String get audioFailed =>
+      'The narration could not be played. Check your connection and try again.';
 }

@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../map/map_providers.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
 import '../widgets/place_labels.dart';
+import '../widgets/transit_stop_tile.dart';
 
 class PlaceDetailScreen extends ConsumerWidget {
   const PlaceDetailScreen({required this.placeId, super.key});
@@ -16,16 +20,18 @@ class PlaceDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final places = ref.watch(placesProvider);
-    final place = places.value?.where((place) => place.id == placeId).firstOrNull;
+    final detail = ref.watch(placeDetailProvider(placeId));
+    final place = detail.value;
     return Scaffold(
       appBar: AppBar(),
       body: place != null
           ? _Details(place)
           : Center(
-              child: places.isLoading
+              child: detail.hasError
+                  ? Text(l10n.loadError)
+                  : detail.isLoading
                   ? const CircularProgressIndicator()
-                  : Text(places.hasError ? l10n.loadError : l10n.placeNotFound),
+                  : Text(l10n.placeNotFound),
             ),
     );
   }
@@ -53,18 +59,12 @@ class _Details extends StatelessWidget {
         const SizedBox(height: 20),
         Semantics(header: true, child: Text(place.name.of(language), style: text.headlineSmall)),
         const SizedBox(height: 4),
-        Text(
-          '${place.category.label(l10n)}, ${place.district}',
-          style: text.bodyMedium?.copyWith(color: AppColors.muted),
-        ),
+        Text(place.subtitle(l10n), style: text.bodyMedium?.copyWith(color: AppColors.muted)),
         const SizedBox(height: 10),
         PlaceFacts(place),
         const SizedBox(height: 16),
         Text(place.description.of(language), style: text.bodyLarge),
-        if (place.audioGuide case final duration?) ...[
-          const SizedBox(height: 20),
-          AudioGuideControl(duration: duration),
-        ],
+        if (place.hasAudioGuide) ...[const SizedBox(height: 20), AudioGuideControl(place: place)],
         _SectionTitle(l10n.openingHours),
         OpenStatus(place),
         const SizedBox(height: 8),
@@ -72,11 +72,16 @@ class _Details extends StatelessWidget {
         if (place.specials.isNotEmpty) ...[
           _SectionTitle(l10n.specials),
           for (final special in place.specials)
-            _LabelledRow(label: special.name.of(language), value: '${special.priceTry} ₺'),
+            _LabelledRow(
+              label: special.name.of(language),
+              value: special.priceTry == null ? '' : '${special.priceTry} ₺',
+            ),
         ],
         _SectionTitle(l10n.gettingThere),
         if (place.transit.isEmpty) Text(l10n.noTransit),
-        for (final stop in place.transit) _TransitRow(stop),
+        for (final stop in place.transit) TransitStopTile(stop),
+        const SizedBox(height: 8),
+        _ShowOnMapButton(place.id),
       ],
     );
   }
@@ -153,24 +158,23 @@ class _LabelledRow extends StatelessWidget {
   }
 }
 
-class _TransitRow extends StatelessWidget {
-  const _TransitRow(this.stop);
+class _ShowOnMapButton extends ConsumerWidget {
+  const _ShowOnMapButton(this.placeId);
 
-  final TransitStop stop;
+  final String placeId;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final (icon, type) = switch (stop.type) {
-      TransitType.bus => (Icons.directions_bus, l10n.bus),
-      TransitType.metro => (Icons.subway, l10n.metro),
-      TransitType.train => (Icons.train, l10n.train),
-    };
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(icon, color: AppColors.petrol),
-      title: Text('$type ${stop.line}'),
-      subtitle: Text('${stop.stop}, ${l10n.walkMinutes(stop.walkMinutes)}'),
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: OutlinedButton.icon(
+        onPressed: () {
+          ref.read(mapViewProvider.notifier).showPlace(placeId);
+          context.go(Routes.map);
+        },
+        icon: const Icon(Icons.map_outlined),
+        label: Text(AppLocalizations.of(context).showOnMap),
+      ),
     );
   }
 }

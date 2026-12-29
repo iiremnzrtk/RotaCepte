@@ -447,18 +447,6 @@ abstract class AppLocalizations {
   /// **'Bu mekân bulunamadı.'**
   String get placeNotFound;
 
-  /// No description provided for @mapSoon.
-  ///
-  /// In tr, this message translates to:
-  /// **'Harita ve duraklar hazırlanıyor'**
-  String get mapSoon;
-
-  /// No description provided for @mapSoonBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdilik durak bilgilerini mekân sayfalarında bulabilirsin.'**
-  String get mapSoonBody;
-
   /// No description provided for @assistantSoon.
   ///
   /// In tr, this message translates to:
@@ -566,6 +554,192 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{days} gün, {stops} durak'**
   String routeSummary(int days, int stops);
+
+  /// No description provided for @mapLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} mekânlı harita. Aynı mekânlar aşağıda listelenir.'**
+  String mapLabel(int count);
+
+  /// No description provided for @showLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumumu göster'**
+  String get showLocation;
+
+  /// No description provided for @hideLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumu kapat'**
+  String get hideLocation;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum izni verilmedi. Haritayı konumsuz kullanabilirsin.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDeniedForever.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum izni kapalı. Uygulama ayarlarından açabilirsin.'**
+  String get locationDeniedForever;
+
+  /// No description provided for @locationServiceOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazın konum servisi kapalı.'**
+  String get locationServiceOff;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları aç'**
+  String get openSettings;
+
+  /// No description provided for @nearbyGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakındaki sesli rehber'**
+  String get nearbyGuide;
+
+  /// No description provided for @nearbyGuideBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.'**
+  String get nearbyGuideBody;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{place} yakınındasın'**
+  String nearbyTitle(String place);
+
+  /// No description provided for @nearbyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberi açmak için dokun.'**
+  String get nearbyBody;
+
+  /// No description provided for @nearbyRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumun yalnızca yakındaki yerleri bulmak için kullanılıyor, kaydedilmiyor.'**
+  String get nearbyRunning;
+
+  /// No description provided for @nearbyRunningChannel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum kullanımı'**
+  String get nearbyRunningChannel;
+
+  /// No description provided for @showOnMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada göster'**
+  String get showOnMap;
+
+  /// No description provided for @placeDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân bilgileri'**
+  String get placeDetails;
+
+  /// No description provided for @closeSelection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimi kapat'**
+  String get closeSelection;
+
+  /// No description provided for @connectionNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çizgiler bağlantıyı gösterir, gerçek güzergâhı değil. Kesikli çizgi yürüyüş, düz çizgi aktarmadır.'**
+  String get connectionNote;
+
+  /// No description provided for @transferTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{line} hattına aktarma'**
+  String transferTo(String line);
+
+  /// No description provided for @offlinePacks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı paketler'**
+  String get offlinePacks;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotanın mekânlarını, haritasını ve varsa sesli rehberini indir, internet olmadan kullan.'**
+  String get offlineBody;
+
+  /// No description provided for @offlineEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirilecek kayıtlı rota yok.'**
+  String get offlineEmpty;
+
+  /// No description provided for @offlineUnsupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı paketler yalnızca telefon uygulamasında kullanılabilir.'**
+  String get offlineUnsupported;
+
+  /// No description provided for @download.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndir'**
+  String get download;
+
+  /// No description provided for @downloading.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndiriliyor, %{percent}'**
+  String downloading(int percent);
+
+  /// No description provided for @downloaded.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirildi, {size}'**
+  String downloaded(String size);
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket indirilemedi. Bağlantını ve boş alanı kontrol edip yeniden dene.'**
+  String get downloadFailed;
+
+  /// No description provided for @openPack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada aç'**
+  String get openPack;
+
+  /// No description provided for @deletePack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paketi sil'**
+  String get deletePack;
+
+  /// No description provided for @deletePackBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{route} cihazından silinir. Bağlantın varken yeniden indirebilirsin.'**
+  String deletePackBody(String route);
+
+  /// No description provided for @closeRoute.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotayı kapat'**
+  String get closeRoute;
+
+  /// No description provided for @audioFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene.'**
+  String get audioFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

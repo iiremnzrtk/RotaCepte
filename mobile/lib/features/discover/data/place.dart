@@ -1,3 +1,5 @@
+import '../../../core/geo/geo_point.dart';
+
 enum PlaceCategory { gastronomy, sights, care }
 
 enum TransitType { bus, metro, train }
@@ -6,8 +8,16 @@ enum TransitType { bus, metro, train }
 class LocalizedText {
   const LocalizedText({required this.tr, required this.en});
 
+  /// Tek dilli kaynak (API) için iki dilde de aynı metin.
+  const LocalizedText.same(String text) : this(tr: text, en: text);
+
+  factory LocalizedText.fromJson(Map<String, dynamic> json) =>
+      LocalizedText(tr: json['tr'] as String, en: json['en'] as String);
+
   final String tr;
   final String en;
+
+  Map<String, dynamic> toJson() => {'tr': tr, 'en': en};
 
   String of(String languageCode) => languageCode == 'tr' ? tr : en;
 }
@@ -31,8 +41,17 @@ class OpeningHours {
 class Special {
   const Special(this.name, this.priceTry);
 
+  factory Special.fromJson(Map<String, dynamic> json) => Special(
+    LocalizedText.fromJson(json['name'] as Map<String, dynamic>),
+    json['priceTry'] as int?,
+  );
+
   final LocalizedText name;
-  final int priceTry;
+
+  /// Fiyat girilmemişse `null`.
+  final int? priceTry;
+
+  Map<String, dynamic> toJson() => {'name': name.toJson(), 'priceTry': priceTry};
 }
 
 class TransitStop {
@@ -41,12 +60,37 @@ class TransitStop {
     required this.line,
     required this.stop,
     required this.walkMinutes,
+    required this.location,
+    this.transferNote,
   });
+
+  factory TransitStop.fromJson(Map<String, dynamic> json) => TransitStop(
+    type: TransitType.values.byName(json['type'] as String),
+    line: json['line'] as String,
+    stop: json['stop'] as String,
+    walkMinutes: json['walkMinutes'] as int,
+    location: GeoPoint.fromJson(json['location'] as List<dynamic>),
+    transferNote: switch (json['transferNote']) {
+      final Map<String, dynamic> note => LocalizedText.fromJson(note),
+      _ => null,
+    },
+  );
 
   final TransitType type;
   final String line;
   final String stop;
   final int walkMinutes;
+  final GeoPoint location;
+  final LocalizedText? transferNote;
+
+  Map<String, dynamic> toJson() => {
+    'type': type.name,
+    'line': line,
+    'stop': stop,
+    'walkMinutes': walkMinutes,
+    'location': location.toJson(),
+    'transferNote': transferNote?.toJson(),
+  };
 }
 
 class Place {
@@ -59,12 +103,47 @@ class Place {
     required this.rating,
     required this.reviewCount,
     required this.priceLevel,
-    required this.distanceMeters,
+    required this.location,
     required this.hours,
+    this.distanceMeters,
     this.specials = const [],
     this.transit = const [],
     this.audioGuide,
+    this.audioGuideUrl,
   });
+
+  factory Place.fromJson(Map<String, dynamic> json) => Place(
+    id: json['id'] as String,
+    name: LocalizedText.fromJson(json['name'] as Map<String, dynamic>),
+    category: PlaceCategory.values.byName(json['category'] as String),
+    district: json['district'] as String,
+    description: LocalizedText.fromJson(json['description'] as Map<String, dynamic>),
+    rating: (json['rating'] as num).toDouble(),
+    reviewCount: json['reviewCount'] as int,
+    priceLevel: json['priceLevel'] as int,
+    distanceMeters: json['distanceMeters'] as int?,
+    location: GeoPoint.fromJson(json['location'] as List<dynamic>),
+    hours: {
+      for (final MapEntry(:key, :value) in (json['hours'] as Map<String, dynamic>).entries)
+        int.parse(key): OpeningHours((value as List<dynamic>)[0] as int, value[1] as int),
+    },
+    specials: [
+      for (final item in json['specials'] as List<dynamic>)
+        Special.fromJson(item as Map<String, dynamic>),
+    ],
+    transit: [
+      for (final item in json['transit'] as List<dynamic>)
+        TransitStop.fromJson(item as Map<String, dynamic>),
+    ],
+    audioGuide: switch (json['audioGuideSeconds']) {
+      final int seconds => Duration(seconds: seconds),
+      _ => null,
+    },
+    audioGuideUrl: switch (json['audioGuideUrl']) {
+      final String url => Uri.parse(url),
+      _ => null,
+    },
+  );
 
   final String id;
   final LocalizedText name;
@@ -76,15 +155,44 @@ class Place {
 
   /// 1-3 arası fiyat segmenti; ücretsiz yerlerde 0.
   final int priceLevel;
-  final int distanceMeters;
+
+  /// Konum bilinmeden yapılan aramada `null`.
+  final int? distanceMeters;
+  final GeoPoint location;
 
   /// Anahtar [DateTime.weekday] (1 = pazartesi). Olmayan gün kapalıdır.
   final Map<int, OpeningHours> hours;
   final List<Special> specials;
   final List<TransitStop> transit;
 
-  /// Sesli rehberin süresi; rehber yoksa `null`.
+  /// Sesli rehberin süresi; bilinmiyorsa `null`.
   final Duration? audioGuide;
+
+  /// Ses kaydının adresi; kayıt henüz yoksa `null`.
+  final Uri? audioGuideUrl;
+
+  bool get hasAudioGuide => audioGuide != null || audioGuideUrl != null;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name.toJson(),
+    'category': category.name,
+    'district': district,
+    'description': description.toJson(),
+    'rating': rating,
+    'reviewCount': reviewCount,
+    'priceLevel': priceLevel,
+    'distanceMeters': distanceMeters,
+    'location': location.toJson(),
+    'hours': {
+      for (final MapEntry(:key, :value) in hours.entries)
+        '$key': [value.openMinute, value.closeMinute],
+    },
+    'specials': [for (final special in specials) special.toJson()],
+    'transit': [for (final stop in transit) stop.toJson()],
+    'audioGuideSeconds': audioGuide?.inSeconds,
+    'audioGuideUrl': audioGuideUrl?.toString(),
+  };
 
   bool isOpenAt(DateTime time) {
     final minute = time.hour * 60 + time.minute;

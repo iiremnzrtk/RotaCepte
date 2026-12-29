@@ -191,12 +191,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get placeNotFound => 'Bu mekân bulunamadı.';
 
   @override
-  String get mapSoon => 'Harita ve duraklar hazırlanıyor';
-
-  @override
-  String get mapSoonBody => 'Şimdilik durak bilgilerini mekân sayfalarında bulabilirsin.';
-
-  @override
   String get assistantSoon => 'Asistan hazırlanıyor';
 
   @override
@@ -261,4 +255,115 @@ class AppLocalizationsTr extends AppLocalizations {
   String routeSummary(int days, int stops) {
     return '$days gün, $stops durak';
   }
+
+  @override
+  String mapLabel(int count) {
+    return '$count mekânlı harita. Aynı mekânlar aşağıda listelenir.';
+  }
+
+  @override
+  String get showLocation => 'Konumumu göster';
+
+  @override
+  String get hideLocation => 'Konumu kapat';
+
+  @override
+  String get locationDenied => 'Konum izni verilmedi. Haritayı konumsuz kullanabilirsin.';
+
+  @override
+  String get locationDeniedForever => 'Konum izni kapalı. Uygulama ayarlarından açabilirsin.';
+
+  @override
+  String get locationServiceOff => 'Cihazın konum servisi kapalı.';
+
+  @override
+  String get openSettings => 'Ayarları aç';
+
+  @override
+  String get nearbyGuide => 'Yakındaki sesli rehber';
+
+  @override
+  String get nearbyGuideBody =>
+      'Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.';
+
+  @override
+  String nearbyTitle(String place) {
+    return '$place yakınındasın';
+  }
+
+  @override
+  String get nearbyBody => 'Rehberi açmak için dokun.';
+
+  @override
+  String get nearbyRunning =>
+      'Konumun yalnızca yakındaki yerleri bulmak için kullanılıyor, kaydedilmiyor.';
+
+  @override
+  String get nearbyRunningChannel => 'Konum kullanımı';
+
+  @override
+  String get showOnMap => 'Haritada göster';
+
+  @override
+  String get placeDetails => 'Mekân bilgileri';
+
+  @override
+  String get closeSelection => 'Seçimi kapat';
+
+  @override
+  String get connectionNote =>
+      'Çizgiler bağlantıyı gösterir, gerçek güzergâhı değil. Kesikli çizgi yürüyüş, düz çizgi aktarmadır.';
+
+  @override
+  String transferTo(String line) {
+    return '$line hattına aktarma';
+  }
+
+  @override
+  String get offlinePacks => 'Çevrimdışı paketler';
+
+  @override
+  String get offlineBody =>
+      'Rotanın mekânlarını, haritasını ve varsa sesli rehberini indir, internet olmadan kullan.';
+
+  @override
+  String get offlineEmpty => 'İndirilecek kayıtlı rota yok.';
+
+  @override
+  String get offlineUnsupported =>
+      'Çevrimdışı paketler yalnızca telefon uygulamasında kullanılabilir.';
+
+  @override
+  String get download => 'İndir';
+
+  @override
+  String downloading(int percent) {
+    return 'İndiriliyor, %$percent';
+  }
+
+  @override
+  String downloaded(String size) {
+    return 'İndirildi, $size';
+  }
+
+  @override
+  String get downloadFailed =>
+      'Paket indirilemedi. Bağlantını ve boş alanı kontrol edip yeniden dene.';
+
+  @override
+  String get openPack => 'Haritada aç';
+
+  @override
+  String get deletePack => 'Paketi sil';
+
+  @override
+  String deletePackBody(String route) {
+    return '$route cihazından silinir. Bağlantın varken yeniden indirebilirsin.';
+  }
+
+  @override
+  String get closeRoute => 'Rotayı kapat';
+
+  @override
+  String get audioFailed => 'Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene.';
 }

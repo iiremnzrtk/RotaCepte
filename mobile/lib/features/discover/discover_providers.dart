@@ -1,11 +1,43 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../offline/data/offline_pack.dart';
+import '../offline/offline_controller.dart';
 import 'data/place.dart';
 import 'data/place_repository.dart';
 
-final placesProvider = FutureProvider<List<Place>>(
-  (ref) => ref.watch(placeRepositoryProvider).fetchPlaces(),
-);
+/// Bağlantı yoksa indirilmiş paketlerdeki mekânlar gösterilir.
+final placesProvider = FutureProvider<List<Place>>((ref) async {
+  try {
+    return await ref.watch(placeRepositoryProvider).fetchPlaces();
+  } catch (_) {
+    final offline = await _offlineOrNull(ref);
+    final places = {
+      for (final pack in offline?.packs.values ?? const <OfflinePack>[])
+        for (final place in pack.places) place.id: place,
+    };
+    if (places.isEmpty) rethrow;
+    return places.values.toList();
+  }
+});
+
+/// Durakları ve spesiyalleriyle tek mekân; bulunamazsa `null`.
+final placeDetailProvider = FutureProvider.autoDispose.family<Place?, String>((ref, id) async {
+  try {
+    return await ref.watch(placeRepositoryProvider).fetchPlace(id);
+  } catch (_) {
+    final place = (await _offlineOrNull(ref))?.place(id);
+    if (place == null) rethrow;
+    return place;
+  }
+});
+
+Future<OfflineState?> _offlineOrNull(Ref ref) async {
+  try {
+    return await ref.read(offlineProvider.future);
+  } catch (_) {
+    return null;
+  }
+}
 
 /// Seçili kategori; `null` hepsi demektir.
 final categoryFilterProvider = NotifierProvider<CategoryFilter, PlaceCategory?>(CategoryFilter.new);

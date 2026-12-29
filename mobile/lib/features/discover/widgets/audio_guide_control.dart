@@ -1,57 +1,54 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../guide/guide_playback.dart';
+import '../data/place.dart';
 
-/// Sesli rehber kontrolü. Ses kaydı Faz 5'ten gelene kadar yalnızca süre ilerler.
-class AudioGuideControl extends StatefulWidget {
-  const AudioGuideControl({required this.duration, super.key});
+/// Sesli rehber kontrolü. Mekânın kaydı yoksa yalnızca süre ilerler.
+class AudioGuideControl extends ConsumerStatefulWidget {
+  const AudioGuideControl({required this.place, super.key});
 
-  final Duration duration;
+  final Place place;
 
   @override
-  State<AudioGuideControl> createState() => _AudioGuideControlState();
+  ConsumerState<AudioGuideControl> createState() => _AudioGuideControlState();
 }
 
-class _AudioGuideControlState extends State<AudioGuideControl> {
-  Timer? _timer;
-  int _seconds = 0;
+class _AudioGuideControlState extends ConsumerState<AudioGuideControl> {
+  late final GuidePlayback _playback = ref.read(guidePlaybackProvider.notifier);
 
-  bool get _playing => _timer != null;
+  @override
+  void initState() {
+    super.initState();
+    _playback;
+  }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    // Kontrol ekrandan kalkınca ses de durur. Durum, ağaç kurulurken değiştirilemez.
+    final placeId = widget.place.id;
+    unawaited(Future.microtask(() => _playback.stop(placeId)));
     super.dispose();
   }
 
-  void _toggle() => setState(() {
-    if (_playing) {
-      _stop();
-      return;
-    }
-    if (_seconds >= widget.duration.inSeconds) _seconds = 0;
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      setState(() {
-        _seconds++;
-        if (_seconds >= widget.duration.inSeconds) _stop();
-      });
-    });
-  });
-
-  void _stop() {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  String _clock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+  static String _clock(Duration time) =>
+      '${time.inMinutes}:${(time.inSeconds % 60).toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final total = widget.duration.inSeconds;
+    final text = Theme.of(context).textTheme;
+    final place = widget.place;
+    final playback = ref.watch(guidePlaybackProvider);
+    final current = playback.placeId == place.id ? playback : const GuidePlaybackState();
+    final total = current.total ?? place.audioGuide;
+    final fraction = total == null || total == Duration.zero
+        ? 0.0
+        : (current.position.inMilliseconds / total.inMilliseconds).clamp(0.0, 1.0);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -62,26 +59,32 @@ class _AudioGuideControlState extends State<AudioGuideControl> {
         children: [
           IconButton.filled(
             iconSize: 28,
-            tooltip: _playing ? l10n.pause : l10n.play,
-            icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
-            onPressed: _toggle,
+            tooltip: current.playing ? l10n.pause : l10n.play,
+            icon: Icon(current.playing ? Icons.pause : Icons.play_arrow),
+            onPressed: () => _playback.toggle(place),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.audioGuide, style: Theme.of(context).textTheme.titleMedium),
+                Text(l10n.audioGuide, style: text.titleMedium),
                 const SizedBox(height: 8),
                 ExcludeSemantics(
                   child: LinearProgressIndicator(
-                    value: _seconds / total,
+                    value: fraction,
                     backgroundColor: AppColors.surface,
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text('${_clock(_seconds)} / ${_clock(total)}'),
-                Text(l10n.audioSample, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  total == null
+                      ? _clock(current.position)
+                      : '${_clock(current.position)} / ${_clock(total)}',
+                ),
+                if (place.audioGuideUrl == null) Text(l10n.audioSample, style: text.bodySmall),
+                if (current.failed)
+                  Semantics(liveRegion: true, child: Text(l10n.audioFailed, style: text.bodySmall)),
               ],
             ),
           ),

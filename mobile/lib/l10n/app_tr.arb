@@ -60,8 +60,6 @@
   "play": "Oynat",
   "pause": "Duraklat",
   "placeNotFound": "Bu mekân bulunamadı.",
-  "mapSoon": "Harita ve duraklar hazırlanıyor",
-  "mapSoonBody": "Şimdilik durak bilgilerini mekân sayfalarında bulabilirsin.",
   "assistantSoon": "Asistan hazırlanıyor",
   "assistantSoonBody": "Şehirle ilgili sorularını buradan sorabileceksin.",
   "plannerSoon": "Rota planlayıcı hazırlanıyor",
@@ -120,5 +118,78 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mapLabel": "{count} mekânlı harita. Aynı mekânlar aşağıda listelenir.",
+  "@mapLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showLocation": "Konumumu göster",
+  "hideLocation": "Konumu kapat",
+  "locationDenied": "Konum izni verilmedi. Haritayı konumsuz kullanabilirsin.",
+  "locationDeniedForever": "Konum izni kapalı. Uygulama ayarlarından açabilirsin.",
+  "locationServiceOff": "Cihazın konum servisi kapalı.",
+  "openSettings": "Ayarları aç",
+  "nearbyGuide": "Yakındaki sesli rehber",
+  "nearbyGuideBody": "Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.",
+  "nearbyTitle": "{place} yakınındasın",
+  "@nearbyTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyBody": "Rehberi açmak için dokun.",
+  "nearbyRunning": "Konumun yalnızca yakındaki yerleri bulmak için kullanılıyor, kaydedilmiyor.",
+  "nearbyRunningChannel": "Konum kullanımı",
+  "showOnMap": "Haritada göster",
+  "placeDetails": "Mekân bilgileri",
+  "closeSelection": "Seçimi kapat",
+  "connectionNote": "Çizgiler bağlantıyı gösterir, gerçek güzergâhı değil. Kesikli çizgi yürüyüş, düz çizgi aktarmadır.",
+  "transferTo": "{line} hattına aktarma",
+  "@transferTo": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "offlinePacks": "Çevrimdışı paketler",
+  "offlineBody": "Rotanın mekânlarını, haritasını ve varsa sesli rehberini indir, internet olmadan kullan.",
+  "offlineEmpty": "İndirilecek kayıtlı rota yok.",
+  "offlineUnsupported": "Çevrimdışı paketler yalnızca telefon uygulamasında kullanılabilir.",
+  "download": "İndir",
+  "downloading": "İndiriliyor, %{percent}",
+  "@downloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloaded": "İndirildi, {size}",
+  "@downloaded": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadFailed": "Paket indirilemedi. Bağlantını ve boş alanı kontrol edip yeniden dene.",
+  "openPack": "Haritada aç",
+  "deletePack": "Paketi sil",
+  "deletePackBody": "{route} cihazından silinir. Bağlantın varken yeniden indirebilirsin.",
+  "@deletePackBody": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "closeRoute": "Rotayı kapat",
+  "audioFailed": "Anlatım çalınamadı. Bağlantını kontrol edip yeniden dene."
 }

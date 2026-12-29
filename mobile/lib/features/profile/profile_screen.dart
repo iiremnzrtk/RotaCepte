@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../auth/data/auth_repository.dart';
+import '../offline/offline_controller.dart';
 import 'saved_routes.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -45,6 +46,13 @@ class ProfileScreen extends ConsumerWidget {
                 subtitle: Text(l10n.routeSummary(route.days, route.stops)),
               ),
           ],
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.download_for_offline_outlined),
+            title: Text(l10n.offlinePacks),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.offline),
+          ),
           const SizedBox(height: 20),
           const Divider(),
           ListTile(
@@ -79,6 +87,7 @@ class ProfileScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(authControllerProvider.notifier);
+    final offline = ref.read(offlineProvider.notifier);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -96,6 +105,8 @@ class ProfileScreen extends ConsumerWidget {
     );
     if (confirmed != true) return;
     try {
+      // Kayıtlı rotalar hesapla birlikte silinir, indirilmiş kopyaları da kalmaz.
+      await offline.deleteAll();
       await controller.deleteAccount();
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
