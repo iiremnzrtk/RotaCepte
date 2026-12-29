@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -16,6 +17,14 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5433
+
+    jwt_secret: SecretStr = Field(min_length=32)
+    jwt_sure_dakika: int = Field(default=1440, gt=0)
+
+    # Yalnızca app.admin_olustur kullanır.
+    admin_ad_soyad: str = "Sistem Yöneticisi"
+    admin_eposta: str = ""
+    admin_parola: SecretStr = SecretStr("")
 
     @property
     def database_url(self) -> URL:
