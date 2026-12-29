@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.routers import admin, ai, auth, health, places, transit, users
+from app.routers import admin, ai, ai_routes, auth, health, places, places_audio, transit, users
 from app.services.gemini import AIHatasi
 
 app = FastAPI(title="RotaCepte API", version="0.4.0")
@@ -28,3 +28,5 @@ app.include_router(admin.router)
 app.include_router(places.router)
 app.include_router(transit.router)
 app.include_router(ai.router)
+app.include_router(ai_routes.router)
+app.include_router(places_audio.router)

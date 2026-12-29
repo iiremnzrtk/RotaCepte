@@ -688,10 +688,332 @@
           }
         ]
       }
+    },
+    "/ai/routes/generate": {
+      "post": {
+        "tags": [
+          "ai-rota"
+        ],
+        "summary": "Ai Rota Uret",
+        "description": "Gün sayısı, bütçe ve ilgi alanlarına göre saatlik AI seyahat rotası üretir.",
+        "operationId": "ai_rota_uret_ai_routes_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RotaUretimIstegi"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RotaYaniti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/routes": {
+      "get": {
+        "tags": [
+          "ai-rota"
+        ],
+        "summary": "Rotalarim",
+        "description": "Giriş yapmış kullanıcının kendi seyahat rotalarını listeler.",
+        "operationId": "rotalarim_routes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RotaYaniti"
+                  },
+                  "type": "array",
+                  "title": "Response Rotalarim Routes Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/routes/{rota_id}": {
+      "get": {
+        "tags": [
+          "ai-rota"
+        ],
+        "summary": "Rota Detay",
+        "description": "Rotayı çevrimdışı paket formatında döndürür; yalnızca rota sahibi erişebilir.",
+        "operationId": "rota_detay_routes__rota_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rota_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Rota Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CevrimdisiRotaPaketi"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/stt": {
+      "post": {
+        "tags": [
+          "ai-rota"
+        ],
+        "summary": "Konusmadan Metne",
+        "description": "Sesli soru-cevap için yüklenen ses kaydını metne çevirir.",
+        "operationId": "konusmadan_metne_ai_stt_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_konusmadan_metne_ai_stt_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SttYaniti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/places/{mekan_id}/audio-guide": {
+      "get": {
+        "tags": [
+          "sesli-rehber"
+        ],
+        "summary": "Sesli Rehber",
+        "description": "Mekân ve dil bazında sesli rehber metni ile ses URL'sini döndürür (önbellekli).",
+        "operationId": "sesli_rehber_places__mekan_id__audio_guide_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mekan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Mekan Id"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 10,
+              "default": "tr",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesliRehberYaniti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/{mekan_id}/audio-guide/file": {
+      "get": {
+        "tags": [
+          "sesli-rehber"
+        ],
+        "summary": "Sesli Rehber Dosyasi",
+        "description": "Önbelleğe alınmış sesli rehber WAV dosyasını sunar.",
+        "operationId": "sesli_rehber_dosyasi_places__mekan_id__audio_guide_file_get",
+        "parameters": [
+          {
+            "name": "mekan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Mekan Id"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 10,
+              "default": "tr",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Body_konusmadan_metne_ai_stt_post": {
+        "properties": {
+          "audio": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "Audio"
+          },
+          "lang": {
+            "type": "string",
+            "title": "Lang",
+            "default": "tr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "audio"
+        ],
+        "title": "Body_konusmadan_metne_ai_stt_post"
+      },
       "CalismaSaatiYaniti": {
         "properties": {
           "gun": {
@@ -803,6 +1125,92 @@
           "hedef_dil"
         ],
         "title": "CeviriYaniti"
+      },
+      "CevrimdisiMekanOzeti": {
+        "properties": {
+          "mekan_id": {
+            "type": "integer",
+            "title": "Mekan Id"
+          },
+          "mekan_adi": {
+            "type": "string",
+            "title": "Mekan Adi"
+          },
+          "adres": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adres"
+          },
+          "enlem": {
+            "type": "number",
+            "title": "Enlem"
+          },
+          "boylam": {
+            "type": "number",
+            "title": "Boylam"
+          },
+          "fiyat_segmenti": {
+            "type": "string",
+            "title": "Fiyat Segmenti"
+          },
+          "sesli_rehber_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sesli Rehber Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mekan_id",
+          "mekan_adi",
+          "enlem",
+          "boylam",
+          "fiyat_segmenti"
+        ],
+        "title": "CevrimdisiMekanOzeti"
+      },
+      "CevrimdisiRotaPaketi": {
+        "properties": {
+          "paket_surumu": {
+            "type": "string",
+            "title": "Paket Surumu",
+            "default": "1.0"
+          },
+          "indirme_tarihi": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Indirme Tarihi"
+          },
+          "rota": {
+            "$ref": "#/components/schemas/RotaYaniti"
+          },
+          "mekanlar": {
+            "items": {
+              "$ref": "#/components/schemas/CevrimdisiMekanOzeti"
+            },
+            "type": "array",
+            "title": "Mekanlar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "indirme_tarihi",
+          "rota",
+          "mekanlar"
+        ],
+        "title": "CevrimdisiRotaPaketi"
       },
       "DilGuncelleme": {
         "properties": {
@@ -1345,6 +1753,159 @@
         ],
         "title": "RolGuncelleme"
       },
+      "RotaUretimIstegi": {
+        "properties": {
+          "gun_sayisi": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Gun Sayisi"
+          },
+          "butce": {
+            "type": "string",
+            "enum": [
+              "1",
+              "2",
+              "3"
+            ],
+            "title": "Butce",
+            "default": "2"
+          },
+          "ilgi_alanlari": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 15,
+            "title": "Ilgi Alanlari"
+          },
+          "baslangic_saati": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "title": "Baslangic Saati",
+            "default": "09:00"
+          },
+          "dil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dil"
+          },
+          "cevrimdisi_paket": {
+            "type": "boolean",
+            "title": "Cevrimdisi Paket",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "gun_sayisi"
+        ],
+        "title": "RotaUretimIstegi"
+      },
+      "RotaYaniti": {
+        "properties": {
+          "rota_id": {
+            "type": "integer",
+            "title": "Rota Id"
+          },
+          "kullanici_id": {
+            "type": "integer",
+            "title": "Kullanici Id"
+          },
+          "rota_basligi": {
+            "type": "string",
+            "title": "Rota Basligi"
+          },
+          "gun_sayisi": {
+            "type": "integer",
+            "title": "Gun Sayisi"
+          },
+          "butce": {
+            "type": "string",
+            "title": "Butce"
+          },
+          "ilgi_alanlari": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ilgi Alanlari"
+          },
+          "ai_program_json": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Ai Program Json"
+          },
+          "cevrimdisi_paket": {
+            "type": "boolean",
+            "title": "Cevrimdisi Paket"
+          },
+          "olusturma_tarihi": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Olusturma Tarihi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rota_id",
+          "kullanici_id",
+          "rota_basligi",
+          "gun_sayisi",
+          "butce",
+          "ilgi_alanlari",
+          "ai_program_json",
+          "cevrimdisi_paket",
+          "olusturma_tarihi"
+        ],
+        "title": "RotaYaniti"
+      },
+      "SesliRehberYaniti": {
+        "properties": {
+          "mekan_id": {
+            "type": "integer",
+            "title": "Mekan Id"
+          },
+          "mekan_adi": {
+            "type": "string",
+            "title": "Mekan Adi"
+          },
+          "dil": {
+            "type": "string",
+            "title": "Dil"
+          },
+          "metin": {
+            "type": "string",
+            "title": "Metin"
+          },
+          "ses_url": {
+            "type": "string",
+            "title": "Ses Url"
+          },
+          "onbellekten": {
+            "type": "boolean",
+            "title": "Onbellekten"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mekan_id",
+          "mekan_adi",
+          "dil",
+          "metin",
+          "ses_url",
+          "onbellekten"
+        ],
+        "title": "SesliRehberYaniti"
+      },
       "SohbetIletisi": {
         "properties": {
           "rol": {
@@ -1502,6 +2063,33 @@
           "fiyat"
         ],
         "title": "SpesiyalYaniti"
+      },
+      "SttYaniti": {
+        "properties": {
+          "metin": {
+            "type": "string",
+            "title": "Metin"
+          },
+          "dil": {
+            "type": "string",
+            "title": "Dil"
+          },
+          "kaynak": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "yerel_yedek"
+            ],
+            "title": "Kaynak"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metin",
+          "dil",
+          "kaynak"
+        ],
+        "title": "SttYaniti"
       },
       "TokenYaniti": {
         "properties": {
