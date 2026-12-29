@@ -8,7 +8,7 @@ FastAPI, SQLAlchemy, Alembic ve PostgreSQL 17. Python 3.12 ve Docker Desktop ger
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-Copy-Item .env.example .env   # .env yoksa; sonra içindeki parolayı değiştir
+Copy-Item .env.example .env   # .env yoksa; sonra parolayı değiştir, JWT_SECRET üret
 docker compose up -d --wait
 alembic upgrade head
 python -m app.seed
@@ -18,6 +18,29 @@ uvicorn app.main:app --reload
 - API belgeleri: http://127.0.0.1:8000/docs
 - Bağlantı kontrolü: http://127.0.0.1:8000/health
 - Veritabanı yalnızca bu bilgisayardan, 5433 portundan erişilir.
+
+## Kimlik ve roller
+
+`POST /auth/login` yanıtındaki `access_token`, korumalı uç noktalara `Authorization: Bearer <token>` başlığıyla gönderilir. Süresi 24 saattir (`JWT_SURE_DAKIKA`).
+
+İlk admin için `.env` içinde `ADMIN_EPOSTA` ve `ADMIN_PAROLA` değerlerini doldur, sonra:
+
+```powershell
+python -m app.admin_olustur
+```
+
+Hesap açılınca parolayı `.env` dosyasından sil. Admin, diğer rolleri `PATCH /admin/users/{kullanici_id}/role` ile verir.
+
+Yeni uç noktalarda rol kontrolü için `app/yetki.py` kullanılır:
+
+| İhtiyaç | Bağımlılık |
+| :--- | :--- |
+| Misafire de açık | `kullanici: OpsiyonelKullanici` (misafirde `None`) |
+| Giriş yapmış herkes | `kullanici: GirisYapan` |
+| Belirli roller | `Depends(rol_gerekli("admin"))` |
+| Mekânın sahibi (`mod`) veya admin | `mekan: YonetilenMekan` |
+
+Yorum ekleyen, değiştiren veya silen kod, ardından `app/services/kullanici.py` içindeki `puanlari_yenile` fonksiyonunu çağırmalıdır.
 
 ## Test
 
@@ -46,6 +69,7 @@ alembic upgrade head
 | `app/schemas` | İstek ve yanıt şemaları |
 | `app/routers` | API uç noktaları |
 | `app/services` | İş kuralları |
+| `app/yetki.py` | Giriş ve rol kontrolü |
 | `alembic/versions` | Veritabanı geçişleri |
 
 Tabloların diyagramı: [docs/er-diyagrami.md](../docs/er-diyagrami.md)

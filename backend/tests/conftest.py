@@ -2,7 +2,9 @@
 
 import os
 
-from app.config import BACKEND_DIR, Settings
+os.environ["JWT_SECRET"] = "yalnizca-testlerde-kullanilan-anahtar"
+
+from app.config import BACKEND_DIR, Settings  # noqa: E402
 
 os.environ["POSTGRES_DB"] = f"{Settings().postgres_db}_test"
 
