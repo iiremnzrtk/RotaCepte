@@ -5,6 +5,7 @@ from sqlalchemy import (
     CheckConstraint,
     Double,
     ForeignKey,
+    Index,
     Numeric,
     SmallInteger,
     String,
@@ -28,6 +29,7 @@ class Mekan(Base):
         CheckConstraint("fiyat_segmenti IN ('1', '2', '3')", name="fiyat_segmenti"),
         CheckConstraint("ortalama_puan BETWEEN 0 AND 5", name="ortalama_puan"),
         CheckConstraint("yorum_sayisi >= 0", name="yorum_sayisi"),
+        Index(None, "enlem", "boylam"),
     )
 
     mekan_id: Mapped[int] = mapped_column(primary_key=True)
@@ -43,7 +45,7 @@ class Mekan(Base):
     adres: Mapped[str | None] = mapped_column(String(255))
     enlem: Mapped[float] = mapped_column(Double)
     boylam: Mapped[float] = mapped_column(Double)
-    fiyat_segmenti: Mapped[str] = mapped_column(String(1), server_default="2")
+    fiyat_segmenti: Mapped[str] = mapped_column(String(1), server_default="2", index=True)
     kapak_foto_url: Mapped[str | None] = mapped_column(String(500))
     # Yorumlardan hesaplanan özetler; listeleme hızlı olsun diye burada tutulur (Faz 9 günceller).
     ortalama_puan: Mapped[Decimal] = mapped_column(Numeric(2, 1), server_default=text("0"))

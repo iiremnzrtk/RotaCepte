@@ -42,6 +42,30 @@ Yeni uç noktalarda rol kontrolü için `app/yetki.py` kullanılır:
 
 Yorum ekleyen, değiştiren veya silen kod, ardından `app/services/kullanici.py` içindeki `puanlari_yenile` fonksiyonunu çağırmalıdır.
 
+## Mekân ve ulaşım
+
+Hepsi misafire açıktır, token gerekmez.
+
+| Uç nokta | İş |
+| :--- | :--- |
+| `GET /categories` | Kategoriler |
+| `GET /places` | Arama: `enlem` + `boylam` + `yaricap_km`, `kategori_id`, `butce`, `q`, `sayfa`, `sayfa_boyutu` |
+| `GET /places/{mekan_id}` | Detay: saatler, spesiyaller, puan, ulaşım hatları |
+| `GET /transit/route?mekan_id=` | Mekâna giden hatlar, durak ve aktarma (`arac_turu` ile süzülür) |
+
+- Konum verilirse sonuçlar yakından uzağa, verilmezse puana göre sıralanır.
+- Kelime araması büyük/küçük harfe ve Türkçe karaktere duyarsızdır.
+- Mesafeler kuş uçuşudur, yürüme süresi tahminidir (dakikada 80 metre).
+- Kod içinden arama için `app/services/mekan.py` içindeki `mekan_ara` kullanılır.
+
+## API sözleşmesi
+
+Uç nokta veya şema değişince `docs/api/openapi.json` dosyasını yenile, yoksa test hata verir:
+
+```powershell
+python -m app.openapi_aktar
+```
+
 ## Test
 
 ```powershell

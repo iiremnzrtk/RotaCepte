@@ -14,11 +14,13 @@ app.config.settings = Settings()
 
 import pytest  # noqa: E402
 from alembic.config import Config  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import create_engine, text  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from alembic import command  # noqa: E402
-from app.database import engine  # noqa: E402
+from app.database import engine, get_db  # noqa: E402
+from app.main import app as api  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -50,3 +52,10 @@ def db():
         with Session(c, join_transaction_mode="create_savepoint") as oturum:
             yield oturum
         islem.rollback()
+
+
+@pytest.fixture
+def istemci(db):
+    api.dependency_overrides[get_db] = lambda: db
+    yield TestClient(api)
+    api.dependency_overrides.clear()
