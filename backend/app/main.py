@@ -2,10 +2,9 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.routers import admin, ai, auth, health, places, transit, users
-from app.services.gemini import AIHatasi
+from app.routers import admin, auth, business, health, reviews, users
 
-app = FastAPI(title="RotaCepte API", version="0.4.0")
+app = FastAPI(title="RotaCepte API", version="0.2.0")
 
 
 @app.exception_handler(RequestValidationError)
@@ -15,16 +14,9 @@ def dogrulama_hatasi(_: Request, hata: RequestValidationError) -> JSONResponse:
     return JSONResponse({"detail": detay}, status_code=422)
 
 
-@app.exception_handler(AIHatasi)
-def yapay_zeka_hatasi(_: Request, hata: AIHatasi) -> JSONResponse:
-    basliklar = {"Retry-After": str(hata.bekle_sn)} if hata.bekle_sn else None
-    return JSONResponse({"detail": hata.mesaj}, status_code=hata.kod, headers=basliklar)
-
-
 app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(admin.router)
-app.include_router(places.router)
-app.include_router(transit.router)
-app.include_router(ai.router)
+app.include_router(reviews.router)
+app.include_router(business.router)

@@ -4,6 +4,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Kullanici, Mekan, YorumPuan
+from app.services.depolama import kullanici_fotograflarini_sil
 
 
 def eposta_ile_bul(db: Session, eposta: str) -> Kullanici | None:
@@ -51,3 +52,4 @@ def hesabi_sil(db: Session, kullanici_id: int) -> None:
     ).all()
     db.execute(delete(Kullanici).where(Kullanici.kullanici_id == kullanici_id))
     puanlari_yenile(db, mekanlar)
+    kullanici_fotograflarini_sil(kullanici_id)
