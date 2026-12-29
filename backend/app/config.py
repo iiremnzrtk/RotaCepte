@@ -21,12 +21,18 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)
     jwt_sure_dakika: int = Field(default=1440, gt=0)
 
+    # Boşsa /ai uç noktaları 503 döner veya yerel yedek planlayıcı çalışır.
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = "gemini-2.5-flash"
+    ai_dakika_siniri: int = Field(default=10, gt=0)  # kullanıcı ve uç nokta başına
+
     # Yalnızca app.admin_olustur kullanır.
     admin_ad_soyad: str = "Sistem Yöneticisi"
     admin_eposta: str = ""
     admin_parola: SecretStr = SecretStr("")
 
-    # Faz 9: Fotoğraf depolama ayarları
+    # Faz 5 & Faz 9: Sesli rehber ve fotoğraf depolama ayarları
+    ses_rehber_dizini: Path = BACKEND_DIR / "storage" / "audio_guides"
     storage_dizini: Path = BACKEND_DIR / "storage" / "review_photos"
     firebase_storage_bucket: str = ""
 
