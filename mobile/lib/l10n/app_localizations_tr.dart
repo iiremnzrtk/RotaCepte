@@ -149,6 +149,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get closedNow => 'Şu an kapalı';
 
   @override
+  String get hoursUnknown => 'Çalışma saati bilinmiyor';
+
+  @override
   String get closed => 'Kapalı';
 
   @override

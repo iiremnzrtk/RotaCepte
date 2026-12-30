@@ -149,6 +149,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get closedNow => 'Closed now';
 
   @override
+  String get hoursUnknown => 'Opening hours unknown';
+
+  @override
   String get closed => 'Closed';
 
   @override

@@ -79,6 +79,21 @@ void main() {
     expect(place.transit.single.transferNote!.tr, contains('B1'));
   });
 
+  test('saat girilmemesi ile her gün kapalı olması ayrılır', () async {
+    Future<Place?> fetch(List<Object> hours) =>
+        repository((_) async => json({...summary(3), 'calisma_saatleri': hours})).fetchPlace('3');
+    final unknown = (await fetch([]))!;
+    expect(unknown.hoursKnown, isFalse);
+    expect(Place.fromJson(unknown.toJson()).hoursKnown, isFalse);
+    expect(unknown.copyWith(hours: {}).hoursKnown, isTrue);
+    final closed = (await fetch([
+      for (var day = 1; day <= 7; day++)
+        {'gun': day, 'acilis': null, 'kapanis': null, 'kapali_mi': true},
+    ]))!;
+    expect(closed.hours, isEmpty);
+    expect(closed.hoursKnown, isTrue);
+  });
+
   test('liste bütün sayfaları toplar', () async {
     final pages = <String?>[];
     final places = await repository((request) async {

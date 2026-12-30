@@ -363,6 +363,12 @@ abstract class AppLocalizations {
   /// **'Şu an kapalı'**
   String get closedNow;
 
+  /// No description provided for @hoursUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma saati bilinmiyor'**
+  String get hoursUnknown;
+
   /// No description provided for @closed.
   ///
   /// In tr, this message translates to:

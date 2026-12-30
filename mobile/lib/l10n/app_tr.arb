@@ -46,6 +46,7 @@
   "serverWaking": "Sunucu uyanıyor. İlk açılış bir dakika kadar sürebilir.",
   "openNow": "Şu an açık",
   "closedNow": "Şu an kapalı",
+  "hoursUnknown": "Çalışma saati bilinmiyor",
   "closed": "Kapalı",
   "free": "Ücretsiz",
   "openingHours": "Çalışma saatleri",
