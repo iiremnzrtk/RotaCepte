@@ -13,7 +13,7 @@ import '../discover/discover_providers.dart';
 import '../profile/saved_routes.dart';
 import 'data/route_repository.dart';
 
-const _maxDays = 14;
+const _maxDays = 7;
 
 /// Adresi "ilçe, il" biçiminde olan mekânların illeri, mekânı çok olandan aza.
 List<String> routeCities(List<Place> places) {

@@ -3083,7 +3083,7 @@
         "properties": {
           "gun_sayisi": {
             "type": "integer",
-            "maximum": 30.0,
+            "maximum": 7.0,
             "minimum": 1.0,
             "title": "Gun Sayisi"
           },

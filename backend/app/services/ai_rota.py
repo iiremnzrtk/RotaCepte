@@ -138,7 +138,7 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
         iletiler=[Ileti("kullanici", istem)],
         # Gün başına yaklaşık altı durak sığmalı; kısa sınır uzun rotayı yarıda keser.
         max_token=min(16_384, 1024 + istek.gun_sayisi * 900),
-        zaman_asimi_sn=35,  # mobil uygulama 45 saniye bekler
+        zaman_asimi_sn=55,  # mobil uygulama 65 saniye bekler
         yedek_sn=12,
     )
 

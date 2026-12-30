@@ -112,12 +112,14 @@ String cityOfPlace(Place place) {
   if (d.contains('ankara')) return 'Ankara';
   if (d.contains('bartin') || d.contains('amasra') || d.contains('inkumu')) return 'Bartın';
   if (d.contains('izmir')) return 'İzmir';
+  if (d.contains('kocaeli') || d.contains('izmit') || d.contains('gebze')) return 'Kocaeli';
 
   final lat = place.location.latitude;
   final lng = place.location.longitude;
   if (lat >= 39.4 && lat <= 40.4 && lng >= 31.7 && lng <= 33.5) return 'Ankara';
   if (lat >= 41.2 && lat <= 42.0 && lng >= 31.9 && lng <= 32.9) return 'Bartın';
   if (lat >= 37.8 && lat <= 39.3 && lng >= 26.1 && lng <= 28.4) return 'İzmir';
+  if (lat >= 40.5 && lat <= 41.2 && lng >= 29.3 && lng <= 30.3) return 'Kocaeli';
   return 'Diğer';
 }
 
