@@ -237,16 +237,10 @@ abstract class AppLocalizations {
   /// **'KVKK Aydınlatma Metni'**
   String get kvkkTitle;
 
-  /// No description provided for @kvkkDraft.
-  ///
-  /// In tr, this message translates to:
-  /// **'Taslak. Kesin metin yayımlanmadan önce eklenecek.'**
-  String get kvkkDraft;
-
   /// No description provided for @kvkkBody.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nYazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.'**
+  /// **'Veri sorumlusu: RotaCepte Proje Ekibi\n\n## 1. İşlenen kişisel veriler\n\n• Kimlik ve iletişim bilgileri: Ad soyad, e-posta adresi, tercih edilen uygulama dili.\n\n• Kullanım bilgileri: Seçilen ilgi alanları, oluşturulan seyahat rotaları, mekân puanları, yorumlar ve yüklenen yorum fotoğrafları.\n\n• İşlem güvenliği bilgileri: Oturum belirteçleri, KVKK onay tarihi ve kayıt tarihi.\n\n## 2. İşlenme amaçları\n\n• Kişiselleştirilmiş seyahat rotası ve çok dilli sesli rehber hizmeti sunmak.\n\n• Kullanıcı yorumlarını, puanlamalarını ve içerik güvenliği raporlarını yönetmek.\n\n• Yasal yükümlülükler ve bilgi güvenliği süreçlerini yürütmek.\n\n## 3. Aktarım ve saklama\n\n• Parolan okunabilir biçimde saklanmaz, Argon2 algoritmasıyla özetlenir.\n\n• Yorum fotoğrafları yalnızca sen yüklersen saklanır.\n\n• Yazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\n## 4. Konum ve yapay zekâ\n\n• Konumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\n• Gezi tercihlerin, AI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama bunlara adını ve e-postanı eklemez, ses kaydını saklamaz.\n\n## 5. Hakların ve veri silme (KVKK Madde 11)\n\nHesabını Profil ekranından istediğin zaman kalıcı olarak silebilirsin. Hesabınla birlikte şunlar da silinir:\n\n• Bütün seyahat rotaların\n\n• Bütün yorumların ve bildirimlerin\n\n• Yüklediğin bütün yorum fotoğrafları\n\nYorum yazdığın mekânların puanları yeniden hesaplanır.'**
   String get kvkkBody;
 
   /// No description provided for @tabDiscover.
