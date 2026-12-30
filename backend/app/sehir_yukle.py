@@ -44,6 +44,7 @@ def sehir_yukle(db: Session, yol: Path) -> int:
             boylam=k["boylam"],
             # OSM fiyat düzeyi vermez: gezi yerleri 1, işletmeler orta düzey (2) sayılır.
             fiyat_segmenti="1" if k["kategori"] == GEZI else "2",
+            kapak_foto_url=k.get("foto"),
             calisma_saatleri=[_saat(s) for s in k["saatler"]],
         )
         for k in kayitlar

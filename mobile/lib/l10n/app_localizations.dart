@@ -921,6 +921,12 @@ abstract class AppLocalizations {
   /// **'Adım {step} / {total}'**
   String planStep(int step, int total);
 
+  /// No description provided for @planCityTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi şehir?'**
+  String get planCityTitle;
+
   /// No description provided for @planDaysTitle.
   ///
   /// In tr, this message translates to:

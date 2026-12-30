@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rotacepte/core/network/api_client.dart';
+import 'package:rotacepte/features/discover/data/mock_places.dart';
+import 'package:rotacepte/features/discover/data/place.dart';
+import 'package:rotacepte/features/discover/data/place_repository.dart';
 import 'package:rotacepte/features/planner/data/route_repository.dart';
 import 'package:rotacepte/features/profile/saved_routes.dart';
 
@@ -71,6 +74,26 @@ void main() {
     await tapText(tester, 'Rotayı oluştur');
     expect(routes.request!.interests, ['Tarih', 'Müzeler']);
     expect(find.text('Günlük program'), findsOneWidget);
+  });
+
+  testWidgets('birden çok il varsa şehir seçilmeden ilerlenmez', (tester) async {
+    final places = MockPlaceRepository(
+      delay: Duration.zero,
+      initialPlaces: [
+        for (final (index, city) in ['Bartın', 'Kocaeli', 'Kocaeli'].indexed)
+          Place.fromJson({...mockPlaces[index].toJson(), 'district': 'Merkez, $city'}),
+      ],
+    );
+    await pumpApp(tester, token: sessionToken, routes: routes, places: places);
+    await tapText(tester, 'AI Planla');
+    expect(find.text('Hangi şehir?'), findsOneWidget);
+    await tapText(tester, 'Devam et');
+    expect(find.text('Hangi şehir?'), findsOneWidget);
+    await tapText(tester, 'Kocaeli');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Rotayı oluştur');
+    expect(routes.request!.city, 'Kocaeli');
   });
 
   testWidgets('sistem geri tuşu önceki adıma döner', (tester) async {

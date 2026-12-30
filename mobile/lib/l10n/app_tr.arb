@@ -240,6 +240,7 @@
       }
     }
   },
+  "planCityTitle": "Hangi şehir?",
   "planDaysTitle": "Kaç gün kalacaksın?",
   "planDaysValue": "{count} gün",
   "@planDaysValue": {

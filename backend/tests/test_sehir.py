@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from app.models import Mekan
 from app.osm_cek import VERI_DIZINI, donustur, saatleri_coz
 from app.sehir_yukle import sehir_yukle
+from app.services.ai_rota import _aday_mekanlar
 
 IZMIR = VERI_DIZINI / "35.json"
 
@@ -68,3 +69,15 @@ def test_izmir_yuklenir_ve_tekrar_eklenmez(db, istemci):
 
     yanit = istemci.get("/places", params={"q": "saat kulesi konak"}).json()
     assert [m["mekan_adi"] for m in yanit["sonuclar"]] == ["İzmir Saat Kulesi"]
+
+
+def test_rota_yalnizca_secilen_ilin_mekanlarini_kullanir(db):
+    for dosya in (IZMIR, VERI_DIZINI / "41.json"):
+        assert sehir_yukle(db, dosya) > 100
+    adaylar = _aday_mekanlar(db, "Kocaeli")
+    assert len(adaylar) == 30
+    assert all(m.adres.endswith("Kocaeli") for m in adaylar)
+    # Elle hazırlanan fotoğraflı yerler öne geçer, işletmeler de listede kalır.
+    assert adaylar[0].kapak_foto_url
+    assert {"gezi_kultur", "gastronomi"} == {m.kategori.modul_turu for m in adaylar}
+    assert _aday_mekanlar(db, "Olmayan") == []
