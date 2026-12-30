@@ -52,7 +52,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: CustomScrollView(
                 slivers: [
                   const SliverToBoxAdapter(child: _CategoryBar()),
-                  if (places.hasValue) const SliverToBoxAdapter(child: _DistrictBar()),
+                  if (places.hasValue) ...[
+                    const SliverToBoxAdapter(child: _CityBar()),
+                    if (ref.watch(cityFilterProvider) == null ||
+                        ref.watch(cityFilterProvider) == 'Ankara')
+                      const SliverToBoxAdapter(child: _DistrictBar()),
+                  ],
             ...switch (places) {
               AsyncValue(value: final items?) when items.isNotEmpty => _results(items, l10n),
               AsyncValue(hasValue: true) => [
@@ -63,6 +68,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onAction: () {
                     _clearSearch();
                     ref.read(categoryFilterProvider.notifier).select(null);
+                    ref.read(cityFilterProvider.notifier).select(null);
                     ref.read(districtFilterProvider.notifier).select(null);
                   },
                 ),
@@ -184,6 +190,42 @@ class _CategoryBar extends ConsumerWidget {
                 label: Text(category?.label(l10n) ?? l10n.categoryAll),
                 selected: selected == category,
                 onSelected: (_) => ref.read(categoryFilterProvider.notifier).select(category),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CityBar extends ConsumerWidget {
+  const _CityBar();
+
+  static const _cities = <String?>[null, 'Ankara', 'Bartın', 'İzmir'];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(cityFilterProvider);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Row(
+        children: [
+          for (final city in _cities)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                avatar: city == null
+                    ? null
+                    : const Icon(Icons.location_city, size: 16),
+                label: Text(city ?? 'Tüm şehirler'),
+                selected: selected == city,
+                onSelected: (_) {
+                  ref.read(cityFilterProvider.notifier).select(city);
+                  if (city != null && city != 'Ankara') {
+                    ref.read(districtFilterProvider.notifier).select(null);
+                  }
+                },
               ),
             ),
         ],

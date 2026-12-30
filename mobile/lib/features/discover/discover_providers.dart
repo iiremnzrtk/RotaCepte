@@ -66,6 +66,16 @@ class SearchQuery extends Notifier<String> {
   void update(String query) => state = query;
 }
 
+/// Seçili şehir filtresi; `null` tüm şehirler demektir.
+final cityFilterProvider = NotifierProvider<CityFilter, String?>(CityFilter.new);
+
+class CityFilter extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void select(String? city) => state = city;
+}
+
 /// Seçili semt filtresi; `null` tüm semtler demektir.
 final districtFilterProvider = NotifierProvider<DistrictFilter, String?>(DistrictFilter.new);
 
@@ -80,22 +90,46 @@ final filteredPlacesProvider = Provider<AsyncValue<List<Place>>>((ref) {
   final category = ref.watch(categoryFilterProvider);
   final query = ref.watch(searchQueryProvider);
   final district = ref.watch(districtFilterProvider);
+  final city = ref.watch(cityFilterProvider);
   return ref.watch(placesProvider).whenData(
-        (places) => filterPlaces(places, category: category, query: query, district: district),
+        (places) => filterPlaces(
+          places,
+          category: category,
+          query: query,
+          district: district,
+          city: city,
+        ),
       );
 });
+
+/// Mekânın hangi şehre ait olduğunu ilçe metni ve koordinattan belirler.
+String cityOfPlace(Place place) {
+  final d = foldForSearch(place.district);
+  if (d.contains('ankara')) return 'Ankara';
+  if (d.contains('bartin') || d.contains('amasra') || d.contains('inkumu')) return 'Bartın';
+  if (d.contains('izmir')) return 'İzmir';
+
+  final lat = place.location.latitude;
+  final lng = place.location.longitude;
+  if (lat >= 39.4 && lat <= 40.4 && lng >= 31.7 && lng <= 33.5) return 'Ankara';
+  if (lat >= 41.2 && lat <= 42.0 && lng >= 31.9 && lng <= 32.9) return 'Bartın';
+  if (lat >= 37.8 && lat <= 39.3 && lng >= 26.1 && lng <= 28.4) return 'İzmir';
+  return 'Diğer';
+}
 
 List<Place> filterPlaces(
   List<Place> places, {
   PlaceCategory? category,
   String query = '',
   String? district,
+  String? city,
 }) {
   final needle = foldForSearch(query.trim());
   final districtNeedle = district == null ? '' : foldForSearch(district);
   return [
     for (final place in places)
       if ((category == null || place.category == category) &&
+          (city == null || cityOfPlace(place) == city) &&
           (districtNeedle.isEmpty || foldForSearch(place.district).contains(districtNeedle)) &&
           (needle.isEmpty ||
               foldForSearch('${place.name.tr} ${place.name.en} ${place.district}')
