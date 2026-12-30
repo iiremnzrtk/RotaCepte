@@ -220,6 +220,13 @@ def main() -> None:
         sys.exit("Hiç mekân bulunamadı; plaka kodunu kontrol et.")
     VERI_DIZINI.mkdir(exist_ok=True)
     yol = VERI_DIZINI / f"{plaka}.json"
+    # Elle bulunan fotoğraf ve saatler yeniden çekince kaybolmasın.
+    if yol.exists():
+        eski = {m["osm"]: m for m in json.loads(yol.read_text(encoding="utf-8"))["mekanlar"]}
+        for m in mekanlar:
+            e = eski.get(m["osm"], {})
+            alanlar = ("foto", "saatler", "saat_kaynagi", "eski_saatler")
+            m |= {a: e[a] for a in alanlar if a in e and (a != "saatler" or "saat_kaynagi" in e)}
     # Her mekân tek satırda: dosya küçük kalır, değişiklik satır satır görülür.
     satirlar = ",\n".join(json.dumps(m, ensure_ascii=False) for m in mekanlar)
     baslik = json.dumps(
