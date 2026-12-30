@@ -58,19 +58,37 @@ class SearchQuery extends Notifier<String> {
   void update(String query) => state = query;
 }
 
+/// Seçili semt filtresi; `null` tüm semtler demektir.
+final districtFilterProvider = NotifierProvider<DistrictFilter, String?>(DistrictFilter.new);
+
+class DistrictFilter extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void select(String? district) => state = district;
+}
+
 final filteredPlacesProvider = Provider<AsyncValue<List<Place>>>((ref) {
   final category = ref.watch(categoryFilterProvider);
   final query = ref.watch(searchQueryProvider);
-  return ref
-      .watch(placesProvider)
-      .whenData((places) => filterPlaces(places, category: category, query: query));
+  final district = ref.watch(districtFilterProvider);
+  return ref.watch(placesProvider).whenData(
+        (places) => filterPlaces(places, category: category, query: query, district: district),
+      );
 });
 
-List<Place> filterPlaces(List<Place> places, {PlaceCategory? category, String query = ''}) {
+List<Place> filterPlaces(
+  List<Place> places, {
+  PlaceCategory? category,
+  String query = '',
+  String? district,
+}) {
   final needle = foldForSearch(query.trim());
+  final districtNeedle = district == null ? '' : foldForSearch(district);
   return [
     for (final place in places)
       if ((category == null || place.category == category) &&
+          (districtNeedle.isEmpty || foldForSearch(place.district).contains(districtNeedle)) &&
           (needle.isEmpty ||
               foldForSearch('${place.name.tr} ${place.name.en} ${place.district}')
                   .contains(needle)))

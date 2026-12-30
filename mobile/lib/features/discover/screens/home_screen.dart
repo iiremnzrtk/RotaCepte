@@ -44,10 +44,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         label: Text(l10n.planWithAi),
       ),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(child: _header(context, l10n)),
-            const SliverToBoxAdapter(child: _CategoryBar()),
+        child: Column(
+          children: [
+            _header(context, l10n),
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  const SliverToBoxAdapter(child: _CategoryBar()),
+                  const SliverToBoxAdapter(child: _DistrictBar()),
+                  SliverToBoxAdapter(child: _SeasonalBanner()),
             ...switch (places) {
               AsyncValue(value: final items?) when items.isNotEmpty => _results(items, l10n),
               AsyncValue(hasValue: true) => [
@@ -58,6 +63,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onAction: () {
                     _clearSearch();
                     ref.read(categoryFilterProvider.notifier).select(null);
+                    ref.read(districtFilterProvider.notifier).select(null);
                   },
                 ),
               ],
@@ -77,6 +83,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             },
           ],
         ),
+      ),
+        ],
+      ),
       ),
     );
   }
@@ -165,6 +174,89 @@ class _CategoryBar extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _DistrictBar extends ConsumerWidget {
+  const _DistrictBar();
+
+  static const _districts = <String?>[
+    null,
+    'Kızılay',
+    'Tunalı',
+    'Bahçelievler',
+    'Altındağ',
+    'Keçiören',
+    'Çukurambar',
+    'Batıkent',
+    'Eryaman',
+    'Gölbaşı',
+    'Mamak',
+    'Sincan',
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(districtFilterProvider);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Row(
+        children: [
+          for (final district in _districts)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(district ?? 'Tüm semtler'),
+                selected: selected == district,
+                onSelected: (_) => ref.read(districtFilterProvider.notifier).select(district),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SeasonalBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      child: Material(
+        color: AppColors.petrolTint,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => context.push(Routes.seasonal),
+          child: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Icon(Icons.wb_sunny_outlined, color: AppColors.petrol),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Bu Mevsim Ankara & Akıllı Fiyat Planı',
+                        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink),
+                      ),
+                      Text(
+                        'Mevsime göre öneriler, rota ve bütçe hesaplayıcı',
+                        style: TextStyle(fontSize: 12, color: AppColors.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: AppColors.petrol),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

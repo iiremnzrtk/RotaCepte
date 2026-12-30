@@ -9,6 +9,7 @@ import '../../map/map_providers.dart';
 import '../../reviews/reviews_controller.dart';
 import '../../reviews/widgets/reviews_section.dart';
 import '../data/place.dart';
+import '../data/place_insights.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
 import '../widgets/place_labels.dart';
@@ -58,15 +59,16 @@ class _Details extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final language = Localizations.localeOf(context).languageCode;
-    final style = place.category.style;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
-        Container(
-          height: 160,
-          decoration: BoxDecoration(color: style.tint, borderRadius: BorderRadius.circular(16)),
-          child: Icon(style.icon, size: 56, color: style.color),
+        PlacePhoto(
+          place: place,
+          width: double.infinity,
+          height: 200,
+          borderRadius: 16,
+          iconSize: 56,
         ),
         const SizedBox(height: 20),
         Semantics(header: true, child: Text(place.name.of(language), style: text.headlineSmall)),
@@ -76,7 +78,10 @@ class _Details extends StatelessWidget {
         PlaceFacts(place),
         const SizedBox(height: 16),
         Text(place.description.of(language), style: text.bodyLarge),
-        if (place.hasAudioGuide) ...[const SizedBox(height: 20), AudioGuideControl(place: place)],
+        if (place.hasAudioGuide || place.category == PlaceCategory.sights) ...[
+          const SizedBox(height: 20),
+          AudioGuideControl(place: place),
+        ],
         _SectionTitle(l10n.openingHours),
         OpenStatus(place),
         const SizedBox(height: 8),
@@ -100,7 +105,95 @@ class _Details extends StatelessWidget {
         _ShowOnMapButton(place.id),
         _SectionTitle(l10n.reviews),
         ReviewsSection(placeId: place.id),
+        _InsightsCard(place: place, language: language),
+        _GalleryStrip(place),
       ],
+    );
+  }
+}
+
+class _GalleryStrip extends StatelessWidget {
+  const _GalleryStrip(this.place);
+
+  final Place place;
+
+  @override
+  Widget build(BuildContext context) {
+    final photos = galleryPhotosFor(place);
+    if (photos.length <= 1) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Row(
+        children: [
+          for (var i = 0; i < photos.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  photos[i],
+                  height: 76,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _InsightsCard extends StatelessWidget {
+  const _InsightsCard({required this.place, required this.language});
+
+  final Place place;
+  final String language;
+
+  @override
+  Widget build(BuildContext context) {
+    final info = insightsFor(place, language);
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.divider),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            info.summary,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.ink),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final tag in info.tags)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppColors.petrolTint,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    tag,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.petrol,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

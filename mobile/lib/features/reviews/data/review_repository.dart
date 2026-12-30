@@ -86,7 +86,11 @@ class ApiReviewRepository implements ReviewRepository {
 /// Sahte veri: yorumlar ve raporlar bellekte durur. İşletme ve yönetim
 /// ekranlarının sahte depoları da aynı listeyi kullanır.
 class MockReviewRepository implements ReviewRepository {
-  MockReviewRepository(this._userId, {this.delay = const Duration(milliseconds: 400)});
+  MockReviewRepository(
+    this._userId, {
+    this.delay = const Duration(milliseconds: 400),
+    List<Review>? initialReviews,
+  }) : reviews = initialReviews ?? List.of(_baseReviews);
 
   static const _pageSize = 5;
 
@@ -94,7 +98,7 @@ class MockReviewRepository implements ReviewRepository {
   final Duration delay;
   int _count = 0;
 
-  final List<Review> reviews = [
+  static final List<Review> _baseReviews = [
     Review(
       id: 'ornek-1',
       placeId: 'kale-terasi',
@@ -122,6 +126,91 @@ class MockReviewRepository implements ReviewRepository {
       text: 'Örnek yorum: balık tazeydi, servis biraz yavaştı.',
     ),
   ];
+
+  static final List<Review> ankaraReviews = [
+    Review(
+      id: 'ankara-yorum-1',
+      placeId: 'anitkabir',
+      userId: 'irem-1',
+      rating: 5,
+      date: DateTime(2026, 12, 22),
+      text: 'Sesli anlatımı açıp Kurtuluş Savaşı Müzesi\'ni gezmek çok etkileyiciydi, sabah erken saatte gelmenizi öneririm.',
+    ),
+    Review(
+      id: 'ankara-yorum-2',
+      placeId: 'ankara-kalesi',
+      userId: 'sevval-1',
+      rating: 5,
+      date: DateTime(2026, 12, 21),
+      text: 'Arkadaşlarla gün batımında çıktık, manzara harika ve fotoğraf çekmek için çok güzel noktalar var.',
+    ),
+    Review(
+      id: 'ankara-yorum-3',
+      placeId: 'anadolu-medeniyetleri-muzesi',
+      userId: 'busra-1',
+      rating: 5,
+      date: DateTime(2026, 12, 20),
+      text: 'Hitit ve Frig eserlerini sesli rehberle gezmek harika oldu, Ankara\'da mutlaka görülmesi gereken müze.',
+    ),
+    Review(
+      id: 'ankara-yorum-4',
+      placeId: 'yildiz-aspava-esat',
+      userId: 'irem-1',
+      rating: 5,
+      date: DateTime(2026, 12, 24),
+      text: 'Arkadaş grubumuzla doğum günü kutlaması için geldik; SSK dürüm, patates, cacık ve çay ikramları efsaneydi!',
+    ),
+    Review(
+      id: 'ankara-yorum-5',
+      placeId: 'ozcelik-aspava-esat',
+      userId: 'gezgin-3',
+      rating: 5,
+      date: DateTime(2026, 12, 23),
+      text: 'Gece 1\'de bile sıcak ve hızlı servis vardı. Arkadaşlarla gidilecek en iyi Ankara Aspava\'larından.',
+    ),
+    Review(
+      id: 'ankara-yorum-6',
+      placeId: 'tunali-coffee-lab',
+      userId: 'sevval-1',
+      rating: 5,
+      date: DateTime(2026, 12, 22),
+      text: 'Arkadaşlarla kahve ve kruvasan molası için geldik, ortamı çok sakin ve sıcak.',
+    ),
+    Review(
+      id: 'ankara-yorum-7',
+      placeId: 'tunali-stil-kuafor',
+      userId: 'irem-1',
+      rating: 5,
+      date: DateTime(2026, 12, 19),
+      text: 'Nişan saçımı burada yaptırdım, tam istediğim gibi oldu ve gün boyu hiç bozulmadı!',
+    ),
+    Review(
+      id: 'ankara-yorum-8',
+      placeId: 'gop-prestij-kuafor',
+      userId: 'gezgin-4',
+      rating: 5,
+      date: DateTime(2026, 12, 18),
+      text: 'Nişan ve gelin saçı için en güzel yerlerden biri, ekip çok ilgili.',
+    ),
+    Review(
+      id: 'ankara-yorum-9',
+      placeId: 'kocatepe-camii',
+      userId: 'gezgin-5',
+      rating: 5,
+      date: DateTime(2026, 12, 25),
+      text: 'Kızılay merkezden yürüyerek kolayca ulaştık, mimarisi ve avlusu çok huzurlu.',
+    ),
+    Review(
+      id: 'ankara-yorum-10',
+      placeId: 'cermodern',
+      userId: 'busra-1',
+      rating: 5,
+      date: DateTime(2026, 12, 20),
+      text: 'Sergileri gezip bahçesinde fotoğraf çektik, hafta sonu arkadaşlarla gidilecek çok keyifli bir sanat merkezi.',
+    ),
+  ];
+
+  final List<Review> reviews;
 
   final List<ReviewReport> reports = [
     ReviewReport(
@@ -207,6 +296,12 @@ class MockReviewRepository implements ReviewRepository {
 final reviewRepositoryProvider = Provider<ReviewRepository>((ref) {
   final api = ref.watch(apiClientProvider);
   return api == null
-      ? MockReviewRepository(() => ref.read(signedInUserProvider)?.id)
+      ? MockReviewRepository(
+          () => ref.read(signedInUserProvider)?.id,
+          initialReviews: [
+            ...MockReviewRepository._baseReviews,
+            ...MockReviewRepository.ankaraReviews,
+          ],
+        )
       : ApiReviewRepository(api);
 });

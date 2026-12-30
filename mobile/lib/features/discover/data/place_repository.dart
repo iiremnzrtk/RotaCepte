@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/config/app_config.dart';
+import 'ankara_places.dart';
 import 'api_place_repository.dart';
 import 'mock_places.dart';
 import 'place.dart';
@@ -18,10 +19,13 @@ abstract interface class PlaceRepository {
 /// Sahte veri: işletme ve yönetim ekranlarındaki değişiklikler [places]
 /// listesinde, uygulama kapanana kadar durur.
 class MockPlaceRepository implements PlaceRepository {
-  MockPlaceRepository({this.delay = const Duration(milliseconds: 300)});
+  MockPlaceRepository({
+    this.delay = const Duration(milliseconds: 300),
+    List<Place>? initialPlaces,
+  }) : places = [...(initialPlaces ?? mockPlaces)];
 
   final Duration delay;
-  final List<Place> places = [...mockPlaces];
+  final List<Place> places;
 
   void replace(Place place) => places[places.indexWhere((item) => item.id == place.id)] = place;
 
@@ -46,6 +50,6 @@ final httpClientProvider = Provider<http.Client>((ref) {
 
 final placeRepositoryProvider = Provider<PlaceRepository>(
   (ref) => apiBaseUrl.isEmpty
-      ? MockPlaceRepository()
+      ? MockPlaceRepository(initialPlaces: [...ankaraPlaces, ...mockPlaces])
       : ApiPlaceRepository(Uri.parse(apiBaseUrl), ref.watch(httpClientProvider)),
 );

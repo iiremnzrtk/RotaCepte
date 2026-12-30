@@ -19,6 +19,7 @@ import '../../features/map/map_screen.dart';
 import '../../features/offline/offline_screen.dart';
 import '../../features/planner/planner_screen.dart';
 import '../../features/planner/route_screen.dart';
+import '../../features/planner/seasonal_plan_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/shell/app_shell.dart';
 import '../settings/locale_controller.dart';
@@ -34,6 +35,7 @@ abstract final class Routes {
   static const assistant = '/assistant';
   static const profile = '/profile';
   static const planner = '/planner';
+  static const seasonal = '/seasonal';
   static const offline = '/offline';
   static const business = '/business';
   static const admin = '/admin';
@@ -110,6 +112,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
       GoRoute(path: Routes.kvkk, builder: (_, _) => const KvkkScreen()),
       GoRoute(path: Routes.planner, builder: (_, _) => const PlannerScreen()),
+      GoRoute(path: Routes.seasonal, builder: (_, _) => const SeasonalPlanScreen()),
       GoRoute(
         path: '/route/:id',
         builder: (_, state) => RouteScreen(routeId: state.pathParameters['id']!),

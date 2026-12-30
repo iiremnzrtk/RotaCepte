@@ -19,6 +19,7 @@ import '../location/location_service.dart';
 import 'city_map.dart';
 import 'map_providers.dart';
 import 'transit_connections.dart';
+import 'transit_guide_sheet.dart';
 
 /// Harita ekran okuyucuya kapalıdır; aynı bilgiler alttaki panelde metindir.
 class MapScreen extends ConsumerWidget {
@@ -33,6 +34,11 @@ class MapScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.tabMap),
         actions: [
+          IconButton(
+            tooltip: 'Nereye Nasıl Gidilir?',
+            icon: const Icon(Icons.alt_route),
+            onPressed: () => showTransitGuideSheet(context),
+          ),
           IconButton(
             tooltip: location.active ? l10n.hideLocation : l10n.showLocation,
             icon: Icon(location.active ? Icons.my_location : Icons.location_searching),

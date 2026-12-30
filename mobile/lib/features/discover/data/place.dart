@@ -116,6 +116,7 @@ class Place {
     this.transit = const [],
     this.audioGuide,
     this.audioGuideUrl,
+    this.imageUrl,
   });
 
   factory Place.fromJson(Map<String, dynamic> json) => Place(
@@ -149,6 +150,7 @@ class Place {
       final String url => Uri.parse(url),
       _ => null,
     },
+    imageUrl: json['imageUrl'] as String?,
   );
 
   final String id;
@@ -177,6 +179,9 @@ class Place {
   /// Ses kaydının adresi; kayıt henüz yoksa `null`.
   final Uri? audioGuideUrl;
 
+  /// Mekân görseli (yerel asset yolu veya ağ adresi).
+  final String? imageUrl;
+
   Place copyWith({
     LocalizedText? name,
     PlaceCategory? category,
@@ -203,6 +208,7 @@ class Place {
     transit: transit ?? this.transit,
     audioGuide: audioGuide,
     audioGuideUrl: audioGuideUrl,
+    imageUrl: imageUrl,
   );
 
   bool get hasAudioGuide => audioGuide != null || audioGuideUrl != null;
@@ -226,6 +232,7 @@ class Place {
     'transit': [for (final stop in transit) stop.toJson()],
     'audioGuideSeconds': audioGuide?.inSeconds,
     'audioGuideUrl': audioGuideUrl?.toString(),
+    if (imageUrl != null) 'imageUrl': imageUrl,
   };
 
   bool isOpenAt(DateTime time) {

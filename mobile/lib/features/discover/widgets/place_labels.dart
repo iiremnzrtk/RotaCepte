@@ -115,13 +115,73 @@ class OpenStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final open = place.isOpenAt(DateTime.now());
+    final now = DateTime.now();
+    final open = place.isOpenAt(now);
+    final todayHours = place.hours[now.weekday];
+    final statusText = open ? l10n.openNow : l10n.closedNow;
+    final label = todayHours == null ? statusText : '$statusText · ${todayHours.label}';
     return Text(
-      open ? l10n.openNow : l10n.closedNow,
+      label,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: open ? AppColors.success : AppColors.error,
         fontWeight: FontWeight.w600,
       ),
+    );
+  }
+}
+
+/// Mekân fotoğrafını (yerel asset veya ağ görseli) düzenli şekilde gösterir;
+/// fotoğraf yoksa veya yüklenemezse kategori simgesine düşer.
+class PlacePhoto extends StatelessWidget {
+  const PlacePhoto({
+    required this.place,
+    required this.width,
+    required this.height,
+    required this.borderRadius,
+    required this.iconSize,
+    super.key,
+  });
+
+  final Place place;
+  final double? width;
+  final double height;
+  final double borderRadius;
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = place.category.style;
+    final fallback = Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: style.tint,
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      child: Icon(style.icon, size: iconSize, color: style.color),
+    );
+    final path = place.imageUrl;
+    if (path == null || path.isEmpty) return fallback;
+
+    final image = path.startsWith('assets/')
+        ? Image.asset(
+            path,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback,
+          )
+        : Image.network(
+            path,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback,
+          );
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(borderRadius),
+      child: ColoredBox(color: style.tint, child: image),
     );
   }
 }

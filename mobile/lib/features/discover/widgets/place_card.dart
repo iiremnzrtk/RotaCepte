@@ -15,7 +15,6 @@ class PlaceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final style = place.category.style;
     final language = Localizations.localeOf(context).languageCode;
     return MergeSemantics(
       child: Semantics(
@@ -34,14 +33,12 @@ class PlaceCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 72,
-                    height: 88,
-                    decoration: BoxDecoration(
-                      color: style.tint,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(style.icon, size: 30, color: style.color),
+                  PlacePhoto(
+                    place: place,
+                    width: 84,
+                    height: 92,
+                    borderRadius: 12,
+                    iconSize: 30,
                   ),
                   const SizedBox(width: 14),
                   Expanded(
