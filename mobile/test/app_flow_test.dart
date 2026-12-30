@@ -38,6 +38,29 @@ void main() {
     expect(find.text('Deniz Kaya'), findsOneWidget);
   });
 
+  for (final (locale, open, last, ai) in [
+    ('tr', 'Metni oku', 'Yorum yazdığın mekânların', 'Google Gemini'),
+    ('en', 'Read the notice', 'The ratings of the places', 'Google Gemini'),
+  ]) {
+    testWidgets('KVKK metni büyük yazıda sonuna kadar okunur ($locale)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpApp(tester, locale: locale, textScale: 2);
+      await tapText(tester, locale == 'tr' ? 'Hesabın yok mu? Kayıt ol' : 'No account? Sign up');
+      await tapText(tester, open);
+      expect(find.textContaining('##'), findsNothing);
+      for (final part in [ai, last]) {
+        await tester.scrollUntilVisible(
+          find.textContaining(part),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+      }
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      expect(tester.takeException(), isNull);
+      handle.dispose();
+    });
+  }
+
   testWidgets('geçersiz giriş bilgisi gönderilmez', (tester) async {
     final storage = await pumpApp(tester);
     await tester.enterText(find.byType(TextFormField).at(0), 'deniz');
