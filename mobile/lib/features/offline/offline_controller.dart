@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/geo/geo_point.dart';
+import '../../core/network/api_client.dart';
 import '../discover/data/place.dart';
 import '../discover/data/place_repository.dart';
+import '../guide/guide_narration.dart';
 import '../profile/saved_routes.dart';
 import 'data/map_region_downloader.dart';
 import 'data/offline_pack.dart';
@@ -80,7 +82,7 @@ class OfflineController extends AsyncNotifier<OfflineState> {
       var bytes = 0;
       final audioFiles = <String, String>{};
       for (final place in places) {
-        if (place.audioGuideUrl case final url?) {
+        if (await _narrationUrl(place) case final url?) {
           final file = await store.saveAudio(route.id, place.id, url);
           audioFiles[place.id] = file.name;
           bytes += file.bytes;
@@ -118,6 +120,19 @@ class OfflineController extends AsyncNotifier<OfflineState> {
       await _quietly(() => store.delete(route.id));
       _update(progress: {...state.requireValue.progress}..remove(route.id));
       rethrow;
+    }
+  }
+
+  /// Sunucunun hazırlayamadığı anlatım pakete girmez; harita ve mekânlar yine iner.
+  /// Bağlantı hatası indirmeyi durdurur.
+  Future<Uri?> _narrationUrl(Place place) async {
+    final narration = ref.read(guideNarrationProvider);
+    if (narration == null) return place.audioGuideUrl;
+    if (!canNarrate(place, narration)) return null;
+    try {
+      return await narration.prepare(place.id, language: ref.read(guideLanguageProvider));
+    } on ApiException {
+      return null;
     }
   }
 

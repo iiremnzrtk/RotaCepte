@@ -5,6 +5,7 @@ import 'package:just_audio/just_audio.dart';
 
 import '../discover/data/place.dart';
 import '../offline/offline_controller.dart';
+import 'guide_narration.dart';
 
 /// Ses çalar. Testlerde sahtesiyle değiştirilir.
 abstract interface class GuideAudio {
@@ -54,6 +55,7 @@ class GuidePlaybackState {
   const GuidePlaybackState({
     this.placeId,
     this.playing = false,
+    this.preparing = false,
     this.position = Duration.zero,
     this.total,
     this.failed = false,
@@ -61,9 +63,14 @@ class GuidePlaybackState {
 
   final String? placeId;
   final bool playing;
+
+  /// Sunucu kaydı hazırlıyor; ses henüz başlamadı.
+  final bool preparing;
   final Duration position;
   final Duration? total;
   final bool failed;
+
+  bool get active => playing || preparing;
 
   GuidePlaybackState copyWith({bool? playing, Duration? position}) => GuidePlaybackState(
     placeId: placeId,
@@ -77,7 +84,7 @@ final guidePlaybackProvider = NotifierProvider<GuidePlayback, GuidePlaybackState
   GuidePlayback.new,
 );
 
-/// Aynı anda tek mekânın anlatımı çalar. Kaydı olmayan rehberde (Faz 5'e kadar)
+/// Aynı anda tek mekânın anlatımı çalar. Sahte veride kayıt olmadığından
 /// yalnızca süre ilerler.
 class GuidePlayback extends Notifier<GuidePlaybackState> {
   Timer? _preview;
@@ -91,35 +98,44 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
   }
 
   Future<void> toggle(Place place) =>
-      state.placeId == place.id && state.playing ? pause() : play(place);
+      state.placeId == place.id && state.active ? pause() : play(place);
 
   Future<void> play(Place place) async {
     final request = ++_request;
     final resuming = state.placeId == place.id && !state.failed;
-    final source = await _source(place);
-    if (!ref.mounted || request != _request) return;
-    if (source == null) {
-      _playPreview(place, resuming: resuming);
-      return;
-    }
-    final audio = ref.read(guideAudioProvider);
     try {
-      if (resuming) {
+      if (resuming && _subscriptions.isNotEmpty) {
         state = state.copyWith(playing: true);
-      } else {
-        _release();
-        state = GuidePlaybackState(placeId: place.id, playing: true, total: place.audioGuide);
-        final total = await audio.load(source);
-        if (!ref.mounted || request != _request) return;
-        state = GuidePlaybackState(
-          placeId: place.id,
-          playing: true,
-          total: total ?? place.audioGuide,
-        );
-        _subscriptions
-          ..add(audio.positions.listen((position) => state = state.copyWith(position: position)))
-          ..add(audio.completed.listen((_) => _complete(audio)));
+        await ref.read(guideAudioProvider).play();
+        return;
       }
+      var source = await _offlineFile(place);
+      if (!ref.mounted || request != _request) return;
+      final narration = ref.read(guideNarrationProvider);
+      if (source == null && narration != null) {
+        _silence();
+        state = GuidePlaybackState(placeId: place.id, preparing: true);
+        source = await narration.prepare(place.id, language: ref.read(guideLanguageProvider));
+        if (!ref.mounted || request != _request) return;
+      }
+      source ??= place.audioGuideUrl;
+      if (source == null) {
+        _playPreview(place, resuming: resuming);
+        return;
+      }
+      final audio = ref.read(guideAudioProvider);
+      _release();
+      state = GuidePlaybackState(placeId: place.id, playing: true, total: place.audioGuide);
+      final total = await audio.load(source);
+      if (!ref.mounted || request != _request) return;
+      state = GuidePlaybackState(
+        placeId: place.id,
+        playing: true,
+        total: total ?? place.audioGuide,
+      );
+      _subscriptions
+        ..add(audio.positions.listen((position) => state = state.copyWith(position: position)))
+        ..add(audio.completed.listen((_) => _complete(audio)));
       await audio.play();
     } catch (_) {
       if (!ref.mounted || request != _request) return;
@@ -131,6 +147,10 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
   Future<void> pause() async {
     _request++;
     _preview?.cancel();
+    if (state.preparing) {
+      state = const GuidePlaybackState();
+      return;
+    }
     if (!state.playing) return;
     state = state.copyWith(playing: false);
     if (_subscriptions.isNotEmpty) await ref.read(guideAudioProvider).pause();
@@ -144,9 +164,7 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
     if (ref.mounted) state = const GuidePlaybackState();
   }
 
-  /// İndirilmiş dosya varsa o, yoksa internet adresi.
-  Future<Uri?> _source(Place place) async {
-    if (place.audioGuideUrl == null) return null;
+  Future<Uri?> _offlineFile(Place place) async {
     try {
       final offline = await ref.read(offlineProvider.future);
       final file = offline.audioFile(place.id);
@@ -154,7 +172,7 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
     } catch (_) {
       // Yerel depo okunamazsa internetten çalınır.
     }
-    return place.audioGuideUrl;
+    return null;
   }
 
   Future<void> _complete(GuideAudio audio) async {
@@ -166,8 +184,7 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
   void _playPreview(Place place, {required bool resuming}) {
     final total = place.audioGuide;
     if (total == null) return;
-    if (_subscriptions.isNotEmpty) unawaited(ref.read(guideAudioProvider).pause());
-    _release();
+    _silence();
     final start = resuming && state.position < total ? state.position : Duration.zero;
     state = GuidePlaybackState(placeId: place.id, playing: true, position: start, total: total);
     _preview = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -175,6 +192,12 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
       if (position >= total) timer.cancel();
       state = state.copyWith(position: position, playing: position < total);
     });
+  }
+
+  /// Çalan başka bir anlatım varsa susturur.
+  void _silence() {
+    if (_subscriptions.isNotEmpty) unawaited(ref.read(guideAudioProvider).pause());
+    _release();
   }
 
   void _release() {

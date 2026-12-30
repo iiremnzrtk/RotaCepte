@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rotacepte/features/discover/data/mock_places.dart';
@@ -84,6 +86,52 @@ void main() {
     notifier.tapped.add('kale-terasi');
     await tester.pumpAndSettle();
     expect(find.text('Çalışma saatleri'), findsOneWidget);
+  });
+
+  testWidgets('yaklaşınca anlatım sunucudan istenir ve çalar', (tester) async {
+    final location = FakeLocationService();
+    final narration = FakeNarration();
+    final audio = FakeAudio();
+    await pumpApp(
+      tester,
+      token: sessionToken,
+      location: location,
+      narration: narration,
+      audio: audio,
+    );
+    await tapText(tester, 'Harita & Ulaşım');
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(narration.asked, isEmpty);
+    location.emit(castle.latitude, castle.longitude);
+    await tester.pumpAndSettle();
+    expect(narration.asked, [(placeId: 'kale-terasi', language: 'tr')]);
+    expect(audio.playing, isTrue);
+  });
+
+  testWidgets('mekân sayfasında anlatım hazırlanır, büyük yazıda taşmaz', (tester) async {
+    final narration = FakeNarration()..ready = Completer();
+    final audio = FakeAudio();
+    await pumpApp(tester, token: sessionToken, textScale: 2, narration: narration, audio: audio);
+    await tapText(tester, 'Kale Seyir Terası');
+    await tester.scrollUntilVisible(
+      find.byTooltip('Oynat'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(find.byTooltip('Oynat'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Önizleme'), findsNothing);
+    await tester.tap(find.byTooltip('Oynat'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('Anlatım hazırlanıyor'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    narration.ready!.complete();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Anlatım hazırlanıyor'), findsNothing);
+    expect(find.byTooltip('Duraklat'), findsOneWidget);
+    expect(audio.playing, isTrue);
   });
 
   testWidgets('restoran yakınında rehber uyarısı gelmez', (tester) async {

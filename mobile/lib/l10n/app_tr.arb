@@ -55,6 +55,7 @@
   "metro": "Metro",
   "train": "Tren",
   "audioGuide": "Sesli rehber",
+  "audioPreparing": "Anlatım hazırlanıyor. İlk seferde biraz sürebilir.",
   "audioSample": "Önizleme: anlatım kaydı henüz eklenmedi.",
   "play": "Oynat",
   "pause": "Duraklat",
@@ -129,7 +130,7 @@
   "locationServiceOff": "Cihazın konum servisi kapalı.",
   "openSettings": "Ayarları aç",
   "nearbyGuide": "Yakındaki sesli rehber",
-  "nearbyGuideBody": "Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.",
+  "nearbyGuideBody": "Tarihi ve kültürel yerlere yaklaşınca haber verir, varsa anlatımı başlatır.",
   "nearbyTitle": "{place} yakınındasın",
   "@nearbyTitle": {
     "placeholders": {

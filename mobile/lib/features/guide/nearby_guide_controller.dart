@@ -10,6 +10,7 @@ import '../discover/discover_providers.dart';
 import '../location/location_controller.dart';
 import '../location/location_service.dart';
 import 'geofence.dart';
+import 'guide_narration.dart';
 import 'guide_notifier.dart';
 import 'guide_playback.dart';
 
@@ -26,8 +27,8 @@ final nearbyGuideProvider = NotifierProvider<NearbyGuideController, NearbyGuideS
   NearbyGuideController.new,
 );
 
-/// Gezi ve kültür mekânlarına yaklaşınca bildirim gönderir, kaydı varsa
-/// anlatımı başlatır.
+/// Gezi ve kültür mekânlarına yaklaşınca bildirim gönderir ve
+/// çalınabiliyorsa anlatımı başlatır.
 class NearbyGuideController extends Notifier<NearbyGuideState> {
   final _tracker = GeofenceTracker();
 
@@ -94,8 +95,9 @@ class NearbyGuideController extends Notifier<NearbyGuideState> {
     for (final place in entered) {
       unawaited(_notify(place));
     }
-    final withAudio = entered.where((place) => place.audioGuideUrl != null).firstOrNull;
-    if (withAudio != null && !ref.read(guidePlaybackProvider).playing) {
+    final narration = ref.read(guideNarrationProvider);
+    final withAudio = entered.where((place) => canNarrate(place, narration)).firstOrNull;
+    if (withAudio != null && !ref.read(guidePlaybackProvider).active) {
       unawaited(ref.read(guidePlaybackProvider.notifier).play(withAudio));
     }
   }

@@ -9,6 +9,8 @@ import 'package:rotacepte/features/discover/data/mock_places.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/data/place_repository.dart';
 import 'package:rotacepte/features/discover/discover_providers.dart';
+import 'package:rotacepte/core/network/api_client.dart';
+import 'package:rotacepte/features/guide/guide_narration.dart';
 import 'package:rotacepte/features/guide/guide_playback.dart';
 import 'package:rotacepte/features/offline/data/map_region_downloader.dart';
 import 'package:rotacepte/features/offline/data/offline_pack.dart';
@@ -44,34 +46,6 @@ class FakePlaces implements PlaceRepository {
   }
 }
 
-class FakeAudio implements GuideAudio {
-  final loaded = <Uri>[];
-  final position = StreamController<Duration>.broadcast(sync: true);
-  final done = StreamController<void>.broadcast(sync: true);
-  bool playing = false;
-  bool fail = false;
-
-  @override
-  Future<Duration?> load(Uri source) async {
-    if (fail) throw StateError('bozuk kayıt');
-    loaded.add(source);
-    return const Duration(seconds: 90);
-  }
-
-  @override
-  Future<void> play() async => playing = true;
-  @override
-  Future<void> pause() async => playing = false;
-  @override
-  Future<void> seekToStart() async {}
-  @override
-  Stream<Duration> get positions => position.stream;
-  @override
-  Stream<void> get completed => done.stream;
-  @override
-  Future<void> dispose() async {}
-}
-
 const route = SavedRoute(
   id: 'liman-kale',
   name: LocalizedText(tr: 'Tur', en: 'Tour'),
@@ -99,15 +73,18 @@ void main() {
   );
 
   /// Her çağrı uygulamanın yeniden açılması gibidir.
-  ProviderContainer open({int audioStatus = 200}) => ProviderContainer.test(
-    retry: (_, _) => null,
-    overrides: [
-      packStoreProvider.overrideWithValue(store(audioStatus: audioStatus)),
-      placeRepositoryProvider.overrideWithValue(places),
-      mapRegionDownloaderProvider.overrideWithValue(regions),
-      guideAudioProvider.overrideWithValue(audio),
-    ],
-  );
+  ProviderContainer open({int audioStatus = 200, GuideNarration? narration}) =>
+      ProviderContainer.test(
+        retry: (_, _) => null,
+        overrides: [
+          packStoreProvider.overrideWithValue(store(audioStatus: audioStatus)),
+          placeRepositoryProvider.overrideWithValue(places),
+          mapRegionDownloaderProvider.overrideWithValue(regions),
+          guideAudioProvider.overrideWithValue(audio),
+          guideNarrationProvider.overrideWithValue(narration),
+          guideLanguageProvider.overrideWithValue('en'),
+        ],
+      );
 
   test('indirilen paket yeniden açılışta bağlantısız okunur', () async {
     await open().read(offlineProvider.notifier).download(route);
@@ -227,6 +204,84 @@ void main() {
     expect(state.packs, hasLength(10));
     printOnFailure('${watch.elapsedMilliseconds} ms');
     expect(watch.elapsed, lessThan(const Duration(seconds: 1)));
+  });
+
+  group('sunucunun hazırladığı anlatım', () {
+    final museum = mockPlaces[1];
+
+    test('pakete uygulamanın dilinde girer, yeme içme mekânı istenmez', () async {
+      final narration = FakeNarration();
+      final container = open(narration: narration);
+      await container.read(offlineProvider.notifier).download(route);
+      expect(narration.asked, [(placeId: 'kale-terasi', language: 'en')]);
+      expect(container.read(offlineProvider).requireValue.audioFile('kale-terasi'), isNotNull);
+
+      await container.read(guidePlaybackProvider.notifier).play(museum);
+      expect(audio.loaded.single.scheme, 'file');
+      expect(narration.asked, hasLength(1));
+    });
+
+    test('sunucu hazırlayamazsa paket kayıtsız iner, bağlantı koparsa inmez', () async {
+      final narration = FakeNarration()..error = const ApiException(503);
+      final container = open(narration: narration);
+      final controller = container.read(offlineProvider.notifier);
+      await controller.download(route);
+      final pack = container.read(offlineProvider).requireValue.packs['liman-kale']!;
+      expect(pack.places, hasLength(2));
+      expect(pack.audioFiles, isEmpty);
+
+      await controller.delete('liman-kale');
+      narration.error = const SocketException('bağlantı yok');
+      await expectLater(controller.download(route), throwsA(isA<SocketException>()));
+      expect(container.read(offlineProvider).requireValue.packs, isEmpty);
+    });
+
+    test('hazırlanırken durum gösterir, sürdürmede yeniden istenmez', () async {
+      final narration = FakeNarration()..ready = Completer();
+      final container = open(narration: narration);
+      await container.read(offlineProvider.future);
+      final playback = container.read(guidePlaybackProvider.notifier);
+      final playing = playback.play(museum);
+      await pumpEventQueue();
+      expect(container.read(guidePlaybackProvider).preparing, isTrue);
+      expect(audio.loaded, isEmpty);
+      narration.ready!.complete();
+      await playing;
+      expect(audio.loaded.single, Uri.parse('https://api.example/${museum.id}-en'));
+      expect(container.read(guidePlaybackProvider).preparing, isFalse);
+      expect(audio.playing, isTrue);
+
+      await playback.toggle(museum);
+      await playback.toggle(museum);
+      expect(audio.playing, isTrue);
+      expect(narration.asked, hasLength(1));
+    });
+
+    test('hazırlanırken vazgeçilirse ses sonradan başlamaz', () async {
+      final narration = FakeNarration()..ready = Completer();
+      final container = open(narration: narration);
+      await container.read(offlineProvider.future);
+      final playback = container.read(guidePlaybackProvider.notifier);
+      final playing = playback.play(museum);
+      await pumpEventQueue();
+      expect(container.read(guidePlaybackProvider).preparing, isTrue);
+      await playback.toggle(museum);
+      narration.ready!.complete();
+      await playing;
+      expect(audio.loaded, isEmpty);
+      expect(container.read(guidePlaybackProvider).active, isFalse);
+    });
+
+    test('hazırlanamazsa hata gösterir ve yeniden denenir', () async {
+      final narration = FakeNarration()..error = const ApiException(503);
+      final container = open(narration: narration);
+      final playback = container.read(guidePlaybackProvider.notifier);
+      await playback.play(museum);
+      expect(container.read(guidePlaybackProvider).failed, isTrue);
+      narration.error = null;
+      await playback.toggle(museum);
+      expect(audio.playing, isTrue);
+    });
   });
 
   group('oynatma', () {

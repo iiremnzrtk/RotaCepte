@@ -176,6 +176,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioGuide => 'Audio guide';
 
   @override
+  String get audioPreparing => 'Preparing the narration. The first time can take a while.';
+
+  @override
   String get audioSample => 'Preview: the narration has not been added yet.';
 
   @override

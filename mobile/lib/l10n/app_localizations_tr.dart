@@ -176,6 +176,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get audioGuide => 'Sesli rehber';
 
   @override
+  String get audioPreparing => 'Anlatım hazırlanıyor. İlk seferde biraz sürebilir.';
+
+  @override
   String get audioSample => 'Önizleme: anlatım kaydı henüz eklenmedi.';
 
   @override
@@ -268,7 +271,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nearbyGuideBody =>
-      'Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.';
+      'Tarihi ve kültürel yerlere yaklaşınca haber verir, varsa anlatımı başlatır.';
 
   @override
   String nearbyTitle(String place) {
