@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/server_wait.dart';
 import '../data/auth_repository.dart';
 
 /// Dil, giriş ve kayıt ekranlarının ortak düzeni.
@@ -123,14 +124,20 @@ class SubmitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FilledButton(
-      onPressed: busy ? null : onPressed,
-      child: busy
-          ? SizedBox.square(
-              dimension: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.5, semanticsLabel: label),
-            )
-          : Text(label),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton(
+          onPressed: busy ? null : onPressed,
+          child: busy
+              ? SizedBox.square(
+                  dimension: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2.5, semanticsLabel: label),
+                )
+              : Text(label),
+        ),
+        if (busy) const ServerWakeHint(),
+      ],
     );
   }
 }
