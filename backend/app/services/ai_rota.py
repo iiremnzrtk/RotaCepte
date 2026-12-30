@@ -1,13 +1,14 @@
 """AI destekli seyahat rotası üretimi ve çevrimdışı paket servisleri."""
 
 import json
-from datetime import UTC, datetime
+from collections import Counter
+from datetime import UTC, date, datetime, time, timedelta
 from statistics import median
 from typing import Any
 
 from fastapi import HTTPException, status
 from sqlalchemy import or_, select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models import Kullanici, Mekan, SeyahatRotasi
 from app.schemas.rota import (
@@ -18,6 +19,7 @@ from app.schemas.rota import (
     RotaYaniti,
 )
 from app.services import gemini
+from app.services.asistan import acik_mi
 from app.services.gemini import Ileti
 from app.services.konum import mesafe_m
 
@@ -26,7 +28,9 @@ def _aday_mekanlar(
     db: Session, il: str | None, butce: str = "3", limit: int = 30
 ) -> list[Mekan]:
     """Gemini'ye gönderilecek mekânlar: bütçeye uyan, gezi yerleri ve işletmeler dengeli."""
-    sorgu = select(Mekan).options(joinedload(Mekan.kategori))
+    sorgu = select(Mekan).options(
+        joinedload(Mekan.kategori), selectinload(Mekan.calisma_saatleri)
+    )
     if il:
         # Adres "..., Kocaeli" diye biter; eski kayıtlarda "Bartın Merkez" de var.
         sorgu = sorgu.where(
@@ -55,6 +59,42 @@ def _aday_mekanlar(
     return gezi + diger
 
 
+def _gezi_saatleri(mekan: Mekan, baslangic: date | None, gun_sayisi: int) -> dict[str, Any]:
+    """Mekânın saatini haftanın günleri yerine rotanın gün numaralarıyla verir."""
+    if baslangic is None or not mekan.calisma_saatleri:
+        return {}
+    haftalik = {
+        s.gun: "kapalı" if s.kapali_mi else f"{s.acilis:%H:%M}-{s.kapanis:%H:%M}"
+        for s in mekan.calisma_saatleri
+    }
+    gunler = {
+        n: haftalik.get((baslangic + timedelta(days=n - 1)).isoweekday(), "kapalı")
+        for n in range(1, gun_sayisi + 1)
+    }
+    olagan = Counter(gunler.values()).most_common(1)[0][0]
+    farkli = {str(n): s for n, s in gunler.items() if s != olagan}
+    return {"saatler": olagan} | ({"farkli_gunler": farkli} if farkli else {})
+
+
+def _kapali_duraklari_cikar(
+    program: AiProgramSemasi, mekanlar: list[Mekan], baslangic: date
+) -> None:
+    """Model saatlere uymazsa varışta kapalı olan durağı atar; günü boş bırakmaz."""
+    saatler = {m.mekan_id: m.calisma_saatleri for m in mekanlar}
+    for gun in program.gunler:
+        tarih = baslangic + timedelta(days=gun.gun - 1)
+        acik = []
+        for durak in gun.duraklar:
+            try:
+                varis = datetime.combine(tarih, time.fromisoformat(durak.saat))
+            except ValueError:  # şema 25:00 gibi bir saati geçirir
+                acik.append(durak)
+                continue
+            if acik_mi(saatler.get(durak.mekan_id, []), varis) is not False:
+                acik.append(durak)
+        gun.duraklar = acik or gun.duraklar
+
+
 def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> SeyahatRotasi:
     """Gemini üzerinden yapılandırılmış JSON rota üretip `seyahat_rotalari` tablosuna kaydeder."""
     dil = istek.dil or kullanici.tercih_dili or "tr"
@@ -72,6 +112,7 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
             "aciklama": m.aciklama or "",
             "adres": m.adres or "",
         }
+        | _gezi_saatleri(m, istek.baslangic_tarihi, istek.gun_sayisi)
         for m in mekanlar
     ]
     db.commit()  # Gemini beklenirken veritabanı bağlantısı havuza dönsün.
@@ -86,6 +127,8 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
         f"seyahat programı oluştur. "
         + (f"Bütün duraklar {istek.il} ilinde olsun. " if istek.il else "Duraklar tek ilde olsun. ")
         + f"Her gün {istek.baslangic_saati} saatinde başlasın. "
+        "Mekânda saatler varsa durağın tamamı o saatlere sığsın; farkli_gunler o gün numarasında "
+        "geçerlidir, kapalı gün o mekânı koyma. "
         "Aynı güne birbirine yakın yerleri koy, bir mekânı tekrar etme. "
         f"Yalnızca şu mekânları kullan: {json.dumps(mekan_listesi, ensure_ascii=False)}"
     )
@@ -105,9 +148,13 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
         for durak in gun.duraklar:
             if durak.mekan_id not in gecerli:
                 durak.mekan_id = None
+    if istek.baslangic_tarihi:
+        _kapali_duraklari_cikar(program, mekanlar, istek.baslangic_tarihi)
 
     program_json: dict[str, Any] = program.model_dump()
     program_json["kaynak"] = "gemini"
+    if istek.baslangic_tarihi:
+        program_json["baslangic_tarihi"] = istek.baslangic_tarihi.isoformat()
 
     yeni_rota = SeyahatRotasi(
         kullanici_id=kullanici.kullanici_id,

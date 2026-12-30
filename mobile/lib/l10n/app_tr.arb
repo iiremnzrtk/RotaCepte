@@ -241,6 +241,7 @@
     }
   },
   "planCityTitle": "Hangi şehir?",
+  "planStartTitle": "Hangi gün başlıyorsun?",
   "planDaysTitle": "Kaç gün kalacaksın?",
   "planDaysValue": "{count} gün",
   "@planDaysValue": {

@@ -94,6 +94,7 @@ void main() {
     await tapText(tester, 'Devam et');
     await tapText(tester, 'Rotayı oluştur');
     expect(routes.request!.city, 'Kocaeli');
+    expect(routes.request!.startDate!.isAfter(DateTime.now()), isTrue);
   });
 
   testWidgets('sistem geri tuşu önceki adıma döner', (tester) async {

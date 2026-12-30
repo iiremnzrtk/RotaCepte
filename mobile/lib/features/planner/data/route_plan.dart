@@ -1,10 +1,11 @@
 /// Yapay zekânın ürettiği saatlik program. JSON biçimi API'deki
 /// `ai_program_json` ile aynıdır, çevrimdışı pakette de böyle saklanır.
 class RoutePlan {
-  const RoutePlan({required this.summary, required this.days});
+  const RoutePlan({required this.summary, required this.days, this.startDate});
 
   factory RoutePlan.fromJson(Map<String, dynamic> json) => RoutePlan(
     summary: json['ozet'] as String? ?? '',
+    startDate: DateTime.tryParse(json['baslangic_tarihi'] as String? ?? ''),
     days: [
       for (final day in json['gunler'] as List<dynamic>? ?? const [])
         PlanDay.fromJson(day as Map<String, dynamic>),
@@ -14,6 +15,9 @@ class RoutePlan {
   final String summary;
   final List<PlanDay> days;
 
+  /// İlk günün tarihi; eski rotalarda yoktur.
+  final DateTime? startDate;
+
   /// Kayıtlı mekânlar, programdaki sırayla ve yinelenmeden.
   List<String> get placeIds => {
     for (final day in days)
@@ -22,6 +26,7 @@ class RoutePlan {
 
   Map<String, dynamic> toJson() => {
     'ozet': summary,
+    'baslangic_tarihi': ?startDate?.toIso8601String().substring(0, 10),
     'gunler': [for (final day in days) day.toJson()],
   };
 }

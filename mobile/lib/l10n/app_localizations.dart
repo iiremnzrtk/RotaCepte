@@ -927,6 +927,12 @@ abstract class AppLocalizations {
   /// **'Hangi şehir?'**
   String get planCityTitle;
 
+  /// No description provided for @planStartTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi gün başlıyorsun?'**
+  String get planStartTitle;
+
   /// No description provided for @planDaysTitle.
   ///
   /// In tr, this message translates to:

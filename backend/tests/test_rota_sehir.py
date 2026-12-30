@@ -1,12 +1,12 @@
 """AI planlayıcının mekân seçimi: il, bütçe, denge, uydurma numara."""
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time
 
 import pytest
 from sqlalchemy import select
 
-from app.models import Kategori, Kullanici, Mekan
+from app.models import CalismaSaati, Kategori, Kullanici, Mekan
 from app.schemas.rota import AiProgramSemasi
 from app.services import hiz_siniri
 from app.services.guvenlik import token_uret
@@ -91,3 +91,28 @@ def test_uydurma_mekan_numarasi_temizlenir(uret):
 def test_mekani_olmayan_sehir_404(uret):
     yanit, liste = uret(il="Muş")
     assert (yanit.status_code, liste) == (404, [])
+
+
+def test_kapali_gune_durak_konmaz(uret, db):
+    """2027-01-04 pazartesi: pazartesi kapalı mekân 1. günden çıkar, saat listesi güne çevrilir."""
+    govde = {"il": "Bartın", "gun_sayisi": 2}
+    ilk = uret(**govde)[1][0]
+    assert "saatler" not in ilk
+    mekan = db.get(Mekan, ilk["mekan_id"])
+    mekan.calisma_saatleri = [CalismaSaati(gun=1, kapali_mi=True)] + [
+        CalismaSaati(gun=g, kapali_mi=False, acilis=time(9), kapanis=time(17)) for g in range(2, 8)
+    ]
+    db.flush()
+
+    def duraklar(tarih):
+        yanit, liste = uret(**govde, baslangic_tarihi=tarih)
+        program = yanit.json()["ai_program_json"]
+        assert program["baslangic_tarihi"] == tarih
+        return liste[0], [d["mekan_id"] for d in program["gunler"][0]["duraklar"]]
+
+    pazartesi, kalan = duraklar("2027-01-04")
+    assert {pazartesi["saatler"], *pazartesi["farkli_gunler"].values()} == {"kapalı", "09:00-17:00"}
+    assert kalan == [None]
+    sali, kalan = duraklar("2027-01-05")
+    assert sali["saatler"] == "09:00-17:00" and "farkli_gunler" not in sali
+    assert kalan == [ilk["mekan_id"], None]

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -11,6 +11,8 @@ class RotaUretimIstegi(BaseModel):
     butce: ButceTipi = "2"
     ilgi_alanlari: list[str] = Field(default_factory=list, max_length=15)
     il: str | None = Field(default=None, min_length=2, max_length=50)
+    # Verilirse duraklar o günkü çalışma saatlerine uydurulur.
+    baslangic_tarihi: date | None = None
     baslangic_saati: str = Field(default="09:00", pattern=r"^\d{2}:\d{2}$")
     dil: str | None = Field(default=None, min_length=2, max_length=10)
     cevrimdisi_paket: bool = False

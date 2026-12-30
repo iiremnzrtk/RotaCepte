@@ -481,6 +481,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planCityTitle => 'Which city?';
 
   @override
+  String get planStartTitle => 'Which day do you start?';
+
+  @override
   String get planDaysTitle => 'How many days are you staying?';
 
   @override

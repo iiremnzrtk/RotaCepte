@@ -95,6 +95,12 @@ class _RouteBody extends StatelessWidget {
         for (final day in days) ...[
           const SizedBox(height: 28),
           Semantics(header: true, child: Text(l10n.dayTitle(day.number), style: text.titleLarge)),
+          if (route.plan?.startDate case final start?)
+            Text(
+              MaterialLocalizations.of(context)
+                  .formatFullDate(DateTime(start.year, start.month, start.day + day.number - 1)),
+              style: text.bodyMedium,
+            ),
           if (day.theme.isNotEmpty)
             Text(day.theme, style: text.bodyMedium?.copyWith(color: AppColors.muted)),
           const SizedBox(height: 12),

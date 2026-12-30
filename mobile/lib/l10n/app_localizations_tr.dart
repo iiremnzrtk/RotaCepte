@@ -469,6 +469,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get planCityTitle => 'Hangi şehir?';
 
   @override
+  String get planStartTitle => 'Hangi gün başlıyorsun?';
+
+  @override
   String get planDaysTitle => 'Kaç gün kalacaksın?';
 
   @override
