@@ -32,6 +32,10 @@ extension PlaceCategoryUi on PlaceCategory {
   };
 }
 
+extension OpeningHoursUi on OpeningHours {
+  String text(AppLocalizations l10n) => allDay ? l10n.openAllDay : label;
+}
+
 extension PlaceUi on Place {
   String subtitle(AppLocalizations l10n) =>
       district.isEmpty ? category.label(l10n) : '${category.label(l10n)}, $district';

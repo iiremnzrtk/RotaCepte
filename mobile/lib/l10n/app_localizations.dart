@@ -375,6 +375,18 @@ abstract class AppLocalizations {
   /// **'Kapalı'**
   String get closed;
 
+  /// No description provided for @openAllDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'24 saat açık'**
+  String get openAllDay;
+
+  /// No description provided for @photoCredit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf: {credit}'**
+  String photoCredit(String credit);
+
   /// No description provided for @free.
   ///
   /// In tr, this message translates to:
@@ -1436,6 +1448,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Saatleri kaydet'**
   String get saveHours;
+
+  /// No description provided for @copyMondayHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazartesi saatlerini her güne uygula'**
+  String get copyMondayHours;
+
+  /// No description provided for @editHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma saatlerini ve spesiyalleri düzenle'**
+  String get editHours;
 
   /// No description provided for @specialsEmpty.
   ///

@@ -155,6 +155,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get closed => 'Closed';
 
   @override
+  String get openAllDay => 'Open 24 hours';
+
+  @override
+  String photoCredit(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
   String get free => 'Free';
 
   @override
@@ -753,6 +761,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveHours => 'Save hours';
+
+  @override
+  String get copyMondayHours => 'Apply Monday hours to every day';
+
+  @override
+  String get editHours => 'Edit opening hours and specials';
 
   @override
   String get specialsEmpty => 'No specials yet.';

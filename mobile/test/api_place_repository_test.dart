@@ -94,6 +94,19 @@ void main() {
     expect(closed.hoursKnown, isTrue);
   });
 
+  test('kapak fotoğrafının sahibi adresten okunur, bozuk adres yok sayılır', () async {
+    Future<Place?> fetch(String? url) =>
+        repository((_) async => json({...summary(3), 'kapak_foto_url': url})).fetchPlace('3');
+    final place = (await fetch('https://foto.example/a.jpg#Ay%C5%9Fe, CC BY-SA 4.0'))!;
+    expect(place.coverCredit, 'Ayşe, CC BY-SA 4.0');
+    final copy = Place.fromJson(place.toJson()).copyWith(priceLevel: 1);
+    expect(copy.coverUrl, place.coverUrl);
+    expect(copy.coverCredit, place.coverCredit);
+    for (final url in [null, '', 'foto.jpg', 'http://foto.example/a.jpg']) {
+      expect((await fetch(url))!.coverUrl, isNull, reason: '$url');
+    }
+  });
+
   test('liste bütün sayfaları toplar', () async {
     final pages = <String?>[];
     final places = await repository((request) async {

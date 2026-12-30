@@ -41,6 +41,12 @@ class AdminPlaceScreen extends ConsumerWidget {
                     _PlaceForm(categories: categories.requireValue, place: place?.value),
                     if (place?.value case final place?) ...[
                       const SizedBox(height: 32),
+                      OutlinedButton.icon(
+                        onPressed: () => context.push(Routes.businessPlace(place.id)),
+                        icon: const Icon(Icons.schedule),
+                        label: Text(l10n.editHours),
+                      ),
+                      const SizedBox(height: 32),
                       _Lines(place),
                       const SizedBox(height: 32),
                       _DeletePlace(place),

@@ -77,7 +77,10 @@ String? resolveRedirect({
 /// Yönetim ekranları yalnızca kendi rolüne açılır; asıl denetim sunucudadır.
 bool _allowed(String location, UserRole? role) {
   bool under(String root) => location == root || location.startsWith('$root/');
-  if (under(Routes.business)) return role == UserRole.business;
+  if (under(Routes.business)) {
+    // Yönetici mekân listesine /admin'den ulaşır, tek mekânın saatlerini buradan düzenler.
+    return role == UserRole.business || role == UserRole.admin && location != Routes.business;
+  }
   if (under(Routes.admin)) return role == UserRole.admin;
   return true;
 }

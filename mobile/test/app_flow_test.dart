@@ -223,6 +223,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('kapak fotoğrafı sahibiyle, yüklenmezse simgeyle görünür', (tester) async {
+    final places = MockPlaceRepository(delay: Duration.zero);
+    places.replace(
+      Place.fromJson({
+        ...places.places.first.toJson(),
+        'coverUrl': 'https://foto.example/a.jpg#Deniz, CC BY 4.0',
+        'hours': {
+          for (var day = 1; day <= 7; day++) '$day': [0, 0],
+        },
+      }),
+    );
+    await pumpApp(tester, token: sessionToken, places: places);
+    await tapText(tester, places.places.first.name.tr);
+    expect(find.text('Fotoğraf: Deniz, CC BY 4.0'), findsOneWidget);
+    // Testte ağ yoktur; fotoğrafın yerine kategori simgesi gelir.
+    expect(find.byIcon(Icons.restaurant), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Ulaşım'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('24 saat açık'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('saati girilmemiş mekân kapalı görünmez', (tester) async {
     final places = MockPlaceRepository(delay: Duration.zero);
     places.replace(

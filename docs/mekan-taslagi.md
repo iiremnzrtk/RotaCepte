@@ -23,7 +23,7 @@ Fiyat düzeyleri tahmindir; form boş bırakmaya izin vermiyor. Bu işletmelerin
 | Mekân | Kategori | Enlem | Boylam | Fiyat | Adres | Neyi doğrulamalı |
 |---|---|---|---|---|---|---|
 | Bartın Kent Kafe | Gastronomi | 41.63593 | 32.33504 | 1 | Kırtepe Mah. Cumhuriyet Cad. No:1, Bartın | Fiyat düzeyi |
-| Bartın Kent Lokantası | Gastronomi | 41.62895 | 32.336 | 1 | Bartın Merkez | Konum: harita noktası, belediyenin yazdığı yere (Kemer Köprü Mah. Bülent Ecevit Cad., Sosyal Tesisler yanı) yaklaşık 500 m uzak; saatler de çelişiyor |
+| Bartın Kent Lokantası | Gastronomi | 41.62895 | 32.336 | 1 | Bartın Merkez | Fiyat düzeyi |
 | Koza Pide | Gastronomi | 41.62311 | 32.33662 | 2 | Bartın Merkez | Açık adres, fiyat düzeyi |
 | Çınar Balık Restaurant | Gastronomi | 41.74866 | 32.38542 | 2 | Kum Mah., Amasra, Bartın | Açık adres, fiyat düzeyi |
 | Amasra Sofrası | Gastronomi | 41.74829 | 32.38697 | 2 | Kum Mah. General Mithat Ceylan Cad., Amasra, Bartın | Kapı no, fiyat düzeyi |
@@ -35,6 +35,44 @@ Fiyat düzeyleri tahmindir; form boş bırakmaya izin vermiyor. Bu işletmelerin
 | Sokak 12 İnkum | Gastronomi | 41.670037 | 32.228096 | 2 | İskele Mah. 12. Sok., İnkumu, Bartın | Fiyat düzeyi |
 | Kerem'in Yeri Balık Restoran | Gastronomi | 41.670278 | 32.228323 | 2 | İskele Mah. 10. Sok., İnkumu, Bartın | Fiyat düzeyi |
 | İnkum Terrace Otel & Restaurant | Gastronomi | 41.675836 | 32.229292 | 2 | İskele Mah. 2 Orman İçi, İnkumu, Bartın | Fiyat düzeyi |
+
+## Çalışma saatleri
+
+30 Aralık 2026'da bakıldı. Kaynağı yazmayanlar Google Haritalar'dandır. Tatil günlerinde ve kışın değişebilir.
+
+| Mekân | Saat | Not |
+|---|---|---|
+| Amasra Kalesi, Kemere Köprüsü, Kuşkayası Yol Anıtı, Güzelcehisar Lav Sütunları, Ulukaya Şelalesi | 24 saat | |
+| Bartın Kent Müzesi | 10:00-18:00 | Pazartesi kapalı |
+| Bartın Kent Kafe | 10:00-23:00 | Pazartesi kapalı |
+| Bartın Kent Lokantası | 12:00-15:00 | Hafta sonu kapalı. Kaynak: [belediye](https://bartin.bel.tr/ilk-proje-hayata-gecirildi) |
+| Koza Pide | 08:00-22:30 | Google'da aynı noktada "Koza Restaurant" adıyla kayıtlı |
+| Çınar Balık Restaurant | 11:00-23:00 | |
+| Amasra Sofrası | 08:00-00:00 | |
+| Tarihi Kemer Hamamı | 06:30-23:30 | Google'da aynı yerde "Tarihi Şehir Hamamı" (Hamam Cad. No:5) adıyla kayıtlı |
+| Umut Cafe | 08:00-02:00 | Cumartesi 03:00'e kadar. Google'da "İnkumut" adıyla kayıtlı |
+| Nero Chocolate İnkum | 24 saat | |
+| Sokak 12 İnkum | 10:00-01:00 | |
+| Kerem'in Yeri Balık Restoran | 14:00-01:30 | |
+| İnkumu Plajı, Özer Kuaför, Goldbeans İnkumu, İnkum Terrace | Bulunamadı | İşletmeye sorulmalı |
+
+Kuşkayası Yol Anıtı'nın Google'daki noktası (41.718223, 32.363247) bizimkinden yaklaşık 950 m uzak; doğrusu kontrol edilmeli.
+
+## Kapak fotoğrafları
+
+Google Haritalar ve işletme sayfalarındaki fotoğraflar sahiplerinin izni olmadan kullanılamaz. Aşağıdakiler Wikimedia Commons'tandır; sahibinin adı ve lisansı gösterilmek zorundadır. Bunun için kapak adresinin sonuna `#Ad, lisans, Wikimedia Commons` yazılır, uygulama bunu fotoğrafın altında gösterir.
+
+| Mekân | Dosya | Sahibi | Lisans |
+|---|---|---|---|
+| Amasra Kalesi | [Amasra, Turkey, Castle, view from the island](https://commons.wikimedia.org/wiki/File:Amasra,_Turkey,_Castle,_view_from_the_island.jpg) | Babbsack | CC BY-SA 3.0 |
+| Kemere Köprüsü | [Kemere Köprüsü 2025-05-11](https://commons.wikimedia.org/wiki/File:Kemere_Köprüsü_2025-05-11_15.17.22_1793978957.jpg) | Mushat29 | CC BY-SA 4.0 |
+| Kuşkayası Yol Anıtı | [Birds-Rock-Road-Monument](https://commons.wikimedia.org/wiki/File:Amasra_-_Birds-Rock-Road-Monument.jpg) | Tony f | CC BY-SA 3.0 |
+| Güzelcehisar Lav Sütunları | [Güzelcehisar Basalt Columns](https://commons.wikimedia.org/wiki/File:Güzelcehisar_Basalt_Columns.jpg) | Eliff.ozcelkk | CC BY-SA 4.0 |
+| İnkumu Plajı | [İnkumu beach, in 2006](https://commons.wikimedia.org/wiki/File:İnkumu_beach,_in_2006.jpg) | B@ni | CC BY 2.0 |
+| Ulukaya Şelalesi | [Kuredag](https://commons.wikimedia.org/wiki/File:Kuredag.jpg) | Maedeh.bon | CC BY-SA 4.0 |
+| Bartın Kent Müzesi | [Bartın Kent Müzesi 2021-06-02](https://commons.wikimedia.org/wiki/File:Bartın_Kent_Müzesi_2021-06-02_21.18.53_1791551740.jpg) | Necmettin Sobutay | CC BY-SA 4.0 |
+
+İşletmelerin serbest lisanslı fotoğrafı bulunamadı. Ekip kendisi çekebilir ya da işletmeden yazılı izinle alabilir.
 
 ## İnkumu: açık olduğu doğrulanamayan kafeler
 
@@ -60,7 +98,7 @@ Rehberlerde adı geçiyor, ama güncel olduklarını gösteren bir iz bulunamad�
 ## Ekibin bulması gereken
 
 - **Kişisel Bakım:** Yalnızca 2 yer var. Bildiğiniz işletmeleri ekleyin.
-- **Çalışma saatleri:** Yönetici formunda bu alan yok; saatleri mekânın işletme sahibi hesabı girer.
+- **Çalışma saatleri:** Yönetici, mekânı düzenle ekranındaki "Çalışma saatlerini ve spesiyalleri düzenle" düğmesinden girer. Bulunamayan 4 yerin saati sorulmalı.
 
 ## Kaynaklar
 

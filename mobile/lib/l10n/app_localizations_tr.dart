@@ -155,6 +155,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get closed => 'Kapalı';
 
   @override
+  String get openAllDay => '24 saat açık';
+
+  @override
+  String photoCredit(String credit) {
+    return 'Fotoğraf: $credit';
+  }
+
+  @override
   String get free => 'Ücretsiz';
 
   @override
@@ -734,6 +742,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get saveHours => 'Saatleri kaydet';
+
+  @override
+  String get copyMondayHours => 'Pazartesi saatlerini her güne uygula';
+
+  @override
+  String get editHours => 'Çalışma saatlerini ve spesiyalleri düzenle';
 
   @override
   String get specialsEmpty => 'Henüz spesiyal yok.';
