@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../assistant/data/voice.dart';
 import '../discover/data/place.dart';
 import '../offline/offline_controller.dart';
 import 'guide_narration.dart';
@@ -91,6 +92,13 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
   final _subscriptions = <StreamSubscription<void>>[];
   int _request = 0;
 
+  /// API açıklamayı Türkçe tutar.
+  static const _descriptionLanguage = 'tr';
+
+  /// Cihaz sesi okuyor.
+  bool _speaking = false;
+  SpeechOutput? _speech;
+
   @override
   GuidePlaybackState build() {
     ref.onDispose(_release);
@@ -113,9 +121,19 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
       if (!ref.mounted || request != _request) return;
       final narration = ref.read(guideNarrationProvider);
       if (source == null && narration != null) {
+        final language = ref.read(guideLanguageProvider);
+        if (language == _descriptionLanguage && await _speak(place, request)) return;
+        if (!ref.mounted || request != _request) return;
         _silence();
         state = GuidePlaybackState(placeId: place.id, preparing: true);
-        source = await narration.prepare(place.id, language: ref.read(guideLanguageProvider));
+        try {
+          source = await narration.prepare(place.id, language: language);
+        } catch (_) {
+          // Çevrilmiş kayıt hazırlanamazsa eldeki Türkçe açıklama okunur.
+          if (!ref.mounted || request != _request) return;
+          if (language != _descriptionLanguage && await _speak(place, request)) return;
+          rethrow;
+        }
         if (!ref.mounted || request != _request) return;
       }
       source ??= place.audioGuideUrl;
@@ -144,6 +162,30 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
     }
   }
 
+  /// Mekânın kendi açıklamasını cihazın sesiyle okur. Açıklama ya da ses yoksa
+  /// `false`; o zaman kaydı sunucu hazırlar.
+  Future<bool> _speak(Place place, int request) async {
+    final text = place.description.tr.trim();
+    if (text.isEmpty || place.audioGuideUrl != null) return false;
+    _silence();
+    state = GuidePlaybackState(placeId: place.id, playing: true);
+    final speech = ref.read(speechOutputProvider);
+    _speech = speech;
+    _speaking = true;
+    _tick(from: Duration.zero);
+    try {
+      await speech.speak(text, language: _descriptionLanguage);
+    } catch (_) {
+      if (ref.mounted && request == _request) _release();
+      return false;
+    }
+    if (ref.mounted && request == _request) {
+      _release();
+      state = const GuidePlaybackState();
+    }
+    return true;
+  }
+
   Future<void> pause() async {
     _request++;
     _preview?.cancel();
@@ -152,6 +194,12 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
       return;
     }
     if (!state.playing) return;
+    if (_speaking) {
+      // Cihaz sesi kaldığı yerden sürdürülemez, yeniden başlar.
+      _release();
+      state = const GuidePlaybackState();
+      return;
+    }
     state = state.copyWith(playing: false);
     if (_subscriptions.isNotEmpty) await ref.read(guideAudioProvider).pause();
   }
@@ -187,10 +235,16 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
     _silence();
     final start = resuming && state.position < total ? state.position : Duration.zero;
     state = GuidePlaybackState(placeId: place.id, playing: true, position: start, total: total);
+    _tick(from: start, total: total);
+  }
+
+  void _tick({required Duration from, Duration? total}) {
+    var position = from;
     _preview = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final position = state.position + const Duration(seconds: 1);
-      if (position >= total) timer.cancel();
-      state = state.copyWith(position: position, playing: position < total);
+      position += const Duration(seconds: 1);
+      final playing = total == null || position < total;
+      if (!playing) timer.cancel();
+      state = state.copyWith(position: position, playing: playing);
     });
   }
 
@@ -202,6 +256,10 @@ class GuidePlayback extends Notifier<GuidePlaybackState> {
 
   void _release() {
     _preview?.cancel();
+    if (_speaking) {
+      _speaking = false;
+      unawaited(_speech?.stop());
+    }
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
     }

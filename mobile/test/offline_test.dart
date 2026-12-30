@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:rotacepte/features/assistant/data/voice.dart';
 import 'package:rotacepte/features/discover/data/mock_places.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/data/place_repository.dart';
@@ -81,6 +82,7 @@ void main() {
           placeRepositoryProvider.overrideWithValue(places),
           mapRegionDownloaderProvider.overrideWithValue(regions),
           guideAudioProvider.overrideWithValue(audio),
+          speechOutputProvider.overrideWithValue(FakeSpeech()..available = false),
           guideNarrationProvider.overrideWithValue(narration),
           guideLanguageProvider.overrideWithValue('en'),
         ],

@@ -74,6 +74,21 @@ Google Haritalar ve işletme sayfalarındaki fotoğraflar sahiplerinin izni olma
 
 İşletmelerin serbest lisanslı fotoğrafı bulunamadı. Ekip kendisi çekebilir ya da işletmeden yazılı izinle alabilir.
 
+## Sesli rehber metinleri
+
+Sesli rehber, mekânın açıklamasını telefonun ya da tarayıcının Türkçe sesiyle okur. Metni değiştirmek için mekânın açıklaması düzenlenir. Kısaltma ve simge kullanılmamalı, sesli okunurken bozulur.
+
+| Mekân | Metin | Kaynak |
+|---|---|---|
+| Amasra Kalesi | Amasra Kalesi'nin temelleri Roma dönemine uzanır. Kaleyi sonraki yüzyıllarda Bizanslılar, Cenevizliler ve Osmanlılar onarıp kullandı. Fatih Sultan Mehmet, Amasra'yı 1460 yılında Osmanlı topraklarına kattı. Kale, Sormagir ve Zindan adlı iki bölümden oluşur ve 2013 yılından beri UNESCO Dünya Mirası Geçici Listesi'ndedir. | [Vikipedi](https://tr.wikipedia.org/wiki/Amasra_Kalesi), [Amasra](https://tr.wikipedia.org/wiki/Amasra) |
+| Kemere Köprüsü | Kemere Köprüsü, Amasra Kalesi'nin iki bölümünü, yani yarımadayı ve Boztepe'yi birbirine bağlar. Roma döneminde yapılan köprü, Bizans döneminde sekizinci ve dokuzuncu yüzyıllarda onarıldı. Tek kemerli taş köprü yaklaşık 27 metre uzunluğundadır. Son büyük onarımı 2014 yılında tamamlandı. | [Vikipedi](https://tr.wikipedia.org/wiki/Kemere_Köprüsü) |
+| Kuşkayası Yol Anıtı | Kuşkayası Yol Anıtı, birinci yüzyılda Roma İmparatoru Claudius döneminde yapıldı. Anıtı, bölgenin valisi Gaius Julius Aquila, kendi parasıyla imparatorun anısına yaptırdı. Kayaya bir insan figürü, Roma'nın gücünü simgeleyen bir kartal ve iki yazıt oyulmuştur. Burası aynı zamanda Roma yolundan geçenler için bir dinlenme yeriydi. Amasra'ya yaklaşık 4 kilometre uzaklıktadır. | [İl Kültür Müdürlüğü](https://bartin.ktb.gov.tr/TR-69020/kus-kayasi-yol-aniti.html) |
+| Güzelcehisar Lav Sütunları | Güzelcehisar Lav Sütunları'nın yaklaşık 80 milyon yıllık olduğu tahmin ediliyor. Sütunlar, soğuyan lavların çatlamasıyla oluştu. Kumsalın batı ucundan başlayan kayalıklar, denizden bir duvar gibi yükselir. Bartın merkezine yaklaşık 17 kilometre uzaklıktadır. | [İl Kültür Müdürlüğü](https://bartin.ktb.gov.tr/TR-69018/guzelcehisar-lav-sutunlari.html) |
+| Ulukaya Şelalesi | Ulukaya Şelalesi, Ulus ilçesine 17 kilometre uzaklıktaki Ulukaya Kanyonu'ndadır. Su, kayadaki geniş bir oyuktan çıkar ve yaklaşık 20 metre yükseklikten dökülür. Kanyon yaklaşık bir kilometre uzunluğundadır. | [İl Kültür Müdürlüğü](https://bartin.ktb.gov.tr/TR-69026/selaleler.html). Eski açıklamadaki 10 metre, kaya oyuğunun genişliğiydi |
+| Bartın Kent Müzesi | Bartın Kent Müzesi, 1885 yılında okul olarak yapılan tarihi bir binadadır. Bina daha sonra uzun yıllar belediye binası olarak kullanıldı ve 2018 yılında müze olarak açıldı. İki katlı müzede kentin tarihi, denizciliği, el sanatları ve günlük yaşamı anlatılır. Sergilenen eşyaların çoğunu Bartınlılar bağışladı. | [KÜRE Ansiklopedi](https://kureansiklopedi.com/tr/detay/bartin-kent-muzesi-70c14). Tek kaynak, yapay zekâ destekli; müzeye sorulmalı |
+
+İnkumu Plajı'nın eski kısa açıklaması kalır; ek bilgi doğrulanamadı.
+
 ## İnkumu: açık olduğu doğrulanamayan kafeler
 
 Rehberlerde adı geçiyor, ama güncel olduklarını gösteren bir iz bulunamadı. Siteye girilmediler. Açık olanları işaretleyin.
