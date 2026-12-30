@@ -216,6 +216,16 @@ void main() {
     expect(hours[2]!.label, '11:00 – 23:00');
     expect(find.text('Kaydedildi.'), findsOneWidget);
 
+    await tester.ensureVisible(find.widgetWithText(SwitchListTile, 'Pazartesi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Pazartesi'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Pazartesi saatlerini her güne uygula');
+    await tapText(tester, 'Saatleri kaydet');
+    final everyDay = places.places.first.hours;
+    expect(everyDay.keys, hasLength(7));
+    expect(everyDay.values.map((hours) => hours.label).toSet(), {everyDay[1]!.label});
+
     await tapText(tester, 'Spesiyal ekle');
     await tapText(tester, 'Spesiyalleri kaydet');
     expect(find.text('Bu alanı doldur.'), findsOneWidget);

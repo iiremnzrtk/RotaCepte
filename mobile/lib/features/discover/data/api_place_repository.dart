@@ -81,7 +81,14 @@ class ApiPlaceRepository implements PlaceRepository {
       ],
       transit: [for (final line in _list(json['ulasim_hatlari'])) _stop(line)],
       audioGuideUrl: audio == null || audio.isEmpty ? null : _baseUrl.resolve(audio),
+      coverUrl: _photo(json['kapak_foto_url'] as String?),
     );
+  }
+
+  /// Bozuk adres mekânı gizlemesin diye yok sayılır.
+  static Uri? _photo(String? url) {
+    final uri = Uri.tryParse(url ?? '');
+    return uri != null && uri.isScheme('https') ? uri : null;
   }
 
   static TransitStop _stop(Map<String, dynamic> json) => TransitStop(

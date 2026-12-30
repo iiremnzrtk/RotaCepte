@@ -12,6 +12,7 @@ import '../../reviews/widgets/reviews_section.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
+import '../widgets/place_cover.dart';
 import '../widgets/place_labels.dart';
 import '../widgets/transit_stop_tile.dart';
 
@@ -59,16 +60,18 @@ class _Details extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final language = Localizations.localeOf(context).languageCode;
-    final style = place.category.style;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
-        Container(
-          height: 160,
-          decoration: BoxDecoration(color: style.tint, borderRadius: BorderRadius.circular(16)),
-          child: Icon(style.icon, size: 56, color: style.color),
-        ),
+        PlaceCover(place, height: 160, iconSize: 56, radius: 16),
+        if (place.coverCredit.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.photoCredit(place.coverCredit),
+            style: text.bodySmall?.copyWith(color: AppColors.muted),
+          ),
+        ],
         const SizedBox(height: 20),
         Semantics(header: true, child: Text(place.name.of(language), style: text.headlineSmall)),
         const SizedBox(height: 4),
@@ -137,7 +140,7 @@ class _HoursTable extends StatelessWidget {
         for (var day = 1; day <= 7; day++)
           _LabelledRow(
             label: names[day - 1],
-            value: place.hours[day]?.label ?? l10n.closed,
+            value: place.hours[day]?.text(l10n) ?? l10n.closed,
             emphasized: day == today,
           ),
       ],

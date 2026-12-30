@@ -30,6 +30,8 @@ class OpeningHours {
   final int openMinute;
   final int closeMinute;
 
+  bool get allDay => openMinute == closeMinute;
+
   bool get crossesMidnight => closeMinute <= openMinute;
 
   String get label => '${_format(openMinute)} – ${_format(closeMinute)}';
@@ -117,6 +119,7 @@ class Place {
     this.transit = const [],
     this.audioGuide,
     this.audioGuideUrl,
+    this.coverUrl,
   });
 
   factory Place.fromJson(Map<String, dynamic> json) => Place(
@@ -151,6 +154,10 @@ class Place {
       final String url => Uri.parse(url),
       _ => null,
     },
+    coverUrl: switch (json['coverUrl']) {
+      final String url => Uri.parse(url),
+      _ => null,
+    },
   );
 
   final String id;
@@ -182,6 +189,11 @@ class Place {
   /// Ses kaydının adresi; kayıt henüz yoksa `null`.
   final Uri? audioGuideUrl;
 
+  /// Kapak fotoğrafı; `#` sonrasında fotoğrafın sahibi ve lisansı yazar.
+  final Uri? coverUrl;
+
+  String get coverCredit => Uri.decodeComponent(coverUrl?.fragment ?? '');
+
   Place copyWith({
     LocalizedText? name,
     PlaceCategory? category,
@@ -209,6 +221,7 @@ class Place {
     transit: transit ?? this.transit,
     audioGuide: audioGuide,
     audioGuideUrl: audioGuideUrl,
+    coverUrl: coverUrl,
   );
 
   bool get hasAudioGuide => audioGuide != null || audioGuideUrl != null;
@@ -233,6 +246,7 @@ class Place {
     'transit': [for (final stop in transit) stop.toJson()],
     'audioGuideSeconds': audioGuide?.inSeconds,
     'audioGuideUrl': audioGuideUrl?.toString(),
+    'coverUrl': coverUrl?.toString(),
   };
 
   bool isOpenAt(DateTime time) {

@@ -13,7 +13,7 @@ import '../reviews/widgets/reviews_section.dart';
 import 'data/business_repository.dart';
 import 'manage_providers.dart';
 
-/// Tek mekânın çalışma saatleri, spesiyalleri ve yorum yanıtları.
+/// Tek mekânın çalışma saatleri, spesiyalleri ve yorum yanıtları. Yönetici de açar.
 class BusinessPlaceScreen extends ConsumerWidget {
   const BusinessPlaceScreen({required this.placeId, super.key});
 
@@ -121,6 +121,13 @@ class _HoursEditorState extends ConsumerState<_HoursEditor> with FormSubmit, _Pl
     );
   }
 
+  void _copyMonday() => setState(() {
+    for (var day = 2; day <= 7; day++) {
+      _open.add(day);
+      _hours[day] = _hours[1]!;
+    }
+  });
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -132,7 +139,7 @@ class _HoursEditorState extends ConsumerState<_HoursEditor> with FormSubmit, _Pl
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(names[day - 1]),
-            subtitle: Text(_open.contains(day) ? _hours[day]!.label : l10n.closed),
+            subtitle: Text(_open.contains(day) ? _hours[day]!.text(l10n) : l10n.closed),
             value: _open.contains(day),
             onChanged: busy
                 ? null
@@ -150,6 +157,11 @@ class _HoursEditorState extends ConsumerState<_HoursEditor> with FormSubmit, _Pl
                   onPressed: busy ? null : () => _pick(day, opening: false),
                   child: Text(l10n.closesAt, semanticsLabel: '${names[day - 1]}, ${l10n.closesAt}'),
                 ),
+                if (day == 1)
+                  TextButton(
+                    onPressed: busy ? null : _copyMonday,
+                    child: Text(l10n.copyMondayHours),
+                  ),
               ],
             ),
         ],

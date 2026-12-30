@@ -278,6 +278,9 @@ void main() {
     expect(redirect('/admin', UserRole.business), Routes.home);
     expect(redirect('/admin/place/3', UserRole.tourist), Routes.home);
     expect(redirect('/admin/new', UserRole.admin), isNull);
+    expect(redirect('/business/3', UserRole.admin), isNull);
+    expect(redirect('/business', UserRole.admin), Routes.home);
+    expect(redirect('/business/3', UserRole.tourist), Routes.home);
     expect(
       resolveRedirect(location: '/business', hasLocale: true, session: const GuestSession()),
       Routes.home,
