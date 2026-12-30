@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)
     jwt_sure_dakika: int = Field(default=1440, gt=0)
 
+    # Tarayıcıdan erişebilecek site adresleri, virgülle ayrılır. Boşsa CORS kapalıdır.
+    cors_kaynaklari: str = ""
+
     # Boşsa /ai uç noktaları 503 döner.
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-2.5-flash"

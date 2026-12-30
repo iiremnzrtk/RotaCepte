@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/server_wait.dart';
 import '../../map/map_providers.dart';
 import '../../reviews/reviews_controller.dart';
 import '../../reviews/widgets/reviews_section.dart';
@@ -12,6 +13,7 @@ import '../data/place.dart';
 import '../data/place_insights.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
+import '../widgets/place_cover.dart';
 import '../widgets/place_labels.dart';
 import '../widgets/transit_stop_tile.dart';
 
@@ -42,7 +44,7 @@ class PlaceDetailScreen extends ConsumerWidget {
               child: detail.hasError
                   ? Text(l10n.loadError)
                   : detail.isLoading
-                  ? const CircularProgressIndicator()
+                  ? const ServerLoading()
                   : Text(l10n.placeNotFound),
             ),
     );
@@ -70,6 +72,13 @@ class _Details extends StatelessWidget {
           borderRadius: 16,
           iconSize: 56,
         ),
+        if (place.coverCredit.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.photoCredit(place.coverCredit),
+            style: text.bodySmall?.copyWith(color: AppColors.muted),
+          ),
+        ],
         const SizedBox(height: 20),
         Semantics(header: true, child: Text(place.name.of(language), style: text.headlineSmall)),
         const SizedBox(height: 4),
@@ -78,14 +87,10 @@ class _Details extends StatelessWidget {
         PlaceFacts(place),
         const SizedBox(height: 16),
         Text(place.description.of(language), style: text.bodyLarge),
-        if (place.hasAudioGuide || place.category == PlaceCategory.sights) ...[
-          const SizedBox(height: 20),
-          AudioGuideControl(place: place),
-        ],
+        AudioGuideSection(place: place, topSpacing: 20),
         _SectionTitle(l10n.openingHours),
         OpenStatus(place),
-        const SizedBox(height: 8),
-        _HoursTable(place),
+        if (place.hoursKnown) ...[const SizedBox(height: 8), _HoursTable(place)],
         if (place.specials.isNotEmpty) ...[
           _SectionTitle(l10n.specials),
           for (final special in place.specials)
@@ -230,7 +235,7 @@ class _HoursTable extends StatelessWidget {
         for (var day = 1; day <= 7; day++)
           _LabelledRow(
             label: names[day - 1],
-            value: place.hours[day]?.label ?? l10n.closed,
+            value: place.hours[day]?.text(l10n) ?? l10n.closed,
             emphasized: day == today,
           ),
       ],

@@ -85,11 +85,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kvkkTitle => 'KVKK Aydınlatma Metni';
 
   @override
-  String get kvkkDraft => 'Taslak. Kesin metin yayımlanmadan önce eklenecek.';
-
-  @override
   String get kvkkBody =>
-      'Hesabını oluşturmak için adını, e-postanı ve dil tercihini işleriz. Parolan okunabilir biçimde saklanmaz.\n\nKonumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\nAI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama ses kaydını saklamaz.\n\nYazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\nHesabını Profil ekranından istediğin zaman silebilirsin.';
+      'Veri sorumlusu: RotaCepte Proje Ekibi\n\n## 1. İşlenen kişisel veriler\n\n• Kimlik ve iletişim bilgileri: Ad soyad, e-posta adresi, tercih edilen uygulama dili.\n\n• Kullanım bilgileri: Seçilen ilgi alanları, oluşturulan seyahat rotaları, mekân puanları, yorumlar ve yüklenen yorum fotoğrafları.\n\n• İşlem güvenliği bilgileri: Oturum belirteçleri, KVKK onay tarihi ve kayıt tarihi.\n\n## 2. İşlenme amaçları\n\n• Kişiselleştirilmiş seyahat rotası ve çok dilli sesli rehber hizmeti sunmak.\n\n• Kullanıcı yorumlarını, puanlamalarını ve içerik güvenliği raporlarını yönetmek.\n\n• Yasal yükümlülükler ve bilgi güvenliği süreçlerini yürütmek.\n\n## 3. Aktarım ve saklama\n\n• Parolan okunabilir biçimde saklanmaz, Argon2 algoritmasıyla özetlenir.\n\n• Yorum fotoğrafları yalnızca sen yüklersen saklanır.\n\n• Yazdığın yorumlar, verdiğin puanlar ve eklediğin fotoğraflar uygulamayı kullanan herkese görünür. Yorumunu istediğin zaman silebilirsin.\n\n## 4. Konum ve yapay zekâ\n\n• Konumun yalnızca yakınındaki mekânları ve sesli rehberi önermek için anlık kullanılır. Geçmiş konumların kaydedilmez.\n\n• Gezi tercihlerin, AI asistana yazdıkların ve ses kaydın, yanıt üretmek için Google Gemini servisine gönderilir. Uygulama bunlara adını ve e-postanı eklemez, ses kaydını saklamaz.\n\n## 5. Hakların ve veri silme (KVKK Madde 11)\n\nHesabını Profil ekranından istediğin zaman kalıcı olarak silebilirsin. Hesabınla birlikte şunlar da silinir:\n\n• Bütün seyahat rotaların\n\n• Bütün yorumların ve bildirimlerin\n\n• Yüklediğin bütün yorum fotoğrafları\n\nYorum yazdığın mekânların puanları yeniden hesaplanır.';
 
   @override
   String get tabDiscover => 'Keşfet';
@@ -143,13 +140,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get retry => 'Yeniden dene';
 
   @override
+  String get serverWaking => 'Sunucu uyanıyor. İlk açılış bir dakika kadar sürebilir.';
+
+  @override
   String get openNow => 'Şu an açık';
 
   @override
   String get closedNow => 'Şu an kapalı';
 
   @override
+  String get hoursUnknown => 'Çalışma saati bilinmiyor';
+
+  @override
   String get closed => 'Kapalı';
+
+  @override
+  String get openAllDay => '24 saat açık';
+
+  @override
+  String photoCredit(String credit) {
+    return 'Fotoğraf: $credit';
+  }
 
   @override
   String get free => 'Ücretsiz';
@@ -177,6 +188,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get audioGuide => 'Sesli rehber';
+
+  @override
+  String get audioPreparing => 'Anlatım hazırlanıyor. İlk seferde biraz sürebilir.';
 
   @override
   String get audioSample => 'Önizleme: anlatım kaydı henüz eklenmedi.';
@@ -271,7 +285,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nearbyGuideBody =>
-      'Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.';
+      'Tarihi ve kültürel yerlere yaklaşınca haber verir, varsa anlatımı başlatır.';
 
   @override
   String nearbyTitle(String place) {
@@ -728,6 +742,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get saveHours => 'Saatleri kaydet';
+
+  @override
+  String get copyMondayHours => 'Pazartesi saatlerini her güne uygula';
+
+  @override
+  String get editHours => 'Çalışma saatlerini ve spesiyalleri düzenle';
 
   @override
   String get specialsEmpty => 'Henüz spesiyal yok.';

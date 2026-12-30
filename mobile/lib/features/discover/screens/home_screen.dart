@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/server_wait.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
 import '../widgets/place_card.dart';
@@ -51,8 +52,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: CustomScrollView(
                 slivers: [
                   const SliverToBoxAdapter(child: _CategoryBar()),
-                  const SliverToBoxAdapter(child: _DistrictBar()),
-                  SliverToBoxAdapter(child: _SeasonalBanner()),
+                  if (places.hasValue) const SliverToBoxAdapter(child: _DistrictBar()),
             ...switch (places) {
               AsyncValue(value: final items?) when items.isNotEmpty => _results(items, l10n),
               AsyncValue(hasValue: true) => [
@@ -75,9 +75,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
               _ => const [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Center(child: CircularProgressIndicator()),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 32),
+                    child: Center(child: ServerLoading()),
+                  ),
                 ),
               ],
             },
@@ -96,9 +98,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(
-            header: true,
-            child: Text(l10n.homeTitle, style: Theme.of(context).textTheme.headlineMedium),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(l10n.homeTitle, style: Theme.of(context).textTheme.headlineMedium),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Mevsim & Fiyat Planı',
+                icon: const Icon(Icons.wb_sunny_outlined, color: AppColors.petrol),
+                onPressed: () => context.push(Routes.seasonal),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
           ValueListenableBuilder(

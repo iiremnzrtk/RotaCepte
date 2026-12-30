@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rotacepte/features/discover/data/place.dart';
+import 'package:rotacepte/features/discover/data/place_repository.dart';
 
 import 'support.dart';
 
@@ -37,6 +39,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Deniz Kaya'), findsOneWidget);
   });
+
+  for (final (locale, open, last, ai) in [
+    ('tr', 'Metni oku', 'Yorum yazdığın mekânların', 'Google Gemini'),
+    ('en', 'Read the notice', 'The ratings of the places', 'Google Gemini'),
+  ]) {
+    testWidgets('KVKK metni büyük yazıda sonuna kadar okunur ($locale)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpApp(tester, locale: locale, textScale: 2);
+      await tapText(tester, locale == 'tr' ? 'Hesabın yok mu? Kayıt ol' : 'No account? Sign up');
+      await tapText(tester, open);
+      expect(find.textContaining('##'), findsNothing);
+      for (final part in [ai, last]) {
+        await tester.scrollUntilVisible(
+          find.textContaining(part),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+      }
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      expect(tester.takeException(), isNull);
+      handle.dispose();
+    });
+  }
 
   testWidgets('geçersiz giriş bilgisi gönderilmez', (tester) async {
     final storage = await pumpApp(tester);
@@ -196,5 +221,52 @@ void main() {
     await tapText(tester, 'Rotayı oluştur');
     expect(find.text('Günlük program'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('kapak fotoğrafı sahibiyle, yüklenmezse simgeyle görünür', (tester) async {
+    final places = MockPlaceRepository(delay: Duration.zero);
+    places.replace(
+      Place.fromJson({
+        ...places.places.first.toJson(),
+        'coverUrl': 'https://foto.example/a.jpg#Deniz, CC BY 4.0',
+        'hours': {
+          for (var day = 1; day <= 7; day++) '$day': [0, 0],
+        },
+      }),
+    );
+    await pumpApp(tester, token: sessionToken, places: places);
+    await tapText(tester, places.places.first.name.tr);
+    expect(find.text('Fotoğraf: Deniz, CC BY 4.0'), findsOneWidget);
+    // Testte ağ yoktur; fotoğrafın yerine kategori simgesi gelir.
+    expect(find.byIcon(Icons.restaurant), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Ulaşım'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('24 saat açık'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('saati girilmemiş mekân kapalı görünmez', (tester) async {
+    final places = MockPlaceRepository(delay: Duration.zero);
+    places.replace(
+      Place.fromJson({
+        ...places.places.first.toJson(),
+        'hours': <String, dynamic>{},
+        'hoursKnown': false,
+      }),
+    );
+    await pumpApp(tester, token: sessionToken, places: places);
+    expect(find.text('Çalışma saati bilinmiyor'), findsOneWidget);
+    await tapText(tester, places.places.first.name.tr);
+    await tester.scrollUntilVisible(
+      find.text('Ulaşım'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Çalışma saati bilinmiyor'), findsOneWidget);
+    expect(find.text('Kapalı'), findsNothing);
+    expect(find.text('Pazartesi'), findsNothing);
   });
 }

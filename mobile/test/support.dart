@@ -16,7 +16,9 @@ import 'package:rotacepte/features/auth/auth_controller.dart';
 import 'package:rotacepte/features/auth/data/auth_repository.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
 import 'package:rotacepte/features/discover/data/place_repository.dart';
+import 'package:rotacepte/features/guide/guide_narration.dart';
 import 'package:rotacepte/features/guide/guide_notifier.dart';
+import 'package:rotacepte/features/guide/guide_playback.dart';
 import 'package:rotacepte/features/location/location_service.dart';
 import 'package:rotacepte/features/manage/data/admin_repository.dart';
 import 'package:rotacepte/features/manage/data/business_repository.dart';
@@ -57,6 +59,8 @@ Future<MemoryTokenStorage> pumpApp(
   MockPlaceRepository? places,
   MockReviewRepository? reviews,
   FakePhotoPicker? photos,
+  FakeNarration? narration,
+  FakeAudio? audio,
 }) async {
   tester.view.physicalSize = const Size(360, 780);
   tester.view.devicePixelRatio = 1;
@@ -105,6 +109,8 @@ Future<MemoryTokenStorage> pumpApp(
         speechOutputProvider.overrideWithValue(speech ?? FakeSpeech()),
         locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
         guideNotifierProvider.overrideWithValue(notifier ?? FakeGuideNotifier()),
+        guideNarrationProvider.overrideWithValue(narration),
+        guideAudioProvider.overrideWithValue(audio ?? FakeAudio()),
         packStoreProvider.overrideWithValue(packStore),
         mapRegionDownloaderProvider.overrideWithValue(FakeMapRegions()),
         cityMapBuilderProvider.overrideWithValue(
@@ -211,6 +217,49 @@ class FakeMapRegions implements MapRegionDownloader {
   Future<void> deleteFor(String routeId) async => deleted.add(routeId);
 }
 
+class FakeAudio implements GuideAudio {
+  final loaded = <Uri>[];
+  final position = StreamController<Duration>.broadcast(sync: true);
+  final done = StreamController<void>.broadcast(sync: true);
+  bool playing = false;
+  bool fail = false;
+
+  @override
+  Future<Duration?> load(Uri source) async {
+    if (fail) throw StateError('bozuk kayıt');
+    loaded.add(source);
+    return const Duration(seconds: 90);
+  }
+
+  @override
+  Future<void> play() async => playing = true;
+  @override
+  Future<void> pause() async => playing = false;
+  @override
+  Future<void> seekToStart() async {}
+  @override
+  Stream<Duration> get positions => position.stream;
+  @override
+  Stream<void> get completed => done.stream;
+  @override
+  Future<void> dispose() async {}
+}
+
+/// Anlatım, [ready] tamamlanınca hazır olur.
+class FakeNarration implements GuideNarration {
+  final asked = <({String placeId, String language})>[];
+  Completer<void>? ready;
+  Object? error;
+
+  @override
+  Future<Uri> prepare(String placeId, {required String language}) async {
+    asked.add((placeId: placeId, language: language));
+    await ready?.future;
+    if (error case final error?) throw error;
+    return Uri.parse('https://api.example/$placeId-$language');
+  }
+}
+
 class FakeRecorder implements VoiceRecorder {
   bool granted = true;
   int cancelled = 0;
@@ -244,7 +293,12 @@ class FakeSpeech implements SpeechOutput {
   }
 
   @override
-  Future<void> stop() async {}
+  Future<void> prepare() async {}
+
+  int stopped = 0;
+
+  @override
+  Future<void> stop() async => stopped++;
 }
 
 /// Dosya sistemi olmadan çalışan depo.

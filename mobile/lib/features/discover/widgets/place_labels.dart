@@ -32,6 +32,10 @@ extension PlaceCategoryUi on PlaceCategory {
   };
 }
 
+extension OpeningHoursUi on OpeningHours {
+  String text(AppLocalizations l10n) => allDay ? l10n.openAllDay : label;
+}
+
 extension PlaceUi on Place {
   String subtitle(AppLocalizations l10n) =>
       district.isEmpty ? category.label(l10n) : '${category.label(l10n)}, $district';
@@ -116,16 +120,19 @@ class OpenStatus extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final now = DateTime.now();
-    final open = place.isOpenAt(now);
     final todayHours = place.hours[now.weekday];
-    final statusText = open ? l10n.openNow : l10n.closedNow;
-    final label = todayHours == null ? statusText : '$statusText · ${todayHours.label}';
+    final (statusText, color) = switch (place) {
+      Place(hoursKnown: false) => (l10n.hoursUnknown, AppColors.muted),
+      _ when place.isOpenAt(now) => (l10n.openNow, AppColors.success),
+      _ => (l10n.closedNow, AppColors.error),
+    };
+    final label = !place.hoursKnown || todayHours == null
+        ? statusText
+        : '$statusText · ${todayHours.label}';
     return Text(
       label,
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: open ? AppColors.success : AppColors.error,
-        fontWeight: FontWeight.w600,
-      ),
+      style: Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: color, fontWeight: FontWeight.w600),
     );
   }
 }
@@ -160,7 +167,7 @@ class PlacePhoto extends StatelessWidget {
       ),
       child: Icon(style.icon, size: iconSize, color: style.color),
     );
-    final path = place.imageUrl;
+    final path = place.imageUrl ?? place.coverUrl?.removeFragment().toString();
     if (path == null || path.isEmpty) return fallback;
 
     final image = path.startsWith('assets/')

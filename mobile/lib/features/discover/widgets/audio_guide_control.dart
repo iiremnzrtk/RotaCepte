@@ -5,10 +5,31 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../assistant/data/voice.dart';
+import '../../guide/guide_narration.dart';
 import '../../guide/guide_playback.dart';
 import '../data/place.dart';
 
-/// Sesli rehber kontrolü. Mekânın kaydı yoksa yalnızca süre ilerler.
+/// Mekânın anlatımı çalınabiliyorsa [AudioGuideControl], yoksa boşluk bırakmaz.
+class AudioGuideSection extends ConsumerWidget {
+  const AudioGuideSection({required this.place, required this.topSpacing, super.key});
+
+  final Place place;
+  final double topSpacing;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!place.hasAudioGuide && !canNarrate(place, ref.watch(guideNarrationProvider))) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: EdgeInsets.only(top: topSpacing),
+      child: AudioGuideControl(key: ValueKey(place.id), place: place),
+    );
+  }
+}
+
+/// Sesli rehber kontrolü. Sahte veride kayıt olmadığından yalnızca süre ilerler.
 class AudioGuideControl extends ConsumerStatefulWidget {
   const AudioGuideControl({required this.place, super.key});
 
@@ -25,6 +46,7 @@ class _AudioGuideControlState extends ConsumerState<AudioGuideControl> {
   void initState() {
     super.initState();
     _playback;
+    ref.read(speechOutputProvider).prepare().ignore();
   }
 
   @override
@@ -59,8 +81,8 @@ class _AudioGuideControlState extends ConsumerState<AudioGuideControl> {
         children: [
           IconButton.filled(
             iconSize: 28,
-            tooltip: current.playing ? l10n.pause : l10n.play,
-            icon: Icon(current.playing ? Icons.pause : Icons.play_arrow),
+            tooltip: current.active ? l10n.pause : l10n.play,
+            icon: Icon(current.active ? Icons.pause : Icons.play_arrow),
             onPressed: () => _playback.toggle(place),
           ),
           const SizedBox(width: 12),
@@ -72,17 +94,21 @@ class _AudioGuideControlState extends ConsumerState<AudioGuideControl> {
                 const SizedBox(height: 8),
                 ExcludeSemantics(
                   child: LinearProgressIndicator(
-                    value: fraction,
+                    value: current.preparing ? null : fraction,
                     backgroundColor: AppColors.surface,
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  total == null
-                      ? _clock(current.position)
-                      : '${_clock(current.position)} / ${_clock(total)}',
-                ),
-                if (place.audioGuideUrl == null) Text(l10n.audioSample, style: text.bodySmall),
+                if (current.preparing)
+                  Semantics(liveRegion: true, child: Text(l10n.audioPreparing))
+                else
+                  Text(
+                    total == null
+                        ? _clock(current.position)
+                        : '${_clock(current.position)} / ${_clock(total)}',
+                  ),
+                if (!canNarrate(place, ref.watch(guideNarrationProvider)))
+                  Text(l10n.audioSample, style: text.bodySmall),
                 if (current.failed)
                   Semantics(liveRegion: true, child: Text(l10n.audioFailed, style: text.bodySmall)),
               ],

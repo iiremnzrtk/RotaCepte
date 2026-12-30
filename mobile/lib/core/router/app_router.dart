@@ -22,6 +22,7 @@ import '../../features/planner/route_screen.dart';
 import '../../features/planner/seasonal_plan_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/shell/app_shell.dart';
+import '../../shared/server_wait.dart';
 import '../settings/locale_controller.dart';
 
 abstract final class Routes {
@@ -78,7 +79,10 @@ String? resolveRedirect({
 /// Yönetim ekranları yalnızca kendi rolüne açılır; asıl denetim sunucudadır.
 bool _allowed(String location, UserRole? role) {
   bool under(String root) => location == root || location.startsWith('$root/');
-  if (under(Routes.business)) return role == UserRole.business;
+  if (under(Routes.business)) {
+    // Yönetici mekân listesine /admin'den ulaşır, tek mekânın saatlerini buradan düzenler.
+    return role == UserRole.business || role == UserRole.admin && location != Routes.business;
+  }
   if (under(Routes.admin)) return role == UserRole.admin;
   return true;
 }
@@ -105,7 +109,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: Routes.splash,
-        builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (_, _) => const Scaffold(body: ServerLoading()),
       ),
       GoRoute(path: Routes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),

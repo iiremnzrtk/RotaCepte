@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../../core/config/app_config.dart';
 import '../../../core/geo/geo_point.dart';
 import 'place.dart';
 import 'place_repository.dart';
@@ -11,7 +12,6 @@ class ApiPlaceRepository implements PlaceRepository {
   const ApiPlaceRepository(this._baseUrl, this._client);
 
   static const _pageSize = 100;
-  static const _timeout = Duration(seconds: 8);
 
   final Uri _baseUrl;
   final http.Client _client;
@@ -37,7 +37,7 @@ class ApiPlaceRepository implements PlaceRepository {
   Future<Map<String, dynamic>?> _get(String path, [Map<String, String>? query]) async {
     final base = _baseUrl.toString().replaceFirst(RegExp(r'/+$'), '');
     final uri = Uri.parse('$base/$path').replace(queryParameters: query);
-    final response = await _client.get(uri).timeout(_timeout);
+    final response = await _client.get(uri).timeout(serverTimeout);
     if (response.statusCode == 404) return null;
     if (response.statusCode != 200) {
       throw http.ClientException('HTTP ${response.statusCode}', uri);
@@ -70,6 +70,7 @@ class ApiPlaceRepository implements PlaceRepository {
               _minutes(day['kapanis'] as String),
             ),
       },
+      hoursKnown: _list(json['calisma_saatleri']).isNotEmpty,
       specials: [
         for (final item in _list(json['spesiyaller']))
           Special(
@@ -80,7 +81,14 @@ class ApiPlaceRepository implements PlaceRepository {
       ],
       transit: [for (final line in _list(json['ulasim_hatlari'])) _stop(line)],
       audioGuideUrl: audio == null || audio.isEmpty ? null : _baseUrl.resolve(audio),
+      coverUrl: _photo(json['kapak_foto_url'] as String?),
     );
+  }
+
+  /// Bozuk adres mekânı gizlemesin diye yok sayılır.
+  static Uri? _photo(String? url) {
+    final uri = Uri.tryParse(url ?? '');
+    return uri != null && uri.isScheme('https') ? uri : null;
   }
 
   static TransitStop _stop(Map<String, dynamic> json) => TransitStop(

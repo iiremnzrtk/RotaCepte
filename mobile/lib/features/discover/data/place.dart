@@ -30,6 +30,8 @@ class OpeningHours {
   final int openMinute;
   final int closeMinute;
 
+  bool get allDay => openMinute == closeMinute;
+
   bool get crossesMidnight => closeMinute <= openMinute;
 
   String get label => '${_format(openMinute)} – ${_format(closeMinute)}';
@@ -111,12 +113,14 @@ class Place {
     required this.priceLevel,
     required this.location,
     required this.hours,
+    this.hoursKnown = true,
     this.distanceMeters,
     this.specials = const [],
     this.transit = const [],
     this.audioGuide,
     this.audioGuideUrl,
     this.imageUrl,
+    this.coverUrl,
   });
 
   factory Place.fromJson(Map<String, dynamic> json) => Place(
@@ -134,6 +138,7 @@ class Place {
       for (final MapEntry(:key, :value) in (json['hours'] as Map<String, dynamic>).entries)
         int.parse(key): OpeningHours((value as List<dynamic>)[0] as int, value[1] as int),
     },
+    hoursKnown: json['hoursKnown'] as bool? ?? true,
     specials: [
       for (final item in json['specials'] as List<dynamic>)
         Special.fromJson(item as Map<String, dynamic>),
@@ -151,6 +156,10 @@ class Place {
       _ => null,
     },
     imageUrl: json['imageUrl'] as String?,
+    coverUrl: switch (json['coverUrl']) {
+      final String url => Uri.parse(url),
+      _ => null,
+    },
   );
 
   final String id;
@@ -170,6 +179,9 @@ class Place {
 
   /// Anahtar [DateTime.weekday] (1 = pazartesi). Olmayan gün kapalıdır.
   final Map<int, OpeningHours> hours;
+
+  /// Saat hiç girilmemişse `false`; o zaman boş [hours] kapalı demek değildir.
+  final bool hoursKnown;
   final List<Special> specials;
   final List<TransitStop> transit;
 
@@ -181,6 +193,11 @@ class Place {
 
   /// Mekân görseli (yerel asset yolu veya ağ adresi).
   final String? imageUrl;
+
+  /// Kapak fotoğrafı; `#` sonrasında fotoğrafın sahibi ve lisansı yazar.
+  final Uri? coverUrl;
+
+  String get coverCredit => Uri.decodeComponent(coverUrl?.fragment ?? '');
 
   Place copyWith({
     LocalizedText? name,
@@ -204,11 +221,13 @@ class Place {
     distanceMeters: distanceMeters,
     location: location ?? this.location,
     hours: hours ?? this.hours,
+    hoursKnown: hours != null || hoursKnown,
     specials: specials ?? this.specials,
     transit: transit ?? this.transit,
     audioGuide: audioGuide,
     audioGuideUrl: audioGuideUrl,
     imageUrl: imageUrl,
+    coverUrl: coverUrl,
   );
 
   bool get hasAudioGuide => audioGuide != null || audioGuideUrl != null;
@@ -228,11 +247,13 @@ class Place {
       for (final MapEntry(:key, :value) in hours.entries)
         '$key': [value.openMinute, value.closeMinute],
     },
+    'hoursKnown': hoursKnown,
     'specials': [for (final special in specials) special.toJson()],
     'transit': [for (final stop in transit) stop.toJson()],
     'audioGuideSeconds': audioGuide?.inSeconds,
     'audioGuideUrl': audioGuideUrl?.toString(),
     if (imageUrl != null) 'imageUrl': imageUrl,
+    'coverUrl': coverUrl?.toString(),
   };
 
   bool isOpenAt(DateTime time) {

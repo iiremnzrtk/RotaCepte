@@ -85,11 +85,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kvkkTitle => 'KVKK privacy notice';
 
   @override
-  String get kvkkDraft => 'Draft. The final text will be added before release.';
-
-  @override
   String get kvkkBody =>
-      'We process your name, email and language preference to create your account. Your password is never stored in readable form.\n\nYour location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\nWhat you write to the AI assistant and your voice recordings are sent to the Google Gemini service to produce an answer. The app does not keep voice recordings.\n\nThe reviews, ratings and photos you add are visible to everyone who uses the app. You can delete your review at any time.\n\nYou can delete your account at any time from the Profile screen.';
+      'Data controller: RotaCepte Project Team\n\n## 1. Personal data we process\n\n• Identity and contact details: Full name, email address, preferred app language.\n\n• Usage information: Selected interests, travel routes you create, place ratings, reviews and uploaded review photos.\n\n• Security information: Session tokens, KVKK consent date and registration date.\n\n## 2. Why we process it\n\n• To provide personalised travel routes and multilingual audio guides.\n\n• To manage user reviews, ratings and content safety reports.\n\n• To meet legal obligations and carry out information security processes.\n\n## 3. Transfer and storage\n\n• Your password is never stored in readable form. It is hashed with the Argon2 algorithm.\n\n• Review photos are stored only if you upload them.\n\n• The reviews, ratings and photos you add are visible to everyone who uses the app. You can delete your review at any time.\n\n## 4. Location and artificial intelligence\n\n• Your location is used only in the moment, to suggest nearby places and audio guides. Past locations are not recorded.\n\n• Your travel preferences, what you write to the AI assistant and your voice recordings are sent to the Google Gemini service to produce an answer. The app does not add your name or email to them and does not keep voice recordings.\n\n## 5. Your rights and data deletion (KVKK Article 11)\n\nYou can permanently delete your account at any time from the Profile screen. The following are deleted with it:\n\n• All your travel routes\n\n• All your reviews and reports\n\n• All review photos you uploaded\n\nThe ratings of the places you reviewed are recalculated.';
 
   @override
   String get tabDiscover => 'Discover';
@@ -143,13 +140,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get serverWaking => 'The server is waking up. The first start can take about a minute.';
+
+  @override
   String get openNow => 'Open now';
 
   @override
   String get closedNow => 'Closed now';
 
   @override
+  String get hoursUnknown => 'Opening hours unknown';
+
+  @override
   String get closed => 'Closed';
+
+  @override
+  String get openAllDay => 'Open 24 hours';
+
+  @override
+  String photoCredit(String credit) {
+    return 'Photo: $credit';
+  }
 
   @override
   String get free => 'Free';
@@ -177,6 +188,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioGuide => 'Audio guide';
+
+  @override
+  String get audioPreparing => 'Preparing the narration. The first time can take a while.';
 
   @override
   String get audioSample => 'Preview: the narration has not been added yet.';
@@ -747,6 +761,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveHours => 'Save hours';
+
+  @override
+  String get copyMondayHours => 'Apply Monday hours to every day';
+
+  @override
+  String get editHours => 'Edit opening hours and specials';
 
   @override
   String get specialsEmpty => 'No specials yet.';

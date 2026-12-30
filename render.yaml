@@ -1,0 +1,53 @@
+# Backend'in Render üzerindeki yayın ayarı. Adımlar: docs/canliya-alma.md
+# sync: false olan değerler depoya yazılmaz, Render panelinde girilir.
+databases:
+  # Ücretsiz veritabanı 30 gün sonra kapanır, 14 gün daha yükseltilmezse silinir.
+  - name: rotacepte-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: rotacepte-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && (python -m app.sehir_yukle || true) && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: rotacepte-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: rotacepte-db
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: rotacepte-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: rotacepte-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: rotacepte-db
+          property: password
+      - key: PGSSLMODE
+        value: require
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CORS_KAYNAKLARI
+        value: https://iiremnzrtk.github.io

@@ -8,6 +8,7 @@ import '../../core/config/app_config.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/server_wait.dart';
 import '../discover/data/place.dart';
 import '../discover/discover_providers.dart';
 import '../discover/widgets/audio_guide_control.dart';
@@ -153,22 +154,12 @@ class _Panel extends ConsumerWidget {
                 child: Text(l10n.retry),
               ),
             ],
-            _ => const [_Loading()],
+            _ => const [ServerLoading()],
           },
         ],
       ],
     );
   }
-}
-
-class _Loading extends StatelessWidget {
-  const _Loading();
-
-  @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.all(24),
-    child: Center(child: CircularProgressIndicator()),
-  );
 }
 
 class _TitleRow extends StatelessWidget {
@@ -272,7 +263,7 @@ class _SelectedPlace extends ConsumerWidget {
     final place = selected.value;
     void close() => ref.read(mapViewProvider.notifier).select(null);
     if (place == null) {
-      if (selected.isLoading && !selected.hasError) return const _Loading();
+      if (selected.isLoading && !selected.hasError) return const ServerLoading();
       return _TitleRow(
         title: selected.hasError ? l10n.loadError : l10n.placeNotFound,
         closeTooltip: l10n.closeSelection,
@@ -296,10 +287,7 @@ class _SelectedPlace extends ConsumerWidget {
             TransitStopTile(connection.stop, transferTo: connection.transferTo),
           Text(l10n.connectionNote, style: text.bodySmall?.copyWith(color: AppColors.muted)),
         ],
-        if (place.hasAudioGuide) ...[
-          const SizedBox(height: 16),
-          AudioGuideControl(key: ValueKey(place.id), place: place),
-        ],
+        AudioGuideSection(place: place, topSpacing: 16),
         const SizedBox(height: 16),
         OutlinedButton(
           onPressed: () => context.go(Routes.place(place.id)),

@@ -1,11 +1,12 @@
 {
-    "name": "rotacepte",
-    "short_name": "rotacepte",
+    "name": "RotaCepte: Akıllı Şehir Rehberi",
+    "lang": "tr",
+    "short_name": "RotaCepte",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F3F6F5",
+    "theme_color": "#0B5563",
+    "description": "Akıllı şehir rehberi ve turist asistanı.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

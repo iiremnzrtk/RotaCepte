@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:record/record.dart';
@@ -102,6 +103,9 @@ final voiceRecorderProvider = Provider<VoiceRecorder>((ref) {
 
 /// Metni seslendirir. Testlerde sahtesiyle değiştirilir.
 abstract interface class SpeechOutput {
+  /// Sesleri önceden yükletir; okumayı başlatmaz.
+  Future<void> prepare();
+
   /// Okuma bitince tamamlanır. Cihazda dilin sesi yoksa hata verir.
   Future<void> speak(String text, {required String language});
 
@@ -124,13 +128,30 @@ class DeviceSpeech implements SpeechOutput {
 
   @override
   Future<void> speak(String text, {required String language}) async {
-    final locale = _locales[language] ?? language;
-    if (await _tts.isLanguageAvailable(locale) != true) {
-      throw UnsupportedError('Cihazda $locale sesi yok');
-    }
+    final locale = await _available(_locales[language] ?? language);
     await _tts.awaitSpeakCompletion(true);
     await _tts.setLanguage(locale);
     await _tts.speak(text, focus: true);
+  }
+
+  @override
+  Future<void> prepare() async {
+    if (kIsWeb) await _tts.getLanguages;
+  }
+
+  /// Tarayıcı sesleri ilk istekten sonra, bazen saniyeler içinde yükler ve dili
+  /// `tr_TR` diye de yazabilir.
+  Future<String> _available(String locale) async {
+    if (await _tts.isLanguageAvailable(locale) == true) return locale;
+    for (var wait = 0; kIsWeb && wait < 16; wait++) {
+      final names = (await _tts.getLanguages as List<Object?>? ?? const []).cast<String>();
+      for (final name in names) {
+        if (name.replaceAll('_', '-').toLowerCase() == locale.toLowerCase()) return name;
+      }
+      if (names.isNotEmpty) break;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    throw UnsupportedError('Cihazda $locale sesi yok');
   }
 
   @override
