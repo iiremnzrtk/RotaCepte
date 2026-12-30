@@ -131,7 +131,7 @@ Rehberlerde adı geçiyor, ama güncel olduklarını gösteren bir iz bulunamad�
 
 ## Kocaeli (30 Aralık 2026)
 
-126 mekân `backend/veri/41.json` dosyasındadır: 30 gezi yeri, 96 kafe ve restoran. Sunucu açılınca veritabanına bir kez yüklenir. Şehir yüklendikten sonra dosyayı değiştirmek canlıyı değiştirmez; düzeltmeyi yönetici ekranından yapın.
+126 mekân `backend/veri/41.json` dosyasındadır: 30 gezi yeri, 96 kafe ve restoran. Sunucu açılınca veritabanına bir kez yüklenir. Şehir yüklendikten sonra dosyaya eklenen fotoğraf ve saatler, canlıda boşsa sonraki açılışta yazılır; diğer değişiklikler canlıyı değiştirmez, düzeltmeyi yönetici ekranından yapın.
 
 - **Liste ve konum:** OpenStreetMap (`python -m app.osm_cek 41 Kocaeli`), sonra elle ayıklandı. Dosyayı yeniden çekmek elle yapılan düzeltmeleri siler.
 - **Açık mı:** Google Haritalar'da 30 Aralık 2026'da tek tek arandı. Yalnızca bulunan ve "kapalı" işareti olmayanlar kaldı. Bazılarının saati Google'da da yok.

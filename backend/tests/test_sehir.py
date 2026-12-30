@@ -1,13 +1,14 @@
 """Şehir verisi: OSM dönüşümü, çalışma saati çözümü ve yükleme."""
 
 import json
+from datetime import time
 
 import pytest
 from sqlalchemy import func, select
 
 from app.models import Mekan
 from app.osm_cek import VERI_DIZINI, donustur, saatleri_coz
-from app.sehir_yukle import sehir_yukle
+from app.sehir_yukle import eksikleri_tamamla, sehir_yukle
 from app.services.ai_rota import _aday_mekanlar
 
 IZMIR = VERI_DIZINI / "35.json"
@@ -91,3 +92,45 @@ def test_her_sehir_dosyasi_yuklenir(db, dosya):
     # Rota ve şehir filtresi ili adresin sonundan tanır.
     assert all(m.adres.endswith(il) for m in mekanlar)
     assert len(_aday_mekanlar(db, il)) == 30
+
+
+def test_yuklenmis_sehrin_eksikleri_tamamlanir(db, tmp_path):
+    def dosya(**ek):
+        ortak = {"kategori": "Gezi & Kültür", "aciklama": "", "adres": "Konak, İzmir", "saatler": []}
+        kayitlar = [
+            ortak | {"ad": ad, "enlem": 38 + i, "boylam": 27.0} | ek.get(ad, {})
+            for i, ad in enumerate(("Boş", "Eski", "Elle"))
+        ]
+        yol = tmp_path / "x.json"
+        yol.write_text(json.dumps({"mekanlar": kayitlar}), encoding="utf-8")
+        return yol
+
+    def hafta(kapanis):
+        return [{"gun": g, "acilis": "09:00", "kapanis": kapanis} for g in range(1, 7)] + [{"gun": 7}]
+
+    ilk = {"saatler": hafta("23:00")}
+    assert sehir_yukle(db, dosya(Eski=ilk, Elle=ilk)) == 3
+    mekanlar = {m.mekan_adi: m for m in db.scalars(select(Mekan).where(Mekan.adres == "Konak, İzmir"))}
+    mekanlar["Elle"].kapak_foto_url = "https://ornek/elle.jpg"
+    mekanlar["Elle"].calisma_saatleri[0].kapanis = time(20)
+    db.flush()
+
+    yeni = {"foto": "https://ornek/yeni.jpg", "saatler": hafta("17:30")}
+    guncel = dosya(Boş=yeni, Eski=yeni | {"eski_saatler": hafta("23:00")},
+                   Elle=yeni | {"eski_saatler": hafta("23:00")})  # fmt: skip
+    assert eksikleri_tamamla(db, guncel) == 2
+    db.expire_all()
+    for ad in ("Boş", "Eski"):
+        assert mekanlar[ad].kapak_foto_url == "https://ornek/yeni.jpg"
+        assert [s.kapanis for s in mekanlar[ad].calisma_saatleri] == [time(17, 30)] * 6 + [None]
+    assert mekanlar["Elle"].kapak_foto_url == "https://ornek/elle.jpg"
+    assert mekanlar["Elle"].calisma_saatleri[0].kapanis == time(20)
+    assert eksikleri_tamamla(db, guncel) == 0
+
+
+def test_izmir_fotograflarinin_sahibi_yazili():
+    fotolar = [m["foto"] for m in json.loads(IZMIR.read_text(encoding="utf-8"))["mekanlar"] if "foto" in m]
+    assert len(fotolar) > 100
+    for foto in fotolar:
+        assert foto.startswith("https://") and len(foto) <= 500
+        assert foto.endswith("Wikimedia Commons")

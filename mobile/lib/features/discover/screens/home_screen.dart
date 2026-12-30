@@ -237,17 +237,14 @@ class _DistrictBar extends ConsumerWidget {
 
   static const _districts = <String?>[
     null,
-    'Kızılay',
-    'Tunalı',
-    'Bahçelievler',
+    'Çankaya',
+    'Etimesgut',
+    'Yenimahalle',
     'Altındağ',
-    'Keçiören',
-    'Çukurambar',
-    'Batıkent',
-    'Eryaman',
     'Gölbaşı',
-    'Mamak',
+    'Keçiören',
     'Sincan',
+    'Mamak',
   ];
 
   @override

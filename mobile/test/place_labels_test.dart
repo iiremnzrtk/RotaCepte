@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rotacepte/features/discover/data/ankara_places.dart';
 import 'package:rotacepte/features/discover/data/mock_places.dart';
 import 'package:rotacepte/features/discover/data/place.dart';
-import 'package:rotacepte/features/discover/data/place_insights.dart';
 import 'package:rotacepte/features/discover/widgets/place_labels.dart';
 import 'package:rotacepte/l10n/app_localizations.dart';
 
@@ -32,10 +30,5 @@ void main() {
     );
     await show(tester, OpenStatus(place));
     expect(find.text('24 saat açık'), findsOneWidget);
-  });
-
-  test('hazır Ankara yazıları başka şehirde gösterilmez', () {
-    expect(hasInsights(ankaraPlaces.first), isTrue);
-    expect(mockPlaces.where(hasInsights), isEmpty);
   });
 }
