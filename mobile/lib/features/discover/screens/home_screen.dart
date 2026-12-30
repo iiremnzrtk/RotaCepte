@@ -4,10 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/season_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/server_wait.dart';
+import '../../map/transit_guide_sheet.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
+import '../widgets/city_illustrations.dart';
 import '../widgets/place_card.dart';
 import '../widgets/place_labels.dart';
 
@@ -38,26 +41,60 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final places = ref.watch(filteredPlacesProvider);
+    final allPlaces = ref.watch(placesProvider).value ?? const <Place>[];
+    final season = ref.watch(seasonProvider);
+    final palette = seasonPalettes[season]!;
+    final isLargeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: palette.gradientStart,
+        foregroundColor: Colors.white,
         onPressed: () => context.push(Routes.planner),
-        icon: const Icon(Icons.add),
+        icon: const Icon(Icons.auto_awesome),
         label: Text(l10n.planWithAi),
       ),
       body: SafeArea(
         child: Column(
           children: [
-            _header(context, l10n),
+            _header(context, l10n, palette),
             Expanded(
               child: CustomScrollView(
                 slivers: [
-                  const SliverToBoxAdapter(child: _CategoryBar()),
-                  if (places.hasValue) ...[
-                    const SliverToBoxAdapter(child: _CityBar()),
-                    if (ref.watch(cityFilterProvider) == null ||
-                        ref.watch(cityFilterProvider) == 'Ankara')
-                      const SliverToBoxAdapter(child: _DistrictBar()),
+                  if (places.hasValue && !isLargeText) ...[
+                    SliverToBoxAdapter(
+                      child: _EditorialHeroCard(
+                        palette: palette,
+                        selectedSeason: season,
+                        selectedCity: ref.watch(cityFilterProvider),
+                        totalCount: allPlaces.length,
+                        onSelectSeason: ref.read(seasonProvider.notifier).select,
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: CityShowcaseStrip(
+                        places: allPlaces,
+                        selectedCity: ref.watch(cityFilterProvider),
+                        palette: palette,
+                        onSelectCity: (city) {
+                          ref.read(cityFilterProvider.notifier).select(city);
+                          if (city != null && city != 'Ankara') {
+                            ref.read(districtFilterProvider.notifier).select(null);
+                          }
+                        },
+                      ),
+                    ),
+                    const SliverToBoxAdapter(child: SizedBox(height: 6)),
                   ],
+                  const SliverToBoxAdapter(child: _CategoryBar()),
+                  if (places.hasValue &&
+                      (ref.watch(cityFilterProvider) == null ||
+                          ref.watch(cityFilterProvider) == 'Ankara') &&
+                      isLargeText)
+                    const SliverToBoxAdapter(child: _CityBar()),
+                  if (places.hasValue &&
+                      (ref.watch(cityFilterProvider) == null ||
+                          ref.watch(cityFilterProvider) == 'Ankara'))
+                    const SliverToBoxAdapter(child: _DistrictBar()),
             ...switch (places) {
               AsyncValue(value: final items?) when items.isNotEmpty => _results(items, l10n),
               AsyncValue(hasValue: true) => [
@@ -98,9 +135,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _header(BuildContext context, AppLocalizations l10n) {
+  Widget _header(BuildContext context, AppLocalizations l10n, SeasonPalette palette) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -114,7 +151,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               IconButton(
                 tooltip: 'Mevsim & Fiyat Planı',
-                icon: const Icon(Icons.wb_sunny_outlined, color: AppColors.petrol),
+                icon: Icon(palette.icon, color: palette.accent),
                 onPressed: () => context.push(Routes.seasonal),
               ),
             ],
@@ -265,6 +302,143 @@ class _DistrictBar extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _EditorialHeroCard extends StatelessWidget {
+  const _EditorialHeroCard({
+    required this.palette,
+    required this.selectedSeason,
+    required this.selectedCity,
+    required this.totalCount,
+    required this.onSelectSeason,
+  });
+
+  final SeasonPalette palette;
+  final AppSeason selectedSeason;
+  final String? selectedCity;
+  final int totalCount;
+  final ValueChanged<AppSeason> onSelectSeason;
+
+  String get _backdropAsset => switch ((selectedCity, selectedSeason)) {
+    ('Bartın', _) => 'assets/images/amasra_sahil.jpg',
+    ('İzmir', _) => 'assets/images/izmir_deniz.jpg',
+    ('Kocaeli', _) => 'assets/images/kocaeli_korfez.jpg',
+    ('Ankara', _) => 'assets/images/anitkabir.jpg',
+    (_, AppSeason.summer) => 'assets/images/izmir_deniz.jpg',
+    (_, AppSeason.spring) => 'assets/images/amasra_sahil.jpg',
+    (_, AppSeason.autumn) => 'assets/images/segmenler_parki.jpg',
+    (_, AppSeason.winter) => 'assets/images/ankara_kalesi.jpg',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [palette.gradientStart, palette.gradientEnd],
+            ),
+          ),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0.22,
+                  child: Image.asset(
+                    _backdropAsset,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.28),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: -10,
+                bottom: 0,
+                left: 0,
+                child: Opacity(
+                  opacity: 0.28,
+                  child: CitySketchIllustration(
+                    city: selectedCity,
+                    strokeColor: Colors.white,
+                    height: 82,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(palette.icon, size: 15, color: Colors.white),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            selectedCity == null
+                                ? 'Denizden Başkente · $totalCount Mekân'
+                                : '$selectedCity · ${palette.label} Rotası',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      palette.tagline,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                    ),
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final s in AppSeason.values)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ChoiceChip(
+                                label: Text(seasonPalettes[s]!.label),
+                                selected: s == selectedSeason,
+                                onSelected: (_) => onSelectSeason(s),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                            ),
+                          ActionChip(
+                            avatar: const Icon(Icons.alt_route, size: 15),
+                            label: const Text('Ulaşım & Fiyatlar'),
+                            onPressed: () => showTransitGuideSheet(context),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
