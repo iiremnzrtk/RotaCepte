@@ -115,13 +115,15 @@ class OpenStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final open = place.isOpenAt(DateTime.now());
+    final (label, color) = switch (place) {
+      Place(hoursKnown: false) => (l10n.hoursUnknown, AppColors.muted),
+      _ when place.isOpenAt(DateTime.now()) => (l10n.openNow, AppColors.success),
+      _ => (l10n.closedNow, AppColors.error),
+    };
     return Text(
-      open ? l10n.openNow : l10n.closedNow,
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: open ? AppColors.success : AppColors.error,
-        fontWeight: FontWeight.w600,
-      ),
+      label,
+      style: Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: color, fontWeight: FontWeight.w600),
     );
   }
 }

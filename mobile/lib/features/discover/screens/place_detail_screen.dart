@@ -80,8 +80,7 @@ class _Details extends StatelessWidget {
         AudioGuideSection(place: place, topSpacing: 20),
         _SectionTitle(l10n.openingHours),
         OpenStatus(place),
-        const SizedBox(height: 8),
-        _HoursTable(place),
+        if (place.hoursKnown) ...[const SizedBox(height: 8), _HoursTable(place)],
         if (place.specials.isNotEmpty) ...[
           _SectionTitle(l10n.specials),
           for (final special in place.specials)

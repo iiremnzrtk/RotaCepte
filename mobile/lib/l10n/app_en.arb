@@ -46,6 +46,7 @@
   "serverWaking": "The server is waking up. The first start can take about a minute.",
   "openNow": "Open now",
   "closedNow": "Closed now",
+  "hoursUnknown": "Opening hours unknown",
   "closed": "Closed",
   "free": "Free",
   "openingHours": "Opening hours",

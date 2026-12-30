@@ -70,6 +70,7 @@ class ApiPlaceRepository implements PlaceRepository {
               _minutes(day['kapanis'] as String),
             ),
       },
+      hoursKnown: _list(json['calisma_saatleri']).isNotEmpty,
       specials: [
         for (final item in _list(json['spesiyaller']))
           Special(

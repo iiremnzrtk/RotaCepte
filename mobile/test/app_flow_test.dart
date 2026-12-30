@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rotacepte/features/discover/data/place.dart';
+import 'package:rotacepte/features/discover/data/place_repository.dart';
 
 import 'support.dart';
 
@@ -219,5 +221,27 @@ void main() {
     await tapText(tester, 'Rotayı oluştur');
     expect(find.text('Günlük program'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('saati girilmemiş mekân kapalı görünmez', (tester) async {
+    final places = MockPlaceRepository(delay: Duration.zero);
+    places.replace(
+      Place.fromJson({
+        ...places.places.first.toJson(),
+        'hours': <String, dynamic>{},
+        'hoursKnown': false,
+      }),
+    );
+    await pumpApp(tester, token: sessionToken, places: places);
+    expect(find.text('Çalışma saati bilinmiyor'), findsOneWidget);
+    await tapText(tester, places.places.first.name.tr);
+    await tester.scrollUntilVisible(
+      find.text('Ulaşım'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Çalışma saati bilinmiyor'), findsOneWidget);
+    expect(find.text('Kapalı'), findsNothing);
+    expect(find.text('Pazartesi'), findsNothing);
   });
 }
