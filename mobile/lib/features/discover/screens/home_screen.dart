@@ -201,8 +201,6 @@ class _CategoryBar extends ConsumerWidget {
 class _CityBar extends ConsumerWidget {
   const _CityBar();
 
-  static const _cities = <String?>[null, 'Ankara', 'Bartın', 'İzmir', 'Kocaeli'];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(cityFilterProvider);
@@ -211,7 +209,7 @@ class _CityBar extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Row(
         children: [
-          for (final city in _cities)
+          for (final city in <String?>[null, ...cities])
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(

@@ -30,6 +30,14 @@ void main() {
     expect(filterPlaces(all, city: 'Kocaeli').single.id, 'kocaeli-1');
   });
 
+  test('şehir, adresin sonundaki ilden belirlenir', () {
+    Place at(String district) =>
+        Place.fromJson({...mockPlaces.first.toJson(), 'district': district});
+    expect(cityOfPlace(at('Ankara Caddesi, Bornova, İzmir')), 'İzmir');
+    expect(cityOfPlace(at('Kefken, Kandıra, Kocaeli')), 'Kocaeli');
+    expect(cityOfPlace(at('Odunpazarı, Eskişehir')), 'Eskişehir');
+  });
+
   test('semt filtresi gerçek Ankara ilçe adresleriyle çalışır', () {
     final cankaya = _sample('p1', 'Çankaya, Ankara', 39.92, 32.85);
     final altindag = _sample('p2', 'Altındağ, Ankara', 39.94, 32.86);

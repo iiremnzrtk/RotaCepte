@@ -80,22 +80,26 @@ class PlaceFacts extends StatelessWidget {
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Semantics(
-          label: l10n.ratingLabel(rating, place.reviewCount),
-          excludeSemantics: true,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.star, size: 16, color: AppColors.star),
-              const SizedBox(width: 4),
-              Text(
-                rating,
-                style: style?.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600),
-              ),
-              Flexible(child: Text(' (${place.reviewCount})', style: style)),
-            ],
+        // Yorumu olmayan yer 0 puanlı görünmesin.
+        if (place.reviewCount == 0)
+          Text(l10n.notRated, style: style)
+        else
+          Semantics(
+            label: l10n.ratingLabel(rating, place.reviewCount),
+            excludeSemantics: true,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.star, size: 16, color: AppColors.star),
+                const SizedBox(width: 4),
+                Text(
+                  rating,
+                  style: style?.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600),
+                ),
+                Flexible(child: Text(' (${place.reviewCount})', style: style)),
+              ],
+            ),
           ),
-        ),
         if (place.priceLevel == 0)
           Text(l10n.free, style: style)
         else
@@ -126,9 +130,11 @@ class OpenStatus extends StatelessWidget {
       _ when place.isOpenAt(now) => (l10n.openNow, AppColors.success),
       _ => (l10n.closedNow, AppColors.error),
     };
-    final label = !place.hoursKnown || todayHours == null
-        ? statusText
-        : '$statusText · ${todayHours.label}';
+    final label = switch (todayHours) {
+      final hours? when place.hoursKnown =>
+        hours.allDay && place.isOpenAt(now) ? l10n.openAllDay : '$statusText · ${hours.label}',
+      _ => statusText,
+    };
     return Text(
       label,
       style: Theme.of(context).textTheme.bodySmall

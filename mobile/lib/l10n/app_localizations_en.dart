@@ -158,6 +158,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openAllDay => 'Open 24 hours';
 
   @override
+  String get notRated => 'Not rated yet';
+
+  @override
   String photoCredit(String credit) {
     return 'Photo: $credit';
   }

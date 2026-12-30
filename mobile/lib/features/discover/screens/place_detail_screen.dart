@@ -10,7 +10,6 @@ import '../../map/map_providers.dart';
 import '../../reviews/reviews_controller.dart';
 import '../../reviews/widgets/reviews_section.dart';
 import '../data/place.dart';
-import '../data/place_insights.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
 import '../widgets/place_labels.dart';
@@ -109,95 +108,7 @@ class _Details extends StatelessWidget {
         _ShowOnMapButton(place.id),
         _SectionTitle(l10n.reviews),
         ReviewsSection(placeId: place.id),
-        _InsightsCard(place: place, language: language),
-        _GalleryStrip(place),
       ],
-    );
-  }
-}
-
-class _GalleryStrip extends StatelessWidget {
-  const _GalleryStrip(this.place);
-
-  final Place place;
-
-  @override
-  Widget build(BuildContext context) {
-    final photos = galleryPhotosFor(place);
-    if (photos.length <= 1) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Row(
-        children: [
-          for (var i = 0; i < photos.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  photos[i],
-                  height: 76,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _InsightsCard extends StatelessWidget {
-  const _InsightsCard({required this.place, required this.language});
-
-  final Place place;
-  final String language;
-
-  @override
-  Widget build(BuildContext context) {
-    final info = insightsFor(place, language);
-    return Container(
-      margin: const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            info.summary,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.ink),
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final tag in info.tags)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppColors.petrolTint,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    tag,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.petrol,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

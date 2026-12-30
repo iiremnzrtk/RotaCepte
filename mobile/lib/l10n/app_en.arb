@@ -49,6 +49,7 @@
   "hoursUnknown": "Opening hours unknown",
   "closed": "Closed",
   "openAllDay": "Open 24 hours",
+  "notRated": "Not rated yet",
   "photoCredit": "Photo: {credit}",
   "@photoCredit": {"placeholders": {"credit": {"type": "String"}}},
   "free": "Free",

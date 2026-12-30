@@ -88,11 +88,14 @@ final filteredPlacesProvider = Provider<AsyncValue<List<Place>>>((ref) {
       );
 });
 
+/// Mekânı bulunan şehirler; ana ekrandaki şehir düğmeleri de bu sırayla çıkar.
+const cities = ['Ankara', 'Bartın', 'Eskişehir', 'İzmir', 'Kocaeli'];
+
 /// Mekânın hangi şehre ait olduğunu ilçe metni ve koordinattan belirler.
 String cityOfPlace(Place place) {
   final d = foldForSearch(place.district);
   // Adres il adıyla biter; önce ona bakılır ki "Ankara Caddesi, İzmir" Ankara sayılmasın.
-  for (final city in const ['Ankara', 'Bartın', 'İzmir', 'Kocaeli']) {
+  for (final city in cities) {
     if (d.endsWith(foldForSearch(city))) return city;
   }
   if (d.contains('ankara')) return 'Ankara';

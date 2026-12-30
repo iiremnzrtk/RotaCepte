@@ -381,6 +381,12 @@ abstract class AppLocalizations {
   /// **'24 saat açık'**
   String get openAllDay;
 
+  /// No description provided for @notRated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz puan yok'**
+  String get notRated;
+
   /// No description provided for @photoCredit.
   ///
   /// In tr, this message translates to:

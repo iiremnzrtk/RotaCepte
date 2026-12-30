@@ -49,6 +49,7 @@
   "hoursUnknown": "Çalışma saati bilinmiyor",
   "closed": "Kapalı",
   "openAllDay": "24 saat açık",
+  "notRated": "Henüz puan yok",
   "photoCredit": "Fotoğraf: {credit}",
   "@photoCredit": {"placeholders": {"credit": {"type": "String"}}},
   "free": "Ücretsiz",
