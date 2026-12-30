@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rotacepte/core/network/api_client.dart';
+import 'package:rotacepte/features/discover/data/ankara_places.dart';
+import 'package:rotacepte/features/discover/data/mock_places.dart';
+import 'package:rotacepte/features/discover/data/place_repository.dart';
+import 'package:rotacepte/features/discover/discover_providers.dart';
 import 'package:rotacepte/features/planner/data/route_repository.dart';
 import 'package:rotacepte/features/profile/saved_routes.dart';
 
@@ -60,6 +64,31 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'Profil');
     expect(find.text('3 günlük örnek rota'), findsOneWidget);
+  });
+
+  testWidgets('seçilen şehir isteğe girer', (tester) async {
+    final places = [...mockPlaces, ...ankaraPlaces.take(20)];
+    await pumpApp(
+      tester,
+      token: sessionToken,
+      routes: routes,
+      places: MockPlaceRepository(delay: Duration.zero, initialPlaces: places),
+    );
+    await tapText(tester, 'AI Planla');
+    expect(find.text('Hangi şehir?'), findsOneWidget);
+    await tapText(tester, 'Bartın');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Devam et');
+    await tapText(tester, 'Rotayı oluştur');
+    expect(routes.request!.city, 'Bartın');
+  });
+
+  test('planlayıcı şehirleri: çok mekânlı önce, yalnızca uygulamada olanlar yok', () {
+    final places = [...mockPlaces, ...ankaraPlaces.take(20)];
+    expect(plannerCities(places), ['Ankara', 'Bartın']);
+    expect(plannerCities(places, localIds: {for (final place in ankaraPlaces) place.id}), [
+      'Bartın',
+    ]);
   });
 
   testWidgets('hata seçimleri silmez, yeniden denenir', (tester) async {

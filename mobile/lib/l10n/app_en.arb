@@ -140,6 +140,7 @@
   "noVoice": "This answer could not be read aloud. Your device may not have a voice for this language.",
   "sampleData": "Sample data: not connected to the server.",
   "planStep": "Step {step} of {total}",
+  "planCity": "Which city?",
   "planDaysTitle": "How many days are you staying?",
   "planDaysValue": "{count, plural, one{1 day} other{{count} days}}",
   "fewerDays": "One day less",

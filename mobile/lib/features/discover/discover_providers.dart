@@ -117,6 +117,26 @@ String cityOfPlace(Place place) {
   return 'Diğer';
 }
 
+/// AI Planla'da seçilebilen şehirler, mekânı çok olandan aza. Yalnızca
+/// uygulamada bulunan Ankara mekânlarını sunucu bilmez, onlar sayılmaz.
+final plannerCitiesProvider = Provider<List<String>>((ref) {
+  final fromApi = ref.watch(placeRepositoryProvider) is ApiPlaceRepository;
+  return plannerCities(
+    ref.watch(placesProvider).value ?? const [],
+    localIds: fromApi ? {for (final place in ankaraPlaces) place.id} : const {},
+  );
+});
+
+List<String> plannerCities(List<Place> places, {Set<String> localIds = const {}}) {
+  final counts = <String, int>{};
+  for (final place in places) {
+    if (localIds.contains(place.id)) continue;
+    final city = cityOfPlace(place);
+    if (city != 'Diğer') counts[city] = (counts[city] ?? 0) + 1;
+  }
+  return counts.keys.toList()..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+}
+
 List<Place> filterPlaces(
   List<Place> places, {
   PlaceCategory? category,
