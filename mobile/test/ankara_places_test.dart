@@ -70,5 +70,6 @@ void main() {
         Place.fromJson({...mockPlaces.first.toJson(), 'district': district});
     expect(cityOfPlace(at('Ankara Caddesi, Bornova, İzmir')), 'İzmir');
     expect(cityOfPlace(at('Kefken, Kandıra, Kocaeli')), 'Kocaeli');
+    expect(cityOfPlace(at('Odunpazarı, Eskişehir')), 'Eskişehir');
   });
 }

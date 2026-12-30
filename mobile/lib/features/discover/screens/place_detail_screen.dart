@@ -109,8 +109,10 @@ class _Details extends StatelessWidget {
         _ShowOnMapButton(place.id),
         _SectionTitle(l10n.reviews),
         ReviewsSection(placeId: place.id),
-        _InsightsCard(place: place, language: language),
-        _GalleryStrip(place),
+        if (hasInsights(place)) ...[
+          _InsightsCard(place: place, language: language),
+          _GalleryStrip(place),
+        ],
       ],
     );
   }

@@ -81,3 +81,13 @@ def test_rota_yalnizca_secilen_ilin_mekanlarini_kullanir(db):
     assert adaylar[0].kapak_foto_url
     assert {"gezi_kultur", "gastronomi"} == {m.kategori.modul_turu for m in adaylar}
     assert _aday_mekanlar(db, "Olmayan") == []
+
+
+@pytest.mark.parametrize("dosya", sorted(VERI_DIZINI.glob("*.json")), ids=lambda d: d.stem)
+def test_her_sehir_dosyasi_yuklenir(db, dosya):
+    il = json.loads(dosya.read_text(encoding="utf-8"))["il"]
+    assert sehir_yukle(db, dosya) > 50
+    mekanlar = db.scalars(select(Mekan)).all()
+    # Rota ve şehir filtresi ili adresin sonundan tanır.
+    assert all(m.adres.endswith(il) for m in mekanlar)
+    assert len(_aday_mekanlar(db, il)) == 30

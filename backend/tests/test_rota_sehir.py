@@ -10,6 +10,7 @@ from app.models import CalismaSaati, Kategori, Kullanici, Mekan
 from app.schemas.rota import AiProgramSemasi
 from app.services import hiz_siniri
 from app.services.guvenlik import token_uret
+from app.services.mekan import kelimeyle_bul
 
 
 @pytest.fixture
@@ -116,3 +117,14 @@ def test_kapali_gune_durak_konmaz(uret, db):
     sali, kalan = duraklar("2027-01-05")
     assert sali["saatler"] == "09:00-17:00" and "farkli_gunler" not in sali
     assert kalan == [ilk["mekan_id"], None]
+
+
+def test_izmit_sorusu_izmire_gitmez(uret, db):
+    kategori = db.scalar(select(Kategori.kategori_id))
+    izmit = Mekan(kategori_id=kategori, mekan_adi="Saat Kulesi", adres="Kemalpaşa, İzmit, Kocaeli",
+                  enlem=40.76, boylam=29.92)  # fmt: skip
+    db.add(izmit)
+    db.flush()
+    assert kelimeyle_bul(db, "İzmit'te gezilecek yerler neler?")[0] == izmit.mekan_id
+    izmir = kelimeyle_bul(db, "İzmir'de gezilecek yerler neler?")
+    assert izmir and izmit.mekan_id not in izmir

@@ -158,6 +158,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openAllDay => '24 saat açık';
 
   @override
+  String get notRated => 'Henüz puan yok';
+
+  @override
   String photoCredit(String credit) {
     return 'Fotoğraf: $credit';
   }

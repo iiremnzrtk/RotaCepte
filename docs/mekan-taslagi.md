@@ -161,3 +161,34 @@ Fotoğraflar (Wikimedia Commons):
 - Ballıkayalar Tabiat Parkı: Acar54, CC BY-SA 3.0, Wikimedia Commons
 - Uzunkum Tabiat Parkı: Gturegun, CC BY-SA 4.0, Wikimedia Commons
 - Akça Koca Bey Anıt Mezarı: Kocaeli Kameraman Şadi Akdoğan, CC BY-SA 4.0, Wikimedia Commons
+
+## Eskişehir (30 Aralık 2026)
+
+101 mekân `backend/veri/26.json` dosyasındadır: 38 gezi yeri, 63 kafe ve restoran. Kocaeli gibi sunucu açılınca bir kez yüklenir; sonraki düzeltmeler yönetici ekranından yapılır.
+
+- **Liste ve konum:** OpenStreetMap (`python -m app.osm_cek 26 Eskişehir`) ve Google Haritalar'da aranan bilinen yerler. `"osm": "elle"` yazan kayıtların konumu Google Haritalar'dandır. Dosyayı yeniden çekmek elle yapılan düzeltmeleri siler.
+- **Açık mı:** İşletmeler ve müzeler Google Haritalar'da 30 Aralık 2026'da arandı; "kapalı" işareti olanlar alınmadı.
+- **Çalışma saatleri:** Google Haritalar ve OpenStreetMap. 34 yerin saati bulunamadı, boş bırakıldı.
+- **Metinler:** Vikipedi maddeleri; OMM için [bianet](https://bianet.org/haber/odunpazari-modern-muze-eskisehir-de-acildi-212809), Sazova ve Masal Şatosu için [KÜRE Ansiklopedi](https://kureansiklopedi.com/tr/detay/eskisehir-masal-satosu-3afee).
+- **Kapalı olduğu için alınmayanlar:** Eti Şehir ve Göç Müzesi, Sivrihisar Ulu Camii (geçici), Safahat Lokantası, Travelers Cafe, Abacı Konak, Passage Cafe (geçici), Hayal Kahvesi, Espressolab Tepebaşı, Varuna Mundo.
+- **Alınmayan diğerleri:** Google'da doğrulanamayan işletmeler ve kuaförler, gezilecek düzenlemesi olmayan höyükler.
+
+Fotoğraflar (Wikimedia Commons):
+
+- Odunpazarı Evleri: Honacan, CC BY-SA 3.0, Wikimedia Commons
+- Masal Şatosu: Nedim Ardoğa, CC BY-SA 4.0, Wikimedia Commons
+- Sazova Bilim, Kültür ve Sanat Parkı: Murat Özsoy 1958, CC BY-SA 4.0, Wikimedia Commons
+- Odunpazarı Modern Müze (OMM): Honacan, CC BY-SA 4.0, Wikimedia Commons
+- Yılmaz Büyükerşen Balmumu Heykeller Müzesi: CeeGee, CC BY-SA 4.0, Wikimedia Commons
+- Çağdaş Cam Sanatları Müzesi: Honacan, CC BY-SA 3.0, Wikimedia Commons
+- Kurşunlu Camii ve Külliyesi: Dosseman, CC BY-SA 4.0, Wikimedia Commons
+- Eti Arkeoloji Müzesi: Nedim Ardoğa, CC BY-SA 4.0, Wikimedia Commons
+- Kurtuluş Müzesi: Nedim Ardoğa, CC BY-SA 4.0, Wikimedia Commons
+- TÜRASAŞ Devrim Arabaları Müzesi: Kurmanbek, CC BY-SA 4.0, Wikimedia Commons
+- Haller Gençlik Merkezi: Bahar, CC BY-SA 3.0, Wikimedia Commons
+- Eti Sualtı Dünyası: Eskisehir Hayvanat Bahçesi, CC BY-SA 4.0, Wikimedia Commons
+- Eskişehir Hayvanat Bahçesi: Eskisehir Hayvanat Bahçesi, CC BY-SA 4.0, Wikimedia Commons
+- Bilim Deney Merkezi ve Sabancı Uzay Evi: Honacan, CC BY-SA 3.0, Wikimedia Commons
+- Porsuk Çayı ve Adalar: CeeGee, CC BY-SA 4.0, Wikimedia Commons
+- Yazılıkaya (Midas Anıtı): China_Crisis, CC BY-SA 2.5, Wikimedia Commons
+- Pessinus Antik Kenti: Nabbegat, CC BY 4.0, Wikimedia Commons

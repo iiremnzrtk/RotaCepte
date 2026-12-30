@@ -129,6 +129,8 @@ def kelimeyle_bul(
         if len(kelime) > 2:
             kok = kelime[: max(4, len(kelime) - 3)]
             puanlar.append(case((_iceriyor(Mekan.mekan_adi, kok), 3), else_=0))
+            # Kök kısaltılınca "İzmit" ile "İzmir" aynı görünür; tam yazılan yer öne geçer.
+            puanlar.append(case((_iceriyor(Mekan.adres, kelime), 4), else_=0))
             hat = or_(hat, _iceriyor(UlasimHatti.durak_adi, kok), literal(kelime).startswith(UlasimHatti.arac_turu))
             kosullar = [
                 _iceriyor(Mekan.aciklama, kok),

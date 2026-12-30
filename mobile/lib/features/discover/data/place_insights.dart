@@ -1,4 +1,10 @@
+import 'ankara_places.dart';
 import 'place.dart';
+
+/// Aşağıdaki yazı ve fotoğraflar Ankara için hazırlandı; başka şehirdeki yerlerde gösterilmez.
+bool hasInsights(Place place) => _ankaraIds.contains(place.id);
+
+final _ankaraIds = {for (final place in ankaraPlaces) place.id};
 
 /// Mekân detayında gösterilecek ek galeri fotoğrafları (özellikle müzeler ve tarihi yerler).
 List<String> galleryPhotosFor(Place place) {
@@ -51,8 +57,7 @@ List<String> galleryPhotosFor(Place place) {
   if (place.category == PlaceCategory.sights) {
     if (name.contains('müze') || name.contains('tbmm') || name.contains('köşk')) {
       return (
-        summary:
-            'Tarihi atmosferi ve sergileriyle kültür gezileri için birebir. Sesli anlatımı açarak eserlerin ve salonların hikâyesini adım adım dinleyebilirsin.',
+        summary: 'Tarihi atmosferi ve sergileriyle kültür gezileri için birebir. Sesli anlatımı açarak eserlerin ve salonların hikâyesini adım adım dinleyebilirsin.',
         tags: const [
           'Sesli Anlatımlı Gezi',
           'Fotoğraf Çekimine Uygun',
@@ -62,8 +67,7 @@ List<String> galleryPhotosFor(Place place) {
       );
     }
     return (
-      summary:
-          'Arkadaşlarla yürüyüş, gün batımı manzarası ve açık hava fotoğrafçılığı için Ankara\'nın en çok tercih edilen noktalarından.',
+      summary: 'Arkadaşlarla yürüyüş, gün batımı manzarası ve açık hava fotoğrafçılığı için Ankara\'nın en çok tercih edilen noktalarından.',
       tags: const ['Arkadaşlarla Gidilir', 'Manzara & Fotoğraf', 'Açık Hava'],
     );
   }
@@ -71,8 +75,7 @@ List<String> galleryPhotosFor(Place place) {
   if (place.category == PlaceCategory.gastronomy) {
     if (name.contains('aspava')) {
       return (
-        summary:
-            'Arkadaş gruplarıyla gece geç saatte bile gidilebilen, doğum günü ve kutlamalarda bol ikramlı sofralarıyla meşhur Ankara klasiği.',
+        summary: 'Arkadaş gruplarıyla gece geç saatte bile gidilebilen, doğum günü ve kutlamalarda bol ikramlı sofralarıyla meşhur Ankara klasiği.',
         tags: const [
           'Arkadaşlarla Gidilir',
           'Doğum Günü Kutlanır',
@@ -81,39 +84,30 @@ List<String> galleryPhotosFor(Place place) {
         ],
       );
     }
-    if (name.contains('kahve') || name.contains('espresso') || name.contains('roastery') || name.contains('kafe')) {
+    if (name.contains('kahve') ||
+        name.contains('espresso') ||
+        name.contains('roastery') ||
+        name.contains('kafe')) {
       return (
-        summary:
-            'Arkadaşlarla sohbet, ders/bilgisayar çalışması ve küçük doğum günü buluşmaları için sıcak ortamıyla öne çıkıyor.',
-        tags: const [
-          'Arkadaşlarla Gidilir',
-          'Doğum Günü Buluşması',
-          'Ders & Çalışma Dostu',
-        ],
+        summary: 'Arkadaşlarla sohbet, ders/bilgisayar çalışması ve küçük doğum günü buluşmaları için sıcak ortamıyla öne çıkıyor.',
+        tags: const ['Arkadaşlarla Gidilir', 'Doğum Günü Buluşması', 'Ders & Çalışma Dostu'],
       );
     }
     return (
-      summary:
-          'Aile ve arkadaş yemekleri, özel gün kutlamaları ve yöresel lezzet deneyimi için tercih ediliyor.',
+      summary: 'Aile ve arkadaş yemekleri, özel gün kutlamaları ve yöresel lezzet deneyimi için tercih ediliyor.',
       tags: const ['Arkadaşlarla Gidilir', 'Doğum Günü Kutlanır', 'Aile Ortamı'],
     );
   }
 
   if (name.contains('kuaför') || name.contains('güzellik') || name.contains('gelin')) {
     return (
-      summary:
-          'Nişan saçı, gelin başı, mezuniyet ve özel davet hazırlıkları için kullanıcıların en çok önerdiği salonlardan.',
-      tags: const [
-        'Nişan Saçı Burada Yapılır',
-        'Gelin & Mezuniyet',
-        'Randevulu Bakım',
-      ],
+      summary: 'Nişan saçı, gelin başı, mezuniyet ve özel davet hazırlıkları için kullanıcıların en çok önerdiği salonlardan.',
+      tags: const ['Nişan Saçı Burada Yapılır', 'Gelin & Mezuniyet', 'Randevulu Bakım'],
     );
   }
 
   return (
-    summary:
-        'Günlük saç-sakal bakımı, damat tıraşı ve özel gün öncesi hızlı hazırlanma için yüksek puanlı tercih.',
+    summary: 'Günlük saç-sakal bakımı, damat tıraşı ve özel gün öncesi hızlı hazırlanma için yüksek puanlı tercih.',
     tags: const ['Damat & Özel Gün Tıraşı', 'Hızlı & Hijyenik', 'Yüksek Puanlı'],
   );
 }
