@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/config/app_config.dart';
-import 'ankara_places.dart';
 import 'api_place_repository.dart';
 import 'mock_places.dart';
 import 'place.dart';
@@ -50,6 +49,6 @@ final httpClientProvider = Provider<http.Client>((ref) {
 
 final placeRepositoryProvider = Provider<PlaceRepository>(
   (ref) => apiBaseUrl.isEmpty
-      ? MockPlaceRepository(initialPlaces: [...ankaraPlaces, ...mockPlaces])
+      ? MockPlaceRepository()
       : ApiPlaceRepository(Uri.parse(apiBaseUrl), ref.watch(httpClientProvider)),
 );
