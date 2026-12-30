@@ -1,5 +1,12 @@
 # Backend'in Render üzerindeki yayın ayarı. Adımlar: docs/canliya-alma.md
 # sync: false olan değerler depoya yazılmaz, Render panelinde girilir.
+databases:
+  # Ücretsiz veritabanı 30 gün sonra kapanır, 14 gün daha yükseltilmezse silinir.
+  - name: rotacepte-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+
 services:
   - type: web
     name: rotacepte-api
@@ -15,15 +22,25 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.11
       - key: POSTGRES_HOST
-        sync: false
+        fromDatabase:
+          name: rotacepte-db
+          property: host
       - key: POSTGRES_PORT
-        value: "5432"
+        fromDatabase:
+          name: rotacepte-db
+          property: port
       - key: POSTGRES_DB
-        sync: false
+        fromDatabase:
+          name: rotacepte-db
+          property: database
       - key: POSTGRES_USER
-        sync: false
+        fromDatabase:
+          name: rotacepte-db
+          property: user
       - key: POSTGRES_PASSWORD
-        sync: false
+        fromDatabase:
+          name: rotacepte-db
+          property: password
       - key: PGSSLMODE
         value: require
       - key: JWT_SECRET
