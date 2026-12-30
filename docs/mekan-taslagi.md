@@ -1,6 +1,6 @@
 # İlk mekânlar (taslak)
 
-30 Aralık 2026'da hazırlandı. İlk tablodaki 7 mekân aynı gün siteye girildi, ikinci tablodakiler girilmedi. Konumlar OpenStreetMap'ten (© OpenStreetMap katkıcıları, ODbL) alındı. Açıklamalar aşağıdaki kaynaklardan özetlendi. Yerinde ya da telefonla doğrulanmadı.
+30 Aralık 2026'da hazırlandı. İlk iki tablodaki 20 mekân aynı gün siteye girildi, üçüncü tablodakiler girilmedi. Konumlar, kaynağı ayrıca yazılanlar dışında OpenStreetMap'ten (© OpenStreetMap katkıcıları, ODbL) alındı. Açıklamalar aşağıdaki kaynaklardan özetlendi. Yerinde ya da telefonla doğrulanmadı.
 
 Fiyat düzeyi 1 (düşük) ile 3 (yüksek) arasındadır. Formda "ücretsiz" seçeneği olmadığı için açık alanlara 1 yazıldı.
 
@@ -16,6 +16,38 @@ Fiyat düzeyi 1 (düşük) ile 3 (yüksek) arasındadır. Formda "ücretsiz" se�
 | Ulukaya Şelalesi | 41.67118 | 32.76332 | 1 | Ulukaya Köyü, Ulus, Bartın | Kaya oyuğundan çıkan suyun yaklaşık 10 metreden döküldüğü şelale. |
 | Bartın Kent Müzesi | 41.63327 | 32.33719 | 1 | Hükümet Caddesi, Bartın | Kentin geçmişini, halkın bağışladığı eserlerle anlatan iki katlı müze. |
 
+## Siteye eklenenler: Gastronomi ve Kişisel Bakım
+
+Fiyat düzeyleri tahmindir; form boş bırakmaya izin vermiyor. Bu işletmelerin hâlâ açık olduğu doğrulanmalı.
+
+| Mekân | Kategori | Enlem | Boylam | Fiyat | Adres | Neyi doğrulamalı |
+|---|---|---|---|---|---|---|
+| Bartın Kent Kafe | Gastronomi | 41.63593 | 32.33504 | 1 | Kırtepe Mah. Cumhuriyet Cad. No:1, Bartın | Fiyat düzeyi |
+| Bartın Kent Lokantası | Gastronomi | 41.62895 | 32.336 | 1 | Bartın Merkez | Konum: harita noktası, belediyenin yazdığı yere (Kemer Köprü Mah. Bülent Ecevit Cad., Sosyal Tesisler yanı) yaklaşık 500 m uzak; saatler de çelişiyor |
+| Koza Pide | Gastronomi | 41.62311 | 32.33662 | 2 | Bartın Merkez | Açık adres, fiyat düzeyi |
+| Çınar Balık Restaurant | Gastronomi | 41.74866 | 32.38542 | 2 | Kum Mah., Amasra, Bartın | Açık adres, fiyat düzeyi |
+| Amasra Sofrası | Gastronomi | 41.74829 | 32.38697 | 2 | Kum Mah. General Mithat Ceylan Cad., Amasra, Bartın | Kapı no, fiyat düzeyi |
+| Özer Kuaför | Kişisel Bakım | 41.63363 | 32.33518 | 2 | Kırtepe Mah., Bartın | Açık adres, fiyat düzeyi |
+| Tarihi Kemer Hamamı | Kişisel Bakım | 41.63331 | 32.33614 | 2 | Bartın Merkez | Hamam olarak çalışıp çalışmadığı, açık adres, fiyat düzeyi |
+| Umut Cafe | Gastronomi | 41.669285 | 32.227488 | 2 | İskele Cad., İnkumu, Bartın | Konum (rehberden), fiyat düzeyi, kışın açık olup olmadığı |
+| Nero Chocolate İnkum | Gastronomi | 41.673078 | 32.230141 | 2 | İskele Cad., İnkumu, Bartın | Konum (rehberden), fiyat düzeyi, kışın açık olup olmadığı |
+| Goldbeans İnkumu | Gastronomi | 41.669224 | 32.227382 | 2 | İskele Cad. 15 Nolu Sok. No:44/A, İnkumu, Bartın | Fiyat düzeyi |
+| Sokak 12 İnkum | Gastronomi | 41.670037 | 32.228096 | 2 | İskele Mah. 12. Sok., İnkumu, Bartın | Fiyat düzeyi |
+| Kerem'in Yeri Balık Restoran | Gastronomi | 41.670278 | 32.228323 | 2 | İskele Mah. 10. Sok., İnkumu, Bartın | Fiyat düzeyi |
+| İnkum Terrace Otel & Restaurant | Gastronomi | 41.675836 | 32.229292 | 2 | İskele Mah. 2 Orman İçi, İnkumu, Bartın | Fiyat düzeyi |
+
+## İnkumu: açık olduğu doğrulanamayan kafeler
+
+Rehberlerde adı geçiyor, ama güncel olduklarını gösteren bir iz bulunamadı. Siteye girilmediler. Açık olanları işaretleyin.
+
+- Vista Cafe Beach (İskele Cad.)
+- City Coffee İnkum (İskele Cad.)
+- Belediyenin keson kuyusundan dönüştürdüğü kafe (Ağustos 2025'te açıldı; adı ve tam yeri bulunamadı)
+- Efe Cafe, Taşhan Cafe, Bodrum Café, Paşam Cafe, Uyanlar Cafe, Kum Cafe, Toprak Cafe/Teras
+- Cafe İnkum & Waffle House, Çağlar Cafe, Kumsal Cafe (Başkatip'in Yeri), Köşebaşı Kafe & Kamping, Cafe Laf Lafa
+- Dinlenti Cafe, Meet Cafe, Memeli Cafe, Dedemin Yeri, Hamdi'nin Yeri, Sahil Çay Bahçesi
+- Alaçatı İnkum Beach & Cafe & Bistro: bir rehber "firma kapanmıştır" yazıyor
+
 ## Önce bir bilgisi doğrulanmalı
 
 | Mekân | Kategori | Enlem | Boylam | Neyi doğrulamalı |
@@ -27,8 +59,7 @@ Fiyat düzeyi 1 (düşük) ile 3 (yüksek) arasındadır. Formda "ücretsiz" se�
 
 ## Ekibin bulması gereken
 
-- **Kişisel Bakım:** Güvenilir bilgi bulunamadı. Bildiğiniz 2-3 işletme ekleyin.
-- **Gastronomi:** Bartın merkezden bildiğiniz birkaç yer ekleyin.
+- **Kişisel Bakım:** Yalnızca 2 yer var. Bildiğiniz işletmeleri ekleyin.
 - **Çalışma saatleri:** Yönetici formunda bu alan yok; saatleri mekânın işletme sahibi hesabı girer.
 
 ## Kaynaklar
@@ -36,4 +67,11 @@ Fiyat düzeyi 1 (düşük) ile 3 (yüksek) arasındadır. Formda "ücretsiz" se�
 - Kale, köprü, anıt: [Onedio](https://onedio.com/haber/amasra-gezilecek-yerler-carsisindan-muzesine-amasra-gezi-rehberi-1021428), [tatilbudur](https://www.tatilbudur.com/blog/amasrada-gezilecek-yerler/), [enuygun](https://www.enuygun.com/bilgi/amasra-da-gezilecek-yerler/), [Wikivoyage](https://en.wikivoyage.org/wiki/Amasra)
 - Lav sütunları, İnkumu, şelale: [Hürriyet](https://www.hurriyet.com.tr/seyahat/bartindaki-lav-sutunlari-normallesme-surecinde-200-bin-turist-agirladi-41622190), [enuygun](https://enuygun.com/bilgi/bartin-da-gezilecek-yerler), [tatilbudur](https://www.tatilbudur.com/blog/?p=15636)
 - Müzeler: [KÜRE Ansiklopedi](https://kureansiklopedi.com/en/detay/bartin-city-museum-f7e37), [Hürriyet](https://www.hurriyet.com.tr/bir-sans-verin-ugrayin-seveceksiniz-20582310), [Wikipedia](https://www.wikipedia.org/wiki/Amasra_Museum)
+- Kent Kafe, Kent Lokantası: [Bartın Hergün](https://www.bartinhergungazetesi.com/kent-kafe-yarin-hizmete-aciliyor/29114), [Bartın Belediyesi](https://bartin.bel.tr/ilk-proje-hayata-gecirildi)
+- Amasra Sofrası: [obilet](https://blog.obilet.com/bartinda-ne-yenir-nerede-yenir/), [Nefis Yemek Tarifleri](https://www.nefisyemektarifleri.com/blog/bartinda-ne-yenir/)
+- Umut Cafe: [Fikir Bulutu](https://fikirbulutu.com/referanslar/inkumu-umut-cafe) (menü 30 Ekim 2026'da yenilenmiş), konum [com.com.tr](https://com.com.tr/bartin/merkez/kahveci/umut-cafe)
+- Nero Chocolate: [Restaurant Guru](https://restaurantguru.com/Nero-Chocolate-Inkum-Bartin) (son Google yorumu 2 ay önce)
+- Goldbeans İnkumu, Sokak 12, Kerem'in Yeri, İnkum Terrace: Şevval önerdi; adres ve konumlar Google Haritalar ile [Restaurant Guru](https://restaurantguru.com/INKUMU-KEREMIN-YERI-ET-BALIK-Bartin) (Kerem'in Yeri)
+- İnkumu'nun diğer kafeleri: [com.com.tr](https://com.com.tr/bartin/kafe), [Opendi](https://www.opendi.com.tr/bartin-merkez/324404.html), [bartin.info](https://www.bartin.info/foto-galeri/inkumunda-sira-disi-donusum), [dugun.com](https://dugun.com/kina-ve-bekarliga-veda-mekan/bartin/inkum-alacati-cafe)
+- Koza Pide, Çınar Balık, Özer Kuaför, Tarihi Kemer Hamamı: yalnızca OpenStreetMap
 - Restoranlar: [yemek.com](https://yemek.com/amasrada-ne-yenir/), [amasra.net](https://amasra.net/en/restaurants/canli-balik-restaurant/)
