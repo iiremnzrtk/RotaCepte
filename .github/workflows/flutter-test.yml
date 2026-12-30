@@ -1,0 +1,37 @@
+# PR'lardaki uygulama kodunu birleştirmeden önce dener.
+name: Flutter testi
+
+on:
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/flutter-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba # v2.9.1
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get
+      - name: Kod denetimi
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Testler
+        if: ${{ !cancelled() }}
+        run: flutter test
+      - name: Web derlemesi
+        if: ${{ !cancelled() }}
+        run: flutter build web --release

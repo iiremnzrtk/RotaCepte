@@ -275,48 +275,6 @@ class _DistrictBar extends ConsumerWidget {
   }
 }
 
-class _SeasonalBanner extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-      child: Material(
-        color: AppColors.petrolTint,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: () => context.push(Routes.seasonal),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              children: [
-                Icon(Icons.wb_sunny_outlined, color: AppColors.petrol),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Bu Mevsim Ankara & Akıllı Fiyat Planı',
-                        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink),
-                      ),
-                      Text(
-                        'Mevsime göre öneriler, rota ve bütçe hesaplayıcı',
-                        style: TextStyle(fontSize: 12, color: AppColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_right, color: AppColors.petrol),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _Message extends StatelessWidget {
   const _Message({required this.title, required this.action, required this.onAction, this.body});
 

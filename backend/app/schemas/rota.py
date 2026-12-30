@@ -7,7 +7,7 @@ ButceTipi = Literal["1", "2", "3"]
 
 
 class RotaUretimIstegi(BaseModel):
-    gun_sayisi: int = Field(ge=1, le=30)
+    gun_sayisi: int = Field(ge=1, le=7)
     butce: ButceTipi = "2"
     ilgi_alanlari: list[str] = Field(default_factory=list, max_length=15)
     il: str | None = Field(default=None, min_length=2, max_length=50)

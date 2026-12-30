@@ -37,8 +37,8 @@ abstract interface class RouteRepository {
 class ApiRouteRepository implements RouteRepository {
   const ApiRouteRepository(this._api);
 
-  /// Sunucu Gemini'yi 25 saniye bekler, sonra yedek programı döndürür.
-  static const _generateTimeout = Duration(seconds: 45);
+  /// Sunucu Gemini'yi 55 saniye bekler, sonra yedek programı döndürür.
+  static const _generateTimeout = Duration(seconds: 65);
 
   final ApiClient _api;
 
