@@ -21,5 +21,5 @@ Sonraki `main` birleştirmelerinde ikisi de kendiliğinden yenilenir. Parola ve 
 - **Ücretsiz veritabanı 30 gün sonra kapanır.** 14 gün içinde ücretli plana geçilmezse içindeki her şeyle birlikte silinir. Ücretsiz devam etmek için süre dolmadan yedek al ve veritabanını yeniden aç.
 - Render'ın ücretsiz sunucusu kullanılmayınca uyur, ilk istek yaklaşık bir dakika sürebilir.
 - Sunucu diski kalıcı değildir: yorum fotoğrafları ve ses önbelleği yeniden başlatmada silinir.
-- Veritabanında yalnızca üç kategori hazır gelir; mekânları yönetici ekler. `python -m app.seed` verisi uydurmadır, gerçek kullanıcıya gösterilmemelidir.
+- Kategoriler ve `backend/veri` içindeki şehirler ilk açılışta yüklenir; diğer mekânları yönetici ekler. Yeni şehir: `python -m app.osm_cek <plaka> <il>`, sonra dosyayı commit et. İşletmelerin açık olduğu yerinde doğrulanmadı, fiyat düzeyleri tahmindir. Veri © OpenStreetMap katkıcıları, ODbL. `python -m app.seed` verisi uydurmadır, gerçek kullanıcıya gösterilmemelidir.
 - Web sürümünde çevrimdışı paket indirilemez.
