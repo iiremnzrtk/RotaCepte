@@ -21,5 +21,5 @@ Sonraki `main` birleştirmelerinde ikisi de kendiliğinden yenilenir. Parola ve 
 - **Ücretsiz veritabanı 30 gün sonra kapanır.** 14 gün içinde ücretli plana geçilmezse içindeki her şeyle birlikte silinir. Ücretsiz devam etmek için süre dolmadan yedek al ve veritabanını yeniden aç.
 - Render'ın ücretsiz sunucusu kullanılmayınca uyur, ilk istek yaklaşık bir dakika sürebilir.
 - Sunucu diski kalıcı değildir: yorum fotoğrafları ve ses önbelleği yeniden başlatmada silinir.
-- Veritabanı boş başlar. `python -m app.seed` verisi uydurmadır, gerçek kullanıcıya gösterilmemelidir.
+- Veritabanında yalnızca üç kategori hazır gelir; mekânları yönetici ekler. `python -m app.seed` verisi uydurmadır, gerçek kullanıcıya gösterilmemelidir.
 - Web sürümünde çevrimdışı paket indirilemez.
