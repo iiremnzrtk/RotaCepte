@@ -128,3 +128,36 @@ Rehberlerde adı geçiyor, ama güncel olduklarını gösteren bir iz bulunamad�
 - İnkumu'nun diğer kafeleri: [com.com.tr](https://com.com.tr/bartin/kafe), [Opendi](https://www.opendi.com.tr/bartin-merkez/324404.html), [bartin.info](https://www.bartin.info/foto-galeri/inkumunda-sira-disi-donusum), [dugun.com](https://dugun.com/kina-ve-bekarliga-veda-mekan/bartin/inkum-alacati-cafe)
 - Koza Pide, Çınar Balık, Özer Kuaför, Tarihi Kemer Hamamı: yalnızca OpenStreetMap
 - Restoranlar: [yemek.com](https://yemek.com/amasrada-ne-yenir/), [amasra.net](https://amasra.net/en/restaurants/canli-balik-restaurant/)
+
+## Kocaeli (30 Aralık 2026)
+
+126 mekân `backend/veri/41.json` dosyasındadır: 30 gezi yeri, 96 kafe ve restoran. Sunucu açılınca veritabanına bir kez yüklenir. Şehir yüklendikten sonra dosyayı değiştirmek canlıyı değiştirmez; düzeltmeyi yönetici ekranından yapın.
+
+- **Liste ve konum:** OpenStreetMap (`python -m app.osm_cek 41 Kocaeli`), sonra elle ayıklandı. Dosyayı yeniden çekmek elle yapılan düzeltmeleri siler.
+- **Açık mı:** Google Haritalar'da 30 Aralık 2026'da tek tek arandı. Yalnızca bulunan ve "kapalı" işareti olmayanlar kaldı. Bazılarının saati Google'da da yok.
+- **Çalışma saatleri:** OpenStreetMap ve Google Haritalar. Saati bulunamayan yerler boş bırakıldı.
+- **Metinler:** Vikipedi maddeleri; Pembe Kayalar için [Kültür Envanteri](https://kulturenvanteri.com/en/yer/tas-ocagi-pembe-kayalar/).
+- **Kapalı olduğu için alınmayanlar:** Osman Hamdi Bey Müzesi (geçici), Eskihisar Kalesi, Saatçi Ali Efendi Konağı, Başiskele Balıkçısı, Başoğlu Kebap, Beyhan Kebap, Kare Restaurant, Hisar Restoran, Mekan 41, MotoLatte, SoulMate Coffee, Yağız Et & Kebap, Özler Lezzet Pazarı, Özsüt Gebze.
+- **Alınmayan diğerleri:** Google'da doğrulanamayan işletmeler, mahalle kültür merkezleri ve kişisel bakım yerleri.
+
+Fotoğraflar (Wikimedia Commons):
+
+- İzmit Saat Kulesi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Kasr-ı Hümayun Saray Müzesi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- SEKA Kâğıt Müzesi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- TCG Gayret Müze Gemisi: Kerem Barut, CC BY 2.5, Wikimedia Commons
+- Kocaeli Arkeoloji Müzesi: Aaytacc147, CC BY 4.0, Wikimedia Commons
+- İzmit Deprem Anma ve Farkındalık Müzesi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Portakal Hafız Konağı (Yerel Kültür Müzesi): Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Pertev Paşa (Yeni Cuma) Camii: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- SekaPark: Ucandairebaskani, CC BY-SA 4.0, Wikimedia Commons
+- Hereke Kalesi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Kaiser II. Wilhelm Köşkü: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- TCG Yarhisar Müze Gemisi: UcuncuUlus, CC BY-SA 4.0, Wikimedia Commons
+- Çoban Mustafa Paşa Külliyesi: aachim3, CC BY 3.0, Wikimedia Commons
+- Ormanya: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Kartepe Kayak Merkezi: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Kuzuyayla Tabiat Parkı: Kocaeligönüllüsü, CC BY-SA 4.0, Wikimedia Commons
+- Ballıkayalar Tabiat Parkı: Acar54, CC BY-SA 3.0, Wikimedia Commons
+- Uzunkum Tabiat Parkı: Gturegun, CC BY-SA 4.0, Wikimedia Commons
+- Akça Koca Bey Anıt Mezarı: Kocaeli Kameraman Şadi Akdoğan, CC BY-SA 4.0, Wikimedia Commons

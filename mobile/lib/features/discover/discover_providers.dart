@@ -105,6 +105,10 @@ final filteredPlacesProvider = Provider<AsyncValue<List<Place>>>((ref) {
 /// Mekânın hangi şehre ait olduğunu ilçe metni ve koordinattan belirler.
 String cityOfPlace(Place place) {
   final d = foldForSearch(place.district);
+  // Adres il adıyla biter; önce ona bakılır ki "Ankara Caddesi, İzmir" Ankara sayılmasın.
+  for (final city in const ['Ankara', 'Bartın', 'İzmir', 'Kocaeli']) {
+    if (d.endsWith(foldForSearch(city))) return city;
+  }
   if (d.contains('ankara')) return 'Ankara';
   if (d.contains('bartin') || d.contains('amasra') || d.contains('inkumu')) return 'Bartın';
   if (d.contains('izmir')) return 'İzmir';
@@ -115,26 +119,6 @@ String cityOfPlace(Place place) {
   if (lat >= 41.2 && lat <= 42.0 && lng >= 31.9 && lng <= 32.9) return 'Bartın';
   if (lat >= 37.8 && lat <= 39.3 && lng >= 26.1 && lng <= 28.4) return 'İzmir';
   return 'Diğer';
-}
-
-/// AI Planla'da seçilebilen şehirler, mekânı çok olandan aza. Yalnızca
-/// uygulamada bulunan Ankara mekânlarını sunucu bilmez, onlar sayılmaz.
-final plannerCitiesProvider = Provider<List<String>>((ref) {
-  final fromApi = ref.watch(placeRepositoryProvider) is ApiPlaceRepository;
-  return plannerCities(
-    ref.watch(placesProvider).value ?? const [],
-    localIds: fromApi ? {for (final place in ankaraPlaces) place.id} : const {},
-  );
-});
-
-List<String> plannerCities(List<Place> places, {Set<String> localIds = const {}}) {
-  final counts = <String, int>{};
-  for (final place in places) {
-    if (localIds.contains(place.id)) continue;
-    final city = cityOfPlace(place);
-    if (city != 'Diğer') counts[city] = (counts[city] ?? 0) + 1;
-  }
-  return counts.keys.toList()..sort((a, b) => counts[b]!.compareTo(counts[a]!));
 }
 
 List<Place> filterPlaces(

@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from app.config import settings
 from app.database import get_db
 from app.main import app
-from app.models import Kullanici, Mekan, SeyahatRotasi
+from app.models import Kategori, Kullanici, Mekan, SeyahatRotasi
 from app.schemas.rota import AiProgramSemasi, GunlukProgram, SaatlikDurak
 from app.services import hiz_siniri
 from app.services.gemini import _semayi_duzlestir
@@ -38,6 +38,7 @@ class _SahteDb:
                 enlem=41.0115,
                 boylam=28.9834,
                 fiyat_segmenti="2",
+                kategori=Kategori(kategori_adi="Gezi", modul_turu="gezi_kultur"),
             )
         }
         self._sonraki_rota_id = 1

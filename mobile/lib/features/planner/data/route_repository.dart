@@ -22,7 +22,7 @@ class PlanRequest {
   final List<String> interests;
   final String languageCode;
 
-  /// Rotanın ili; `null` ise sunucu seçer.
+  /// Rotanın ili; tek il varsa `null` kalabilir.
   final String? city;
 }
 
@@ -59,7 +59,7 @@ class ApiRouteRepository implements RouteRepository {
         'butce': '${request.budget}',
         'ilgi_alanlari': request.interests,
         'dil': request.languageCode,
-        'sehir': ?request.city,
+        'il': ?request.city,
       },
     );
     return _route(json! as Map<String, dynamic>);

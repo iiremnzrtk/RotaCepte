@@ -8,11 +8,22 @@ import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/sign_in_prompt.dart';
 import '../auth/auth_controller.dart';
+import '../discover/data/place.dart';
 import '../discover/discover_providers.dart';
 import '../profile/saved_routes.dart';
 import 'data/route_repository.dart';
 
 const _maxDays = 14;
+
+/// Adresi "ilçe, il" biçiminde olan mekânların illeri, mekânı çok olandan aza.
+List<String> routeCities(List<Place> places) {
+  final counts = <String, int>{};
+  for (final place in places) {
+    final parts = place.district.split(', ');
+    if (parts.length > 1) counts.update(parts.last, (count) => count + 1, ifAbsent: () => 1);
+  }
+  return counts.keys.toList()..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+}
 
 /// Üç adımlı sihirbaz: gün sayısı, bütçe, ilgi alanları.
 class PlannerScreen extends ConsumerStatefulWidget {
@@ -26,9 +37,9 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   static const _steps = 3;
 
   int _step = 0;
+  String? _city;
   int _days = 2;
   int _budget = 2;
-  String? _pickedCity;
   final _interests = <int>{};
   bool _loading = false;
   Object? _error;
@@ -42,14 +53,6 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     l10n.interestShopping,
     l10n.interestCare,
   ];
-
-  /// Elle seçilen, yoksa Keşfet'te seçili, o da yoksa en çok mekânı olan şehir.
-  String? _city(List<String> cities, String? filter) {
-    for (final city in [_pickedCity, filter]) {
-      if (city != null && cities.contains(city)) return city;
-    }
-    return cities.firstOrNull;
-  }
 
   void _back() => setState(() {
     _step--;
@@ -71,7 +74,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
               budget: _budget,
               interests: [for (final index in _interests) labels[index]],
               languageCode: Localizations.localeOf(context).languageCode,
-              city: _city(ref.read(plannerCitiesProvider), ref.read(cityFilterProvider)),
+              city: _city,
             ),
           );
       if (mounted) context.pushReplacement(Routes.route(route.id));
@@ -111,8 +114,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   Widget _wizard(AppLocalizations l10n) {
     final text = Theme.of(context).textTheme;
     final last = _step == _steps - 1;
-    final cities = ref.watch(plannerCitiesProvider);
-    final city = _city(cities, ref.watch(cityFilterProvider));
+    final cities = routeCities(ref.watch(placesProvider).value ?? const []);
+    final needsCity = cities.length > 1 && _city == null;
     return Column(
       children: [
         Expanded(
@@ -141,6 +144,23 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                 }, style: text.headlineSmall),
               ),
               const SizedBox(height: 24),
+              if (_step == 0 && cities.length > 1) ...[
+                Text(l10n.planCityTitle, style: text.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final city in cities)
+                      ChoiceChip(
+                        label: Text(city),
+                        selected: _city == city,
+                        onSelected: (_) => setState(() => _city = city),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+              ],
               switch (_step) {
                 0 => _DaysStep(days: _days, onChanged: (days) => setState(() => _days = days)),
                 1 => _BudgetStep(
@@ -155,23 +175,6 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                   }),
                 ),
               },
-              if (_step == 0 && cities.length > 1) ...[
-                const SizedBox(height: 32),
-                Semantics(header: true, child: Text(l10n.planCity, style: text.titleLarge)),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final option in cities)
-                      ChoiceChip(
-                        label: Text(option),
-                        selected: option == city,
-                        onSelected: (_) => setState(() => _pickedCity = option),
-                      ),
-                  ],
-                ),
-              ],
               if (_error case final error?) ...[
                 const SizedBox(height: 20),
                 Semantics(
@@ -195,7 +198,11 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
               ],
               Expanded(
                 child: FilledButton(
-                  onPressed: last ? _create : () => setState(() => _step++),
+                  onPressed: needsCity
+                      ? null
+                      : last
+                      ? _create
+                      : () => setState(() => _step++),
                   child: Text(
                     last ? l10n.createPlan : l10n.continueAction,
                     textAlign: TextAlign.center,

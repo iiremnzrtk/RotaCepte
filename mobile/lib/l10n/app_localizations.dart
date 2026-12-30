@@ -921,11 +921,11 @@ abstract class AppLocalizations {
   /// **'Adım {step} / {total}'**
   String planStep(int step, int total);
 
-  /// No description provided for @planCity.
+  /// No description provided for @planCityTitle.
   ///
   /// In tr, this message translates to:
   /// **'Hangi şehir?'**
-  String get planCity;
+  String get planCityTitle;
 
   /// No description provided for @planDaysTitle.
   ///

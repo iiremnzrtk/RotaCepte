@@ -1,13 +1,12 @@
 """AI destekli seyahat rotası üretimi ve çevrimdışı paket servisleri."""
 
 import json
-from collections import defaultdict
 from datetime import UTC, datetime
 from statistics import median
 from typing import Any
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.models import Kullanici, Mekan, SeyahatRotasi
@@ -21,69 +20,59 @@ from app.schemas.rota import (
 from app.services import gemini
 from app.services.gemini import Ileti
 from app.services.konum import mesafe_m
-from app.services.mekan import sadelestir
-
-# Gemini'ye verilen listede kategorilerin payı; dolmayan pay diğerlerine kalır.
-_PAYLAR = {"gezi_kultur": 0.5, "gastronomi": 0.4, "kisisel_bakim": 0.1}
 
 
-def _il(mekan: Mekan) -> str:
-    """Adresin son parçası: "Konak, İzmir" -> "izmir", "Bartın Merkez" -> "bartin"."""
-    return sadelestir((mekan.adres or "").rsplit(",", 1)[-1]).removesuffix(" merkez").strip()
-
-
-def _sehir_mekanlari(mekanlar: list[Mekan], sehir: str | None) -> list[Mekan]:
-    """Tek ilin mekânları; il verilmezse en çok mekânı olan."""
-    iller: dict[str, list[Mekan]] = defaultdict(list)
-    for m in mekanlar:
-        if il := _il(m):
-            iller[il].append(m)
-    if sehir is None:
-        return max(iller.values(), key=len, default=[])
-    secilen = iller.get(sadelestir(sehir).strip(), [])
-    if not secilen:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Bu şehirde kayıtlı mekân yok.")
-    return secilen
-
-
-def _rota_adaylari(mekanlar: list[Mekan], butce: str, limit: int) -> list[Mekan]:
-    """Bütçeye uyan, kategorilere dağılmış, puanı yüksek ve merkeze yakın mekânlar."""
+def _aday_mekanlar(
+    db: Session, il: str | None, butce: str = "3", limit: int = 30
+) -> list[Mekan]:
+    """Gemini'ye gönderilecek mekânlar: bütçeye uyan, gezi yerleri ve işletmeler dengeli."""
+    sorgu = select(Mekan).options(joinedload(Mekan.kategori))
+    if il:
+        # Adres "..., Kocaeli" diye biter; eski kayıtlarda "Bartın Merkez" de var.
+        sorgu = sorgu.where(
+            or_(
+                Mekan.adres.endswith(il, autoescape=True),
+                Mekan.adres.startswith(il, autoescape=True),
+            )
+        )
+    mekanlar = list(db.scalars(sorgu).all())
     mekanlar = [m for m in mekanlar if m.fiyat_segmenti <= butce] or mekanlar
     if not mekanlar:
         return []
-    # Ortanca, ilin uzak ilçelerinden etkilenmez; mekânların yoğun olduğu yeri verir.
+    # Fotoğrafı girilmiş yerler elle hazırlandı, önce onlar gelir. Eşitlikte ilin merkezine
+    # yakın olan: ortanca, mekânların yoğun olduğu yeri verir, uzak ilçelerden etkilenmez.
     merkez = median(m.enlem for m in mekanlar), median(m.boylam for m in mekanlar)
-    sirali = sorted(
-        mekanlar, key=lambda m: (-(m.ortalama_puan or 0), mesafe_m(*merkez, m.enlem, m.boylam))
+    mekanlar.sort(
+        key=lambda m: (
+            -(m.ortalama_puan or 0),
+            m.kapak_foto_url is None,
+            mesafe_m(*merkez, m.enlem, m.boylam),
+            m.mekan_id,
+        )
     )
-    secilen: list[Mekan] = []
-    for modul, pay in _PAYLAR.items():
-        uygun = [m for m in sirali if m.kategori and m.kategori.modul_turu == modul]
-        secilen += uygun[: round(limit * pay)]
-    alinan = {m.mekan_id for m in secilen}
-    kalan = [m for m in sirali if m.mekan_id not in alinan]
-    return secilen + kalan[: limit - len(secilen)]
+    gezi = [m for m in mekanlar if m.kategori.modul_turu == "gezi_kultur"][: limit * 3 // 5]
+    diger = [m for m in mekanlar if m.kategori.modul_turu != "gezi_kultur"][: limit - len(gezi)]
+    return gezi + diger
 
 
 def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> SeyahatRotasi:
     """Gemini üzerinden yapılandırılmış JSON rota üretip `seyahat_rotalari` tablosuna kaydeder."""
     dil = istek.dil or kullanici.tercih_dili or "tr"
-    sorgu = select(Mekan).options(joinedload(Mekan.kategori)).order_by(Mekan.mekan_id)
-    adaylar = _rota_adaylari(
-        _sehir_mekanlari(list(db.scalars(sorgu).all()), istek.sehir),
-        istek.butce,
-        limit=min(90, max(30, istek.gun_sayisi * 12)),
-    )
+    # Uzun rotada mekân tekrarlanmasın diye liste günle büyür.
+    limit = min(90, max(30, istek.gun_sayisi * 12))
+    mekanlar = _aday_mekanlar(db, istek.il, istek.butce, limit)
+    if istek.il and not mekanlar:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Bu şehirde kayıtlı mekân yok.")
 
     mekan_listesi = [
         {
             "mekan_id": m.mekan_id,
             "mekan_adi": m.mekan_adi,
-            "adres": m.adres or "",
             "fiyat_segmenti": m.fiyat_segmenti,
             "aciklama": m.aciklama or "",
+            "adres": m.adres or "",
         }
-        for m in adaylar
+        for m in mekanlar
     ]
     db.commit()  # Gemini beklenirken veritabanı bağlantısı havuza dönsün.
 
@@ -94,7 +83,9 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
     istem = (
         f"Dil: {dil}. {istek.gun_sayisi} günlük, bütçe seviyesi {istek.butce} (1=ekonomik, 2=orta, "
         f"3=yüksek), ilgi alanları: {', '.join(istek.ilgi_alanlari) or 'genel gezi'} olan bir "
-        f"seyahat programı oluştur. Her gün {istek.baslangic_saati} saatinde başlasın. "
+        f"seyahat programı oluştur. "
+        + (f"Bütün duraklar {istek.il} ilinde olsun. " if istek.il else "Duraklar tek ilde olsun. ")
+        + f"Her gün {istek.baslangic_saati} saatinde başlasın. "
         "Aynı güne birbirine yakın yerleri koy, bir mekânı tekrar etme. "
         f"Yalnızca şu mekânları kullan: {json.dumps(mekan_listesi, ensure_ascii=False)}"
     )

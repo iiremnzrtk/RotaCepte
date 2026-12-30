@@ -190,20 +190,13 @@ void main() {
       }),
     );
     final route = await repository.generate(
-      const PlanRequest(
-        days: 1,
-        budget: 2,
-        interests: ['Tarih'],
-        languageCode: 'tr',
-        city: 'İzmir',
-      ),
+      const PlanRequest(days: 1, budget: 2, interests: ['Tarih'], languageCode: 'tr'),
     );
     expect(body(requests.single), {
       'gun_sayisi': 1,
       'butce': '2',
       'ilgi_alanlari': ['Tarih'],
       'dil': 'tr',
-      'sehir': 'İzmir',
     });
     expect(route.id, '12');
     expect(route.placeIds, ['3', '5']);

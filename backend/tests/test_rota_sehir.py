@@ -1,4 +1,4 @@
-"""AI planlayıcının mekân seçimi: tek şehir, dengeli kategori, uydurma numara."""
+"""AI planlayıcının mekân seçimi: il, bütçe, denge, uydurma numara."""
 
 import json
 from datetime import UTC, datetime
@@ -55,33 +55,39 @@ def uret(db, istemci, monkeypatch):
     return _uret
 
 
-def test_sehir_verilmezse_en_cok_mekani_olan_il(uret):
-    yanit, liste = uret()
+def test_secilen_il_ve_denge(uret):
+    yanit, liste = uret(il="İzmir")
     assert yanit.status_code == 201
     assert len(liste) == 30
     assert {m["adres"] for m in liste} == {"Semt, İzmir"}
-    # Kafe ve restoranlar çoğunlukta olsa da gezi yerleri listede yer bulur.
-    assert sum("gezi_kultur" in m["mekan_adi"] for m in liste) >= 15
+    assert sum("gezi_kultur" in m["mekan_adi"] for m in liste) == 18
 
 
-@pytest.mark.parametrize("sehir", ["Bartın", "bartin", "BARTIN"])
-def test_secilen_sehir(uret, sehir):
-    yanit, liste = uret(sehir=sehir)
-    assert yanit.status_code == 201
-    assert {m["adres"] for m in liste} == {"Semt, Bartın", "Bartın Merkez"}
+def test_il_merkezi_yazilan_adres(uret):
+    assert {m["adres"] for m in uret(il="Bartın")[1]} == {"Semt, Bartın", "Bartın Merkez"}
+
+
+def test_uzun_rotada_liste_buyur(uret):
+    assert len(uret(il="İzmir", gun_sayisi=5)[1]) == 60
+
+
+def test_merkeze_yakin_olan_once(uret):
+    gezi = [m["mekan_adi"] for m in uret(il="İzmir")[1] if "gezi_kultur" in m["mekan_adi"]]
+    # Enlem sırayla artıyor, ortanca 60 restoran yüzünden 25'inci dolayında.
+    assert "İzmir gezi_kultur 25" in gezi and "İzmir gezi_kultur 0" not in gezi
 
 
 def test_butceyi_asan_mekan_onerilmez(uret):
-    assert all(m["fiyat_segmenti"] <= "2" for m in uret(butce="2")[1])
-    assert any(m["fiyat_segmenti"] == "3" for m in uret(butce="3")[1])
+    assert all(m["fiyat_segmenti"] <= "2" for m in uret(il="İzmir", butce="2", gun_sayisi=7)[1])
+    assert any(m["fiyat_segmenti"] == "3" for m in uret(il="İzmir", butce="3", gun_sayisi=7)[1])
 
 
 def test_uydurma_mekan_numarasi_temizlenir(uret):
-    yanit, liste = uret()
+    yanit, liste = uret(il="İzmir")
     duraklar = yanit.json()["ai_program_json"]["gunler"][0]["duraklar"]
     assert [d["mekan_id"] for d in duraklar] == [liste[0]["mekan_id"], None]
 
 
 def test_mekani_olmayan_sehir_404(uret):
-    yanit, liste = uret(sehir="Muş")
+    yanit, liste = uret(il="Muş")
     assert (yanit.status_code, liste) == (404, [])

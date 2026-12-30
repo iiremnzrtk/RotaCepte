@@ -3105,6 +3105,19 @@
             "maxItems": 15,
             "title": "Ilgi Alanlari"
           },
+          "il": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Il"
+          },
           "baslangic_saati": {
             "type": "string",
             "pattern": "^\\d{2}:\\d{2}$",
@@ -3128,20 +3141,6 @@
             "type": "boolean",
             "title": "Cevrimdisi Paket",
             "default": false
-          },
-          "sehir": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 60,
-                "minLength": 2
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sehir",
-            "description": "Rotanın ili (ör. İzmir). Boşsa en çok mekânı olan il seçilir"
           }
         },
         "type": "object",

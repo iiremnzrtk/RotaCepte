@@ -10,15 +10,10 @@ class RotaUretimIstegi(BaseModel):
     gun_sayisi: int = Field(ge=1, le=30)
     butce: ButceTipi = "2"
     ilgi_alanlari: list[str] = Field(default_factory=list, max_length=15)
+    il: str | None = Field(default=None, min_length=2, max_length=50)
     baslangic_saati: str = Field(default="09:00", pattern=r"^\d{2}:\d{2}$")
     dil: str | None = Field(default=None, min_length=2, max_length=10)
     cevrimdisi_paket: bool = False
-    sehir: str | None = Field(
-        default=None,
-        min_length=2,
-        max_length=60,
-        description="Rotanın ili (ör. İzmir). Boşsa en çok mekânı olan il seçilir",
-    )
 
 
 class SaatlikDurak(BaseModel):
