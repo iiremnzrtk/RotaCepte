@@ -14,7 +14,7 @@ _HARFLER = ("ÇĞİIÖŞÜÂÎÛçğıöşüâîû", "cgiiosuaiucgiosuaiu")
 _CEVIRI = str.maketrans(*_HARFLER)
 
 
-def _sadelestir(metin: str) -> str:
+def sadelestir(metin: str) -> str:
     return unicodedata.normalize("NFC", metin).translate(_CEVIRI).lower()
 
 
@@ -52,7 +52,7 @@ def mekan_ara(
     if butce is not None:
         kosullar.append(Mekan.fiyat_segmenti == butce)
     # Her kelime ad, açıklama, adres veya spesiyallerin birinde geçmeli.
-    for kelime in _sadelestir(q or "").split():
+    for kelime in sadelestir(q or "").split():
         kosullar.append(
             or_(
                 *(_iceriyor(s, kelime) for s in (Mekan.mekan_adi, Mekan.aciklama, Mekan.adres)),
@@ -121,7 +121,7 @@ def kelimeyle_bul(
     mekan_ara'dan farkı: sözcüklerin hepsi değil herhangi biri yeter, Türkçe ekler gevşek
     eşleşir ("müzeye" ile "Müzesi"), duraklar ve hat kodları da aranır.
     """
-    kelimeler = dict.fromkeys(re.findall(r"[^\W_]+", _sadelestir(metin)))
+    kelimeler = dict.fromkeys(re.findall(r"[^\W_]+", sadelestir(metin)))
     puanlar = []
     for kelime in [k for k in kelimeler if len(k) > 1 and k not in _ETKISIZ][:12]:
         hat = func.lower(UlasimHatti.hat_kodu) == kelime

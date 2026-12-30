@@ -3128,6 +3128,20 @@
             "type": "boolean",
             "title": "Cevrimdisi Paket",
             "default": false
+          },
+          "sehir": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sehir",
+            "description": "Rotanın ili (ör. İzmir). Boşsa en çok mekânı olan il seçilir"
           }
         },
         "type": "object",
