@@ -423,6 +423,12 @@ abstract class AppLocalizations {
   /// **'Sesli rehber'**
   String get audioGuide;
 
+  /// No description provided for @audioPreparing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlatım hazırlanıyor. İlk seferde biraz sürebilir.'**
+  String get audioPreparing;
+
   /// No description provided for @audioSample.
   ///
   /// In tr, this message translates to:
@@ -582,7 +588,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearbyGuideBody.
   ///
   /// In tr, this message translates to:
-  /// **'Tarihi ve kültürel yerlere yaklaşınca haber verir, kaydı varsa anlatımı başlatır.'**
+  /// **'Tarihi ve kültürel yerlere yaklaşınca haber verir, varsa anlatımı başlatır.'**
   String get nearbyGuideBody;
 
   /// No description provided for @nearbyTitle.

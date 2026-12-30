@@ -76,7 +76,7 @@ class _Details extends StatelessWidget {
         PlaceFacts(place),
         const SizedBox(height: 16),
         Text(place.description.of(language), style: text.bodyLarge),
-        if (place.hasAudioGuide) ...[const SizedBox(height: 20), AudioGuideControl(place: place)],
+        AudioGuideSection(place: place, topSpacing: 20),
         _SectionTitle(l10n.openingHours),
         OpenStatus(place),
         const SizedBox(height: 8),

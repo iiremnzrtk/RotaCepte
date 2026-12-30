@@ -13,6 +13,7 @@ import 'package:rotacepte/features/assistant/data/voice.dart';
 import 'package:rotacepte/features/auth/auth_controller.dart';
 import 'package:rotacepte/features/auth/data/api_auth_repository.dart';
 import 'package:rotacepte/features/auth/data/auth_repository.dart';
+import 'package:rotacepte/features/guide/guide_narration.dart';
 import 'package:rotacepte/features/planner/data/route_repository.dart';
 import 'package:rotacepte/features/profile/saved_routes.dart';
 
@@ -41,6 +42,31 @@ void main() {
 
   Matcher throwsStatus(int status) =>
       throwsA(isA<ApiException>().having((e) => e.statusCode, 'statusCode', status));
+
+  test('sesli rehber: dil gider, ses adresi tamamlanır, hata iletilir', () async {
+    const path = 'GET /v1/places/3/audio-guide';
+    final uri = await ApiGuideNarration(
+      api({
+        path: (
+          200,
+          {
+            'mekan_id': 3,
+            'mekan_adi': 'Müze',
+            'dil': 'en',
+            'metin': 'Welcome.',
+            'ses_url': '/places/3/audio-guide/file?lang=en',
+            'onbellekten': false,
+          },
+        ),
+      }),
+    ).prepare('3', language: 'en');
+    expect(requests.single.url.query, 'lang=en');
+    expect(uri.toString(), 'https://api.example/places/3/audio-guide/file?lang=en');
+    await expectLater(
+      ApiGuideNarration(api({path: (503, null)})).prepare('3', language: 'tr'),
+      throwsStatus(503),
+    );
+  });
 
   test('sohbet: sözleşme alanları, geçmiş sınırı ve kaynaklar', () async {
     final service = ApiAssistantService(

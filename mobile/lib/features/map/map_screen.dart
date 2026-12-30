@@ -290,10 +290,7 @@ class _SelectedPlace extends ConsumerWidget {
             TransitStopTile(connection.stop, transferTo: connection.transferTo),
           Text(l10n.connectionNote, style: text.bodySmall?.copyWith(color: AppColors.muted)),
         ],
-        if (place.hasAudioGuide) ...[
-          const SizedBox(height: 16),
-          AudioGuideControl(key: ValueKey(place.id), place: place),
-        ],
+        AudioGuideSection(place: place, topSpacing: 16),
         const SizedBox(height: 16),
         OutlinedButton(
           onPressed: () => context.go(Routes.place(place.id)),

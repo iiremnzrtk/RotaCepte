@@ -59,4 +59,4 @@ Android derlemesi JDK 21, iOS derlemesi en az iOS 15.5 ister.
 - Galeriden fotoğraf seçme, mikrofon, seslendirme, GPS, bildirim, ses ve çevrimdışı paket gerçek cihazda veya emülatörde henüz denenmedi.
 - KVKK metni taslaktır. `docs/kvkk-aydinlatma-metni.md` gelince `kvkkBody` metni değişir.
 - Yapay zekâ, yorum, işletme ve yönetici ekranları sözleşmeye göre sahte yanıtlarla test edildi, çalışan backend ile henüz denenmedi.
-- Kaydı olmayan sesli rehberde yalnızca süre ilerler.
+- Sesli rehber `GET /places/{id}/audio-guide` ile uygulamanın dilinde hazırlatılır; gerçek ses üretimi (Gemini anahtarıyla) henüz denenmedi. Çevrimdışı pakete, indirildiği andaki dilin kaydı girer; sunucunun hazırlayamadığı kayıt pakette olmaz. Sahte veride yalnızca süre ilerler.
