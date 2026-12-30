@@ -64,4 +64,11 @@ void main() {
     expect(filterPlaces(all, city: 'Bartın'), hasLength(2));
     expect(filterPlaces(all, city: 'İzmir').single.id, 'izmir-test');
   });
+
+  test('şehir, adresin sonundaki ilden belirlenir', () {
+    Place at(String district) =>
+        Place.fromJson({...mockPlaces.first.toJson(), 'district': district});
+    expect(cityOfPlace(at('Ankara Caddesi, Bornova, İzmir')), 'İzmir');
+    expect(cityOfPlace(at('Kefken, Kandıra, Kocaeli')), 'Kocaeli');
+  });
 }

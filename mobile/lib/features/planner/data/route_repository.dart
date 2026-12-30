@@ -12,6 +12,7 @@ class PlanRequest {
     required this.budget,
     required this.interests,
     required this.languageCode,
+    this.city,
   });
 
   final int days;
@@ -20,6 +21,9 @@ class PlanRequest {
   final int budget;
   final List<String> interests;
   final String languageCode;
+
+  /// Rotanın ili; tek il varsa `null` kalabilir.
+  final String? city;
 }
 
 /// Faz 5 rota uçlarının mobil karşılığı.
@@ -55,6 +59,7 @@ class ApiRouteRepository implements RouteRepository {
         'butce': '${request.budget}',
         'ilgi_alanlari': request.interests,
         'dil': request.languageCode,
+        'il': ?request.city,
       },
     );
     return _route(json! as Map<String, dynamic>);

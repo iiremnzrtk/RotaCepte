@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session, joinedload
 
 from app.models import Kullanici, Mekan, SeyahatRotasi
 from app.schemas.rota import (
@@ -20,10 +20,31 @@ from app.services import gemini
 from app.services.gemini import Ileti
 
 
+def _aday_mekanlar(db: Session, il: str | None) -> list[Mekan]:
+    """Gemini'ye gönderilecek en çok 30 mekân: gezi yerleri ve işletmeler dengeli."""
+    sorgu = select(Mekan).options(joinedload(Mekan.kategori))
+    if il:
+        # Adres "..., Kocaeli" diye biter; eski kayıtlarda "Bartın Merkez" de var.
+        sorgu = sorgu.where(
+            or_(
+                Mekan.adres.endswith(il, autoescape=True),
+                Mekan.adres.startswith(il, autoescape=True),
+            )
+        )
+    # Fotoğrafı girilmiş yerler elle hazırlandı, önce onlar gelir.
+    sorgu = sorgu.order_by(
+        Mekan.ortalama_puan.desc(), Mekan.kapak_foto_url.is_(None), Mekan.mekan_id
+    )
+    mekanlar = list(db.scalars(sorgu).all())
+    gezi = [m for m in mekanlar if m.kategori.modul_turu == "gezi_kultur"][:18]
+    diger = [m for m in mekanlar if m.kategori.modul_turu != "gezi_kultur"][: 30 - len(gezi)]
+    return gezi + diger
+
+
 def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> SeyahatRotasi:
     """Gemini üzerinden yapılandırılmış JSON rota üretip `seyahat_rotalari` tablosuna kaydeder."""
     dil = istek.dil or kullanici.tercih_dili or "tr"
-    mekanlar = list(db.scalars(select(Mekan).order_by(Mekan.mekan_id)).all())
+    mekanlar = _aday_mekanlar(db, istek.il)
 
     mekan_listesi = [
         {
@@ -31,8 +52,9 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
             "mekan_adi": m.mekan_adi,
             "fiyat_segmenti": m.fiyat_segmenti,
             "aciklama": m.aciklama or "",
+            "adres": m.adres or "",
         }
-        for m in mekanlar[:30]
+        for m in mekanlar
     ]
     db.commit()  # Gemini beklenirken veritabanı bağlantısı havuza dönsün.
 
@@ -43,7 +65,9 @@ def rota_olustur(db: Session, kullanici: Kullanici, istek: RotaUretimIstegi) -> 
     istem = (
         f"Dil: {dil}. {istek.gun_sayisi} günlük, bütçe seviyesi {istek.butce} (1=ekonomik, 2=orta, "
         f"3=yüksek), ilgi alanları: {', '.join(istek.ilgi_alanlari) or 'genel gezi'} olan bir "
-        f"seyahat programı oluştur. Her gün {istek.baslangic_saati} saatinde başlasın. "
+        f"seyahat programı oluştur. "
+        + (f"Bütün duraklar {istek.il} ilinde olsun. " if istek.il else "Duraklar tek ilde olsun. ")
+        + f"Her gün {istek.baslangic_saati} saatinde başlasın. "
         f"Mümkünse şu mekânları kullan: {json.dumps(mekan_listesi, ensure_ascii=False)}"
     )
     program = gemini.json_uret(
