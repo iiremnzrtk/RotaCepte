@@ -2,30 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../offline/data/offline_pack.dart';
 import '../offline/offline_fallback.dart';
-import 'data/ankara_places.dart';
-import 'data/api_place_repository.dart';
 import 'data/place.dart';
 import 'data/place_repository.dart';
 
 /// Bağlantı yoksa indirilmiş paketlerdeki mekânlar gösterilir.
 final placesProvider = FutureProvider<List<Place>>((ref) async {
-  final repository = ref.watch(placeRepositoryProvider);
   try {
-    final remote = await preferOfflineWhenSlow(ref, repository.fetchPlaces);
-    if (repository is ApiPlaceRepository) {
-      final seen = {for (final p in remote) p.id};
-      return [...remote, for (final p in ankaraPlaces) if (!seen.contains(p.id)) p];
-    }
-    return remote;
+    final repository = ref.watch(placeRepositoryProvider);
+    return await preferOfflineWhenSlow(ref, repository.fetchPlaces);
   } catch (_) {
     final offline = await offlinePacksOrNull(ref);
     final places = {
       for (final pack in offline?.packs.values ?? const <OfflinePack>[])
         for (final place in pack.places) place.id: place,
     };
-    if (repository is ApiPlaceRepository) {
-      return [...ankaraPlaces, ...places.values];
-    }
     if (places.isEmpty) rethrow;
     return places.values.toList();
   }
@@ -33,12 +23,8 @@ final placesProvider = FutureProvider<List<Place>>((ref) async {
 
 /// Durakları ve spesiyalleriyle tek mekân; bulunamazsa `null`.
 final placeDetailProvider = FutureProvider.autoDispose.family<Place?, String>((ref, id) async {
-  final repository = ref.watch(placeRepositoryProvider);
-  if (repository is ApiPlaceRepository) {
-    final local = ankaraPlaces.where((p) => p.id == id).firstOrNull;
-    if (local != null) return local;
-  }
   try {
+    final repository = ref.watch(placeRepositoryProvider);
     return await preferOfflineWhenSlow(ref, () => repository.fetchPlace(id));
   } catch (_) {
     final place = (await offlinePacksOrNull(ref))?.place(id);
