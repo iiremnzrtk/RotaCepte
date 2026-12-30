@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/place.dart';
-import 'place_cover.dart';
 import 'place_labels.dart';
 
 class PlaceCard extends StatelessWidget {
