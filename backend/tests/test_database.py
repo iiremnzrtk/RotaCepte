@@ -2,7 +2,7 @@ from datetime import UTC, datetime, time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import delete, func, inspect, select
+from sqlalchemy import delete, func, insert, inspect, select
 from sqlalchemy.exc import IntegrityError
 
 from alembic import command
@@ -19,7 +19,7 @@ from app.models import (
     YorumPuan,
     YorumRaporu,
 )
-from app.seed import seed
+from app.seed import KATEGORILER, seed
 
 
 def kullanici(eposta="a@example.com", **kw):
@@ -130,8 +130,13 @@ def test_mekani_olan_kategori_silinemez(db, veri):
         db.execute(delete(Kategori))
 
 
+def test_kategoriler_gecisle_gelir(db):
+    satirlar = db.execute(select(Kategori.kategori_adi, Kategori.modul_turu, Kategori.ikon_kodu))
+    assert {tuple(s) for s in satirlar} == set(KATEGORILER)
+
+
 def test_seed_tekrar_calisinca_cogaltmaz(db):
-    assert seed(db) == (3, 5)
+    assert seed(db) == (0, 5)  # kategoriler geçişle gelir
     assert seed(db) == (0, 0)
     for m in db.scalars(select(Mekan)):
         assert len(m.calisma_saatleri) == 7
@@ -149,3 +154,19 @@ def test_gecis_geri_alinip_yeniden_uygulanir(alembic_cfg):
     command.downgrade(alembic_cfg, "base")
     assert set(inspect(engine).get_table_names()) == {"alembic_version"}
     command.upgrade(alembic_cfg, "head")
+
+
+def test_kategori_gecisi_var_olani_bozmaz(alembic_cfg):
+    command.downgrade(alembic_cfg, "0002")
+    try:
+        with engine.begin() as c:
+            assert c.scalar(select(func.count()).select_from(Kategori)) == 0
+            c.execute(insert(Kategori).values(kategori_adi="Gastronomi", modul_turu="eski"))
+        command.upgrade(alembic_cfg, "head")
+        with engine.connect() as c:
+            turler = dict(c.execute(select(Kategori.kategori_adi, Kategori.modul_turu)).all())
+        assert len(turler) == 3
+        assert turler["Gastronomi"] == "eski"
+    finally:
+        command.downgrade(alembic_cfg, "0002")
+        command.upgrade(alembic_cfg, "head")
