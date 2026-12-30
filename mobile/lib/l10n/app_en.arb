@@ -141,6 +141,7 @@
   "sampleData": "Sample data: not connected to the server.",
   "planStep": "Step {step} of {total}",
   "planCityTitle": "Which city?",
+  "planStartTitle": "Which day do you start?",
   "planDaysTitle": "How many days are you staying?",
   "planDaysValue": "{count, plural, one{1 day} other{{count} days}}",
   "fewerDays": "One day less",

@@ -13,6 +13,7 @@ class PlanRequest {
     required this.interests,
     required this.languageCode,
     this.city,
+    this.startDate,
   });
 
   final int days;
@@ -24,6 +25,9 @@ class PlanRequest {
 
   /// Rotanın ili; tek il varsa `null` kalabilir.
   final String? city;
+
+  /// İlk gün; sunucu durakları o günlerin çalışma saatlerine uydurur.
+  final DateTime? startDate;
 }
 
 /// Faz 5 rota uçlarının mobil karşılığı.
@@ -37,7 +41,7 @@ abstract interface class RouteRepository {
 class ApiRouteRepository implements RouteRepository {
   const ApiRouteRepository(this._api);
 
-  /// Sunucu Gemini'yi 25 saniye bekler, sonra yedek programı döndürür.
+  /// Sunucu Gemini'yi en çok 35 saniye bekler.
   static const _generateTimeout = Duration(seconds: 45);
 
   final ApiClient _api;
@@ -60,6 +64,7 @@ class ApiRouteRepository implements RouteRepository {
         'ilgi_alanlari': request.interests,
         'dil': request.languageCode,
         'il': ?request.city,
+        'baslangic_tarihi': ?request.startDate?.toIso8601String().substring(0, 10),
       },
     );
     return _route(json! as Map<String, dynamic>);

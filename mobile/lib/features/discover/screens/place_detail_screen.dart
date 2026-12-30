@@ -13,7 +13,6 @@ import '../data/place.dart';
 import '../data/place_insights.dart';
 import '../discover_providers.dart';
 import '../widgets/audio_guide_control.dart';
-import '../widgets/place_cover.dart';
 import '../widgets/place_labels.dart';
 import '../widgets/transit_stop_tile.dart';
 

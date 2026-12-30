@@ -190,13 +190,22 @@ void main() {
       }),
     );
     final route = await repository.generate(
-      const PlanRequest(days: 1, budget: 2, interests: ['Tarih'], languageCode: 'tr'),
+      PlanRequest(
+        days: 1,
+        budget: 2,
+        interests: const ['Tarih'],
+        languageCode: 'tr',
+        city: 'Kocaeli',
+        startDate: DateTime(2027, 1, 4),
+      ),
     );
     expect(body(requests.single), {
       'gun_sayisi': 1,
       'butce': '2',
       'ilgi_alanlari': ['Tarih'],
       'dil': 'tr',
+      'il': 'Kocaeli',
+      'baslangic_tarihi': '2027-01-04',
     });
     expect(route.id, '12');
     expect(route.placeIds, ['3', '5']);

@@ -3118,6 +3118,18 @@
             ],
             "title": "Il"
           },
+          "baslangic_tarihi": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baslangic Tarihi"
+          },
           "baslangic_saati": {
             "type": "string",
             "pattern": "^\\d{2}:\\d{2}$",

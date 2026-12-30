@@ -39,6 +39,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   int _step = 0;
   String? _city;
   int _days = 2;
+  DateTime _start = DateUtils.dateOnly(DateTime.now().add(const Duration(days: 1)));
   int _budget = 2;
   final _interests = <int>{};
   bool _loading = false;
@@ -59,6 +60,17 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     _error = null;
   });
 
+  Future<void> _pickStart() async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _start,
+      firstDate: today,
+      lastDate: DateTime(today.year + 1, today.month, today.day),
+    );
+    if (picked != null && mounted) setState(() => _start = picked);
+  }
+
   Future<void> _create() async {
     final labels = _interestLabels(AppLocalizations.of(context));
     setState(() {
@@ -75,6 +87,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
               interests: [for (final index in _interests) labels[index]],
               languageCode: Localizations.localeOf(context).languageCode,
               city: _city,
+              startDate: _start,
             ),
           );
       if (mounted) context.pushReplacement(Routes.route(route.id));
@@ -158,6 +171,19 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                         onSelected: (_) => setState(() => _city = city),
                       ),
                   ],
+                ),
+                const SizedBox(height: 24),
+              ],
+              if (_step == 0) ...[
+                Text(l10n.planStartTitle, style: text.titleMedium),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: _pickStart,
+                    icon: const Icon(Icons.calendar_today_outlined),
+                    label: Text(MaterialLocalizations.of(context).formatFullDate(_start)),
+                  ),
                 ),
                 const SizedBox(height: 24),
               ],
