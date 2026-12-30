@@ -44,6 +44,7 @@
   "clearFilters": "Filtreleri kaldır",
   "loadError": "Mekânlar yüklenemedi.",
   "retry": "Yeniden dene",
+  "serverWaking": "Sunucu uyanıyor. İlk açılış bir dakika kadar sürebilir.",
   "openNow": "Şu an açık",
   "closedNow": "Şu an kapalı",
   "closed": "Kapalı",

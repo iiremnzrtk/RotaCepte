@@ -143,6 +143,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get retry => 'Yeniden dene';
 
   @override
+  String get serverWaking => 'Sunucu uyanıyor. İlk açılış bir dakika kadar sürebilir.';
+
+  @override
   String get openNow => 'Şu an açık';
 
   @override

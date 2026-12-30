@@ -22,8 +22,6 @@ class ApiException implements Exception {
 class ApiClient {
   const ApiClient(this._baseUrl, this._client, this._storage);
 
-  static const _timeout = Duration(seconds: 10);
-
   final Uri _baseUrl;
   final http.Client _client;
   final TokenStorage _storage;
@@ -40,7 +38,7 @@ class ApiClient {
     String path, {
     Object? body,
     String? token,
-    Duration timeout = _timeout,
+    Duration timeout = serverTimeout,
   }) {
     final request = http.Request(method, _uri(path));
     if (body != null) {
@@ -54,7 +52,7 @@ class ApiClient {
     String path, {
     required http.MultipartFile file,
     Map<String, String> fields = const {},
-    Duration timeout = _timeout,
+    Duration timeout = serverTimeout,
   }) {
     final request = http.MultipartRequest('POST', _uri(path))
       ..files.add(file)

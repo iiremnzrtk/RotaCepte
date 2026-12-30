@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/server_wait.dart';
 import '../../map/map_providers.dart';
 import '../../reviews/reviews_controller.dart';
 import '../../reviews/widgets/reviews_section.dart';
@@ -41,7 +42,7 @@ class PlaceDetailScreen extends ConsumerWidget {
               child: detail.hasError
                   ? Text(l10n.loadError)
                   : detail.isLoading
-                  ? const CircularProgressIndicator()
+                  ? const ServerLoading()
                   : Text(l10n.placeNotFound),
             ),
     );

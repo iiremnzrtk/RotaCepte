@@ -44,6 +44,7 @@
   "clearFilters": "Remove filters",
   "loadError": "Places could not be loaded.",
   "retry": "Try again",
+  "serverWaking": "The server is waking up. The first start can take about a minute.",
   "openNow": "Open now",
   "closedNow": "Closed now",
   "closed": "Closed",

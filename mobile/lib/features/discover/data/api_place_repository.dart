@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../../core/config/app_config.dart';
 import '../../../core/geo/geo_point.dart';
 import 'place.dart';
 import 'place_repository.dart';
@@ -11,7 +12,6 @@ class ApiPlaceRepository implements PlaceRepository {
   const ApiPlaceRepository(this._baseUrl, this._client);
 
   static const _pageSize = 100;
-  static const _timeout = Duration(seconds: 8);
 
   final Uri _baseUrl;
   final http.Client _client;
@@ -37,7 +37,7 @@ class ApiPlaceRepository implements PlaceRepository {
   Future<Map<String, dynamic>?> _get(String path, [Map<String, String>? query]) async {
     final base = _baseUrl.toString().replaceFirst(RegExp(r'/+$'), '');
     final uri = Uri.parse('$base/$path').replace(queryParameters: query);
-    final response = await _client.get(uri).timeout(_timeout);
+    final response = await _client.get(uri).timeout(serverTimeout);
     if (response.statusCode == 404) return null;
     if (response.statusCode != 200) {
       throw http.ClientException('HTTP ${response.statusCode}', uri);

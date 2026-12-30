@@ -143,6 +143,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get serverWaking => 'The server is waking up. The first start can take about a minute.';
+
+  @override
   String get openNow => 'Open now';
 
   @override

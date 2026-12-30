@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/server_wait.dart';
 import '../data/place.dart';
 import '../discover_providers.dart';
 import '../widgets/place_card.dart';
@@ -68,12 +69,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onAction: () => ref.invalidate(placesProvider),
                 ),
               ],
-              _ => const [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ],
+              _ => const [SliverFillRemaining(hasScrollBody: false, child: ServerLoading())],
             },
           ],
         ),

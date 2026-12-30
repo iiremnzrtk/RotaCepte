@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage/token_storage.dart';
+import '../offline/offline_fallback.dart';
 import 'data/auth_repository.dart';
 
 sealed class Session {
@@ -45,7 +46,7 @@ class AuthController extends AsyncNotifier<Session> {
     final token = await _storage.read();
     if (token == null) return const SignedOut();
     try {
-      return SignedIn(await _repository.me(token));
+      return SignedIn(await preferOfflineWhenSlow(ref, () => _repository.me(token)));
     } on AuthException {
       await _storage.clear();
       return const SignedOut();

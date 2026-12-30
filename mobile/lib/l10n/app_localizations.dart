@@ -351,6 +351,12 @@ abstract class AppLocalizations {
   /// **'Yeniden dene'**
   String get retry;
 
+  /// No description provided for @serverWaking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucu uyanıyor. İlk açılış bir dakika kadar sürebilir.'**
+  String get serverWaking;
+
   /// No description provided for @openNow.
   ///
   /// In tr, this message translates to:

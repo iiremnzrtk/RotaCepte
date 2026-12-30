@@ -21,6 +21,7 @@ import '../../features/planner/planner_screen.dart';
 import '../../features/planner/route_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/shell/app_shell.dart';
+import '../../shared/server_wait.dart';
 import '../settings/locale_controller.dart';
 
 abstract final class Routes {
@@ -103,7 +104,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: Routes.splash,
-        builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (_, _) => const Scaffold(body: ServerLoading()),
       ),
       GoRoute(path: Routes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
