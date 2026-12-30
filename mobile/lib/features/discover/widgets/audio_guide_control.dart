@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../assistant/data/voice.dart';
 import '../../guide/guide_narration.dart';
 import '../../guide/guide_playback.dart';
 import '../data/place.dart';
@@ -45,6 +46,7 @@ class _AudioGuideControlState extends ConsumerState<AudioGuideControl> {
   void initState() {
     super.initState();
     _playback;
+    ref.read(speechOutputProvider).prepare().ignore();
   }
 
   @override

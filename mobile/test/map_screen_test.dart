@@ -98,6 +98,7 @@ void main() {
       location: location,
       narration: narration,
       audio: audio,
+      speech: FakeSpeech()..available = false,
     );
     await tapText(tester, 'Harita & Ulaşım');
     await tester.tap(find.byType(Switch));
@@ -109,10 +110,64 @@ void main() {
     expect(audio.playing, isTrue);
   });
 
+  testWidgets('mekân sayfasında açıklama cihaz sesiyle okunur, durur ve biter', (tester) async {
+    final narration = FakeNarration();
+    final speech = FakeSpeech();
+    await pumpApp(tester, token: sessionToken, narration: narration, speech: speech);
+    await tapText(tester, 'Kale Seyir Terası');
+    await tester.scrollUntilVisible(
+      find.byTooltip('Oynat'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byTooltip('Oynat'));
+    await tester.pump(const Duration(seconds: 2));
+    expect(speech.spoken.single.language, 'tr');
+    expect(speech.spoken.single.text, isNotEmpty);
+    expect(find.textContaining('0:02'), findsOneWidget);
+    await tester.tap(find.byTooltip('Duraklat'));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byTooltip('Oynat'), findsOneWidget);
+    expect(speech.stopped, isPositive);
+
+    await tester.tap(find.byTooltip('Oynat'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(speech.spoken, hasLength(2));
+    speech.finish();
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Oynat'), findsOneWidget);
+    expect(narration.asked, isEmpty);
+  });
+
+  testWidgets('İngilizce kayıt hazırlanamazsa Türkçe açıklama okunur', (tester) async {
+    final narration = FakeNarration()..error = StateError('502');
+    final speech = FakeSpeech();
+    await pumpApp(tester, token: sessionToken, locale: 'en', narration: narration, speech: speech);
+    await tapText(tester, 'Castle Viewpoint');
+    await tester.scrollUntilVisible(
+      find.byTooltip('Play'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byTooltip('Play'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(narration.asked.single.language, 'en');
+    expect(speech.spoken.single.language, 'tr');
+    speech.finish();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('mekân sayfasında anlatım hazırlanır, büyük yazıda taşmaz', (tester) async {
     final narration = FakeNarration()..ready = Completer();
     final audio = FakeAudio();
-    await pumpApp(tester, token: sessionToken, textScale: 2, narration: narration, audio: audio);
+    await pumpApp(
+      tester,
+      token: sessionToken,
+      textScale: 2,
+      narration: narration,
+      audio: audio,
+      speech: FakeSpeech()..available = false,
+    );
     await tapText(tester, 'Kale Seyir Terası');
     await tester.scrollUntilVisible(
       find.byTooltip('Oynat'),

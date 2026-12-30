@@ -293,7 +293,12 @@ class FakeSpeech implements SpeechOutput {
   }
 
   @override
-  Future<void> stop() async {}
+  Future<void> prepare() async {}
+
+  int stopped = 0;
+
+  @override
+  Future<void> stop() async => stopped++;
 }
 
 /// Dosya sistemi olmadan çalışan depo.
