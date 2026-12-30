@@ -4,20 +4,21 @@
 | :--- | :--- |
 | Web ekranı | GitHub Pages: `https://iiremnzrtk.github.io/RotaCepte/` |
 | API | Render, ücretsiz plan (`render.yaml`) |
-| Veritabanı | Neon, ücretsiz plan (PostgreSQL 17) |
+| Veritabanı | Render, ücretsiz plan (PostgreSQL 17, `render.yaml`) |
 
 ## İlk kurulum
 
-1. **Neon:** Hesap aç, PostgreSQL 17 ile Frankfurt bölgesinde proje oluştur. Bağlantı bilgisinde "Connection pooling" kapalıyken host, veritabanı, kullanıcı ve parolayı al.
-2. **Render:** Hesap aç, **New > Blueprint** ile bu depoyu seç. Sorulan `POSTGRES_*` değerlerini ve `GEMINI_API_KEY`'i panelde gir. Tablolar ilk açılışta kurulur.
-3. Render'ın verdiği adresin sonuna `/health` ekleyip aç: `{"durum":"ok"}` görünmeli.
-4. **GitHub (depo sahibi):** Settings > Pages > Source: **GitHub Actions**. Settings > Secrets and variables > Actions > Variables: `API_BASE_URL` = Render adresi (`https://...`).
-5. Actions > **Web yayını** > **Run workflow**.
+1. **Render:** **New > Blueprint** ile bu depoyu seç, sorulan `GEMINI_API_KEY`'i panelde gir. Veritabanı da birlikte açılır, bağlantı bilgileri kendiliğinden bağlanır, tablolar ilk açılışta kurulur.
+2. Render'ın verdiği adresin sonuna `/health` ekleyip aç: `{"durum":"ok"}` görünmeli.
+3. **GitHub (depo sahibi):** Settings > Pages > Source: **GitHub Actions**. Settings > Secrets and variables > Actions > Variables: `API_BASE_URL` = Render adresi (`https://...`).
+4. Actions > **Web yayını** > **Run workflow**.
+5. **İlk yönetici:** Kendi bilgisayarındaki `backend/.env` dosyasına Render'daki `rotacepte-db` sayfasından **dış** bağlantının (External) host, port, veritabanı, kullanıcı ve parolasını, bir de `ADMIN_*` değerlerini yaz. Bağlantı şifreli olsun diye `PGSSLMODE=require` ortam değişkeniyle `python -m app.admin_olustur` çalıştır, sonra bu bilgileri `.env` dosyasından sil. Ücretsiz planda sunucu terminali yoktur.
 
 Sonraki `main` birleştirmelerinde ikisi de kendiliğinden yenilenir. Parola ve anahtarlar yalnızca Render panelinde durur, depoya yazılmaz.
 
 ## Bilinen sınırlar
 
+- **Ücretsiz veritabanı 30 gün sonra kapanır.** 14 gün içinde ücretli plana geçilmezse içindeki her şeyle birlikte silinir. Ücretsiz devam etmek için süre dolmadan yedek al ve veritabanını yeniden aç.
 - Render'ın ücretsiz sunucusu kullanılmayınca uyur, ilk istek yaklaşık bir dakika sürebilir.
 - Sunucu diski kalıcı değildir: yorum fotoğrafları ve ses önbelleği yeniden başlatmada silinir.
 - Veritabanı boş başlar. `python -m app.seed` verisi uydurmadır, gerçek kullanıcıya gösterilmemelidir.
