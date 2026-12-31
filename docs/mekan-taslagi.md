@@ -192,3 +192,5 @@ Fotoğraflar (Wikimedia Commons):
 - Porsuk Çayı ve Adalar: CeeGee, CC BY-SA 4.0, Wikimedia Commons
 - Yazılıkaya (Midas Anıtı): China_Crisis, CC BY-SA 2.5, Wikimedia Commons
 - Pessinus Antik Kenti: Nabbegat, CC BY 4.0, Wikimedia Commons
+
+Ana ekrandaki Eskişehir kartı da Masal Şatosu fotoğrafını kullanır (`mobile/assets/images/eskisehir_masal_satosu.jpg`; Nedim Ardoğa, CC BY-SA 4.0).

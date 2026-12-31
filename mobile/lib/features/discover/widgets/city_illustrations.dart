@@ -99,6 +99,19 @@ class _CitySketchPainter extends CustomPainter {
         ink,
       );
       _drawSailboat(canvas, Offset(w * 0.70, h * 0.74), h * 0.24, ink);
+    } else if (city == 'Eskişehir') {
+      // Masal Şatosu kuleleri ve Porsuk
+      _drawWaves(canvas, size, ink, soft, h * 0.80);
+      for (final (x, top) in [(0.24, 0.48), (0.34, 0.34), (0.44, 0.48)]) {
+        canvas.drawRect(Rect.fromLTRB(w * x, h * top, w * (x + 0.07), h * 0.78), ink);
+        final roof = Path()
+          ..moveTo(w * (x - 0.01), h * top)
+          ..lineTo(w * (x + 0.035), h * (top - 0.20))
+          ..lineTo(w * (x + 0.08), h * top)
+          ..close();
+        canvas.drawPath(roof, ink);
+      }
+      _drawSailboat(canvas, Offset(w * 0.68, h * 0.76), h * 0.20, ink);
     } else if (city == 'İzmir') {
       // İzmir Saat Kulesi + palmiye + Ege dalgaları + martı
       _drawWaves(canvas, size, ink, soft, h * 0.80);
@@ -199,6 +212,7 @@ typedef _CityCardData = ({
 const _cityCards = <_CityCardData>[
   (name: 'Ankara', subtitle: 'Başkent · Müzeler & Tarih', imageAsset: 'assets/images/anitkabir.jpg'),
   (name: 'Bartın', subtitle: 'Karadeniz · Amasra & Sahil', imageAsset: 'assets/images/amasra_sahil.jpg'),
+  (name: 'Eskişehir', subtitle: 'Porsuk · Odunpazarı & Masal Şatosu', imageAsset: 'assets/images/eskisehir_masal_satosu.jpg'),
   (name: 'İzmir', subtitle: 'Ege · Deniz & Saat Kulesi', imageAsset: 'assets/images/izmir_deniz.jpg'),
   (name: 'Kocaeli', subtitle: 'Marmara · Körfez & Doğa', imageAsset: 'assets/images/kocaeli_korfez.jpg'),
 ];
@@ -276,6 +290,8 @@ class CityShowcaseStrip extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   card.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w800,

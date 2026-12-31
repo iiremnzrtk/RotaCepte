@@ -324,6 +324,7 @@ class _EditorialHeroCard extends StatelessWidget {
 
   String get _backdropAsset => switch ((selectedCity, selectedSeason)) {
     ('Bartın', _) => 'assets/images/amasra_sahil.jpg',
+    ('Eskişehir', _) => 'assets/images/eskisehir_masal_satosu.jpg',
     ('İzmir', _) => 'assets/images/izmir_deniz.jpg',
     ('Kocaeli', _) => 'assets/images/kocaeli_korfez.jpg',
     ('Ankara', _) => 'assets/images/anitkabir.jpg',
